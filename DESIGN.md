@@ -2507,6 +2507,8 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **Each case study carries its own symbol as the way back up.** Urvi, 2026-12-29. `src/components/ToTop.jsx`, mounted once in `Project.jsx`, so all seven get it and none of them knows about it. It draws the same `Mark` the landing grid and the work cards draw, and the hover is not re-stated: `.totop--<tint>` sets `--m-hot` on the same lines as `.marks__item--<tint>`, and the selector joins the one hover-colour block, so the three places a symbol appears cannot drift. No chrome, because every other mark on the site sits directly on the page. It waits for 0.8 of a viewport, and while hidden it is `visibility: hidden`, `tabIndex -1` and `aria-hidden`, so it is neither an invisible tab stop nor a click target over the content. Not mounted on a stub. Verified on all seven: correct symbol and correct tint each, hover reaching #00a860 on the sensor library, and the click returning to 0 (§13.13, `src/components/ToTop.jsx`, `src/pages/Project.jsx`, global.css THE SCROLL-TO-TOP MARK) |
+| _pending_ | **The SMARTER section gap was 212px and is now 128px.** Urvi: "gaps are huge, resolve that". `.sm-sec` had been given TCTD's `clamp(104px, 15vw, 212px)` with the comment "TCTD's `.cs-sec` rhythm exactly", but that number is measured off TCTD's *exported artwork*, which carries ~110px of its own whitespace above each label and ~106px below its last ink (§9.22). The SMARTER pages are written rather than extracted, so there was no artwork whitespace to reproduce and the figure was simply inherited. Measured at 1440: 212px between sections against a largest in-section gap of 52px, a ratio of 4:1. Now `clamp(72px, 9vw, 128px)`, which is 2.5x the internal maximum. Affects all three SMARTER pages. TCTD's own `.cs-sec` is left at 212px, where the measurement is real (§4.13, global.css) |
 | _pending_ | **The scrawl draws like a pen now, not a wipe.** Urvi: "it just looks like the colour is coming in from the left". The path and the fill were already right; what was missing is that **the reference animates its stroke width from 0 to full alongside the draw**. Watching two26's own `path` element through a `MutationObserver` during a real hover: 0px wide at 16ms, 14px at 264ms, 24px at 481ms, on the same curve as the dash. Early on the ink is thin enough to read as a line, so the eye sees a pen crossing the pill; only at the end does it thicken into fill. A constant stroke means the first frame is already a fat blob and the only thing changing afterwards is coverage, which is a wipe by definition. Same run gave the real duration (500ms, not 300) and the real ease: 0.9% drawn at 3% of the time, 56.9% at 53%, 99.8% at 97%, which is a plain quadratic in-out. The snappier curve shipped before was 83% done by the half-way point, so the pen vanished early and the back half was ink thickening in place. Checked by freezing the animation on that curve at 20/40/60/85/100%: a faint touch-down, visible jagged teeth through the middle, solid at the end (§13.12, global.css THE SCRAWL) |
 | _pending_ | **The sensor library study runs the whole process now.** Urvi's brief on 2026-12-29: show the role and the process from formal requirements out of previously conducted research, through information architecture, design, testing, redesign and the public demo at a conference, with the testing numbers and the real impact. The page did none of the four stages at either end: it opened at the design and closed on open questions. Rebuilt as eleven sections in process order, sourced against `~/Desktop/UU` rather than written from the design files alone. **§02 is new** and credits the research correctly: the six role-based interviews (Nelson et al., 7–26 Feb 2025, HITREF) were the team's, and the requirements and the eight role flows drawn from them were Urvi's. **§03 is new**, the five metadata domains and the sitemap engineering built from. **§09 is new** and is a checkable before and after: the version the panel tested is on disk as an annotated walkthrough and contains no Community tab, Contribute control, Sensor Component field or Derived / Calculated label, all four of which answer a numbered finding. **§10 is reframed** from a round with no results into what it was, a lightning talk, poster #20 and a live demo at ASIC 2026 in Los Angeles, with the manufacturer interviews inside it and their analysis still honestly marked as not in. **§11 is new**: built, internal use only, handed to engineering, first-author paper. Old §03 and §07 merged into §05 and §07 to keep it crisp. **SUS corrected to 90.4** from the per-participant scores; the AMIA abstract's 90.0 is a rounding. The comparison figure is **regenerated from the filled export**, so the grid carries four real sensors and the dashed difference marks instead of cells reading "Value"; `community.webp` and `ia.webp` are new, and **`browse.webp` moved to the Apr 2026 Home Page export**: the older one is populated with invented sensors (AirGuard, DustGuard, Pollution Tracker, all from fictional manufacturers) and repeats the same six twice, where the new one is real instruments with real photographs. Prose was swept for the paradox and antithesis constructions Urvi has rejected twice (§4.13, §11e, `src/caseStudies/smarterLib.js`, `SmarterLibPage.jsx`, `smarterLibArt.js`, `smarterParts.jsx`, `src/projects.js`, `tools/smarter-lib-png-regions.json`, global.css) |
 | _pending_ | **The scrawl fills the pill now.** Urvi: "there is too much white space ... the end state should be more filled". The first build was guessed from the recording; this one was read off two26.studio's own `.stroke-fill` markup, which settles the construction in a minute: six **tall loops**, a stroke of **24 on a 36-unit box** (0.65 of the link's height), and a **solid** end state. The old path was five horizontal traverses at an 8px stroke, a quarter of the height, and it rendered as a pointed lozenge with bare corners and white slashes through it. Horizontal lanes cannot fill the ends of a pill however many you add, and a quarter-height stroke cannot close the gaps between them. Replaced with 11 leaning near-vertical lanes on a 100 x 36 box at an 18px stroke, turns overshooting to y -12/48 and x -12/112 so no cap shows as a taper. The lean is what makes the ink arrive diagonally, as the reference does: checked at 25/50/75/100% and the leading edge is a slant at every stage, with the end state solid edge to edge on both grounds and at 375. Lane count is set by the widest link, since the viewBox stretches and the stroke does not. The geometry is **generated**: `tools/scrawl/gen.mjs`, verified to reproduce the shipped string byte for byte (§13.12, `src/scrawl.js`, `tools/scrawl/gen.mjs`, global.css THE SCRAWL) |
@@ -4066,6 +4068,52 @@ clipped and there is no horizontal scroll.
 
 Also, and separately: **a mask id has to be unique per instance**, because a
 mark can be on the page twice at once, in the landing grid and on a work card.
+
+
+### 13.13 The scroll-to-top mark
+
+Every case study carries its own symbol, bottom right, as the way back to the
+top. Urvi asked for it on 2026-12-29: *"in each case study, add its
+corresponding symbol, small floating right bottom as a scroll to top button,
+with the same hover effect"*.
+
+`src/components/ToTop.jsx`, mounted once in `src/pages/Project.jsx`, so all
+seven case studies get it and none of them has to know about it. It draws the
+same `Mark` component the landing grid and the work cards draw, which is the
+point: a symbol now appears in three places on the site and there is still
+only one copy of its geometry.
+
+**The hover is not re-stated.** `.totop--<tint>` sets `--m-hot` on the same
+lines as `.marks__item--<tint>`, and `.totop:hover .totop__mark` is appended
+to the one hover-colour block. So the button cannot drift from the grid: a
+change to the mark hover changes all three at once.
+
+**No chrome.** No disc, no border, no shadow. Every other mark on the site
+sits directly on the page, and giving this one a plate would make it the
+odd one out. It reads over the full-bleed figures because they are light.
+
+**It waits for 0.8 of a viewport.** Drawn from the top it would cover the
+hero, which is the one screen already carrying the project's artwork, and
+offer to scroll the reader to where they already are. While hidden it is
+`visibility: hidden`, `tabIndex={-1}` and `aria-hidden`, so it is not a tab
+stop nobody can see and it does not eat clicks on what is underneath.
+
+**It is not drawn on a stub.** The button only mounts where a case study
+exists; a stub is one screen and there is nothing to go back up to.
+
+| Study | Symbol | Tint |
+| --- | --- | --- |
+| Station navigator | `station-navigator` | violet |
+| Sensor library | `sensor-library` | green |
+| EHIE process map | `process-map` | orange |
+| Guide, both parts | `guide-search` | pink |
+| Filling cabinets | `filling-cabinets` | green |
+| NGMA | `ngma-staircase` | pink |
+
+Guide's two parts share one mark, because the landing grid is twelve marks
+and the parts are one project. `markFor` is asked for the project's slug
+rather than the part's; its `-<number>` fallback would get there anyway, but
+the project is the honest question.
 
 
 ## 14. Open threads
