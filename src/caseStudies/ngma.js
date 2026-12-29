@@ -36,17 +36,17 @@ export const ngma = {
   // right-aligned against the drawing between them.
   overview: {
     title: 'Overview',
-    body: 'The National Gallery of Modern Art in Mumbai, a renowned cultural institution, required a website redesign to capture the essence of its architectural marvel and transform the online experience for visitors. This project aimed to create a visually striking and engaging digital presence that seamlessly transitioned from the chaos of the bustling city to the tranquil sanctuary of the gallery.',
+    body: 'The National Gallery of Modern Art is a quiet building in a loud city. Step in off the Mumbai street and the noise drops away. The old website carried none of that, so I rebuilt it around the one thing the building already does: the site gets louder or calmer depending on how far into it you are.',
   },
 
   inspiration: {
     title: 'Inspiration',
-    body: 'Inspired by the iconic staircase of the National Gallery of Modern Art, I embarked on a journey to translate the architectural grandeur into a dynamic web design. The staircase, a symphony of geometric shapes and lines, served as the catalyst for a series of motifs and graphics that permeated the website, creating a cohesive and immersive experience.',
+    body: 'The gallery\u2019s spiral staircase gave me the whole visual language. Seen from below it is a set of rings; seen from the side it is a step repeat. I drew both flat, which is where the rosettes, concentric rings, stepped blocks and bursts come from. Every graphic on the site is one of those shapes or a band built out of them.',
   },
 
   moodboard: {
     title: 'Moodboard',
-    body: "The website's design embodies a captivating visual narrative, transitioning from the chaos of Mumbai's bustling cityscape to the serene sanctuary of the gallery. The bold and vibrant landing page, with its dynamic graphics and colors, represents the energy and vibrancy of the city. As visitors navigate deeper into the website, the design gradually shifts to a minimalist white backdrop, punctuated by bursts of color, reflecting the tranquil atmosphere of the gallery space.",
+    body: 'The landing page is the street: heavy colour, big shapes, several things competing for you at once. It empties out the further in you go, until the collection pages are white with one burst of colour on them. I set that gradient on the moodboard before drawing a single page, so every later decision had somewhere to sit on it.',
     img: 'moodboard',
     alt: 'Moodboard: photographs of crowded Mumbai streets and markets on the left, a yellow double chevron, and calm white gallery interiors on the right.',
   },
@@ -54,11 +54,11 @@ export const ngma = {
   architecture: {
     title: 'Drawing from Architectural Elements',
     body: [
-      "The National Gallery of Modern Art's staircase, a masterpiece of modern architecture, captured my imagination with its bold lines, sharp angles, and intricate patterns. I meticulously studied its design elements, translating the physical forms into digital graphics that echoed the gallery's essence. These motifs became the foundation of the website's visual language, infusing each page with a sense of artistic expression and cultural richness.",
+      'I worked from photographs of the staircase and took its parts out one at a time: the spiral, the rings it makes from directly underneath, the repeat of the treads, the half circles of the galleries off it. Flattened, they stop reading as a staircase and start working as pattern, which is the only form they are any use to a web page in.',
     ],
     aside: [
-      'Incorporating architectural elements into web design is a powerful way to create an immersive and authentic experience. By drawing inspiration from the physical structure of the National Gallery of Modern Art, the redesigned website becomes an extension of the gallery itself, inviting visitors to explore the digital realm while connecting with the tangible essence of the space.',
-      'Each design pattern, color choice, and graphic element employed in the redesign holds symbolic significance and deeper meaning. For example, the recurring geometric motifs pay homage to the modernist architectural style of the gallery, while the colors draw inspiration from the vibrant hues found in the artwork displayed within its walls.',
+      'Borrowing from the building is the cheapest way to make a gallery\u2019s site look like that gallery and not like a template with its photographs swapped out. The motifs are the part a visitor could not get anywhere else.',
+      'The shapes come from the architecture, which is modernist. The colours come from the work hanging inside it, which is not. Keeping those two sources separate is what stops the palette from going monochrome and museum-ish.',
     ],
     photos: { img: 'arch-photos', alt: 'Two photographs of the gallery’s spiral staircase and semi-circular galleries.' },
     // Vector, not a crop: an earlier raster cut of this area swallowed the
@@ -68,7 +68,7 @@ export const ngma = {
 
   cohesion: {
     title: 'Creating Cohesion through Systems',
-    body: 'To maintain a cohesive and consistent user experience throughout the website, I established a systematic approach to my design elements. This involved the development of recurring patterns, symbols, and color schemes that were consistently applied across various pages and sections. By adhering to these visual systems, I ensured a harmonious and unified aesthetic, enhancing the overall user journey.',
+    body: 'A motif used once is decoration. I built them into bands instead, wave, chevron and scallop, and used those to open and close every section. The point is that a page you have not seen before still reads as the same site, without you having to be told so.',
     img: 'cohesion',
     alt: 'The pattern system: wave, chevron and scallop bands built from the motifs, applied across page sections.',
   },
@@ -76,10 +76,9 @@ export const ngma = {
   colour: {
     title: 'Colour Scheme',
     body: [
-      "The color scheme of the redesigned National Gallery of Modern Art website serves as a visual narrative, seamlessly guiding visitors from the vibrant chaos of Mumbai's cityscape to the serene sanctuary of the gallery.",
-      "Anchored in the gallery's logo, the green and deep indigo blue establish a foundation rooted in its branding. Users also encounter the energetic mustard yellow, mirroring the bustling streets of Mumbai.",
-      "Turquoise and midnight blue tones evoke clarity and sophistication, reflecting the gallery's tranquil atmosphere. Tangerine orange and dusty rose accents add depth, symbolizing the passion of artists and the gallery's balance between tradition and modernity.",
-      'This carefully curated palette not only establishes a cohesive visual language but also creates a captivating narrative, mirroring the transformative journey experienced within the walls of the National Gallery of Modern Art.',
+      'Green and deep indigo come straight off the gallery\u2019s own logo, so the redesign builds on the branding it already has rather than replacing it.',
+      'Mustard yellow is the street. Turquoise and midnight blue are the galleries. Tangerine and dusty rose are the two accents that keep the quiet pages from going flat.',
+      'The palette is also how a page tells you where you are. Yellow does most of the work at the entrance and almost none of it by the time you reach the collection, which is white with a single accent.',
     ],
     // Five over two, as the artwork lays them out. The hex values are the
     // export's own labels, so they are the swatch and the caption both.
@@ -92,9 +91,8 @@ export const ngma = {
   type: {
     title: 'Type',
     body: [
-      'The selection of Quiche Display as the primary font for the redesigned National Gallery of Modern Art website was a deliberate choice that aimed to infuse the digital experience with a modern yet whimsical energy.',
-      "This contemporary typeface strikes a perfect balance between clean, minimalist lines and playful, organic curves, mirroring the gallery's dedication to showcasing cutting-edge artistic expressions while maintaining a sense of wonder and creativity.",
-      "The font's distinct character gives the website a sense of sophistication and elegance, while its quirky details inject a touch of whimsy, inviting visitors to embark on a journey of artistic discovery.",
+      'Quiche Display sets the headings. It is a display serif with unusually soft curves, and that is the reason it is here: it carries the weight a gallery name needs without the site turning into an auction catalogue.',
+      'Articulat CF runs everything else. It is plain on purpose. At body size the job is to stay out of the way of the pictures, and most of this page is pictures.',
     ],
     img: 'type-specimen',
     alt: 'Type specimen: Quiche Display Medium and Articulat CF Regular set against a page of the redesign.',

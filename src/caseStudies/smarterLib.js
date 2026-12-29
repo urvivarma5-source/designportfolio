@@ -88,20 +88,20 @@ export const smarterLib = {
       ],
     ],
     jobs: [
-      { icon: 'filter', t: 'Find', note: 'Browse and filter', d: 'Cut ninety sensors to a shortlist on the constraints that rule instruments out: what it measures, where it can go, what it costs.' },
-      { icon: 'compare', t: 'Judge', note: 'Compare four', d: 'Put the shortlist side by side on the specifications that decide between them.' },
-      { icon: 'problem', t: 'Add', note: 'Contribute', d: 'Add a sensor the catalogue is missing, or correct a field it has wrong.' },
+      { icon: 'filter', t: 'Browse', note: 'Ninety sensors', d: 'Cut the catalogue to a shortlist on the things that rule an instrument out: what it measures, where it can go, what it costs.' },
+      { icon: 'compare', t: 'Compare', note: 'Four at a time', d: 'Put the shortlist side by side on the specifications that actually decide between them.' },
+      { icon: 'problem', t: 'Contribute', note: 'Corrections too', d: 'Add a sensor the catalogue is missing, or fix a field it has wrong.' },
     ],
   },
 
   // -------------------------------------------------------------------------
   requirements: {
     label: '02. Requirements',
-    title: 'Six interviews, eight roles, one set of requirements',
+    title: 'Turning somebody else\u2019s interviews into requirements',
     lede: [
-      'The team had already interviewed six exposure health researchers in February 2025, one for each role that touches a sensor in a study, and run a content analysis against the HITREF framework. That research said what people care about. It did not say what to build.',
+      'The team had already interviewed six exposure health researchers in February 2025, one for each role that touches a sensor in a study, and run a content analysis against the HITREF framework. What came out of it was a picture of what people care about, in their words, with nothing yet pointed at a screen.',
       [
-        'Doing that translation was my first job on the project. Every requirement traces back to something a participant said, and I drew a user flow for each of the eight roles so the team could see ',
+        'Turning that into something buildable was my first job here. Every requirement traces back to something a participant said, and I drew a user flow for each of the eight roles so the team could see ',
         { em: 'where the library sits in that person\u2019s week' },
         ' rather than argue about features in the abstract.',
       ],
@@ -119,7 +119,7 @@ export const smarterLib = {
     ],
     factors: [
       { t: 'Deployment conditions', sub: 'Where it can go', body: 'Indoor, outdoor, harsh, wearable. This is the first thing that rules an instrument out, so it is the first filter.' },
-      { t: 'Participant burden', sub: 'What it costs the subject', body: 'Charging, wearing, remembering. Teams minimise this before they optimise anything else, and they had no way to compare instruments on it.' },
+      { t: 'Participant burden', sub: 'What it costs the subject', body: 'Charging, wearing, remembering. Teams cut this before they tune anything else, and they had no way to compare instruments on it.' },
       { t: 'Data access', sub: 'How the data gets out', body: 'Transfer method, format, API. A sensor whose output will not join the other streams is not a candidate, however good it is.' },
       { t: 'Quality validation', sub: 'Whether to trust it', body: 'Calibration, reference studies, grade. Research grade and consumer grade are not interchangeable and the datasheets seldom say which is which.' },
     ],
@@ -128,7 +128,7 @@ export const smarterLib = {
   // -------------------------------------------------------------------------
   ia: {
     label: '03. Information Architecture',
-    title: 'Five domains carry the whole product',
+    title: 'The same five groups on the tabs, the grid and the form',
     lede: [
       'Each sensor holds dozens of attributes. Left flat, that is a wall of text nobody reads to the end. I sorted every attribute into five domains, and the same five run the detail page tabs, the row groups in the comparison grid, and the sections of the intake form.',
       'The browse taxonomy is separate and does a different job. Filters are the constraints that rule an instrument out, so they are organised by decision rather than by domain.',
@@ -191,7 +191,7 @@ export const smarterLib = {
     label: '06. Adding a Sensor',
     title: 'The form and the detail page ask for the same things',
     lede: [
-      'I built the intake form with the detail page open beside it, section by section. A form that collects something the catalogue cannot display produces data nobody reads, and a page with a field the form never asks about shows a blank that never fills in.',
+      'I built the intake form with the detail page open beside it, section by section. Anything the form asks for that the page cannot show is data nobody will ever read, and the gap only turns up once somebody has typed it all in.',
     ],
     testedLabel: 'Tested on its own, with four domain experts',
     tested: 'A walkthrough and think-aloud round on the form produced eighteen recommendations in six themes. The three largest: a progress bar, because people could not tell how much was left; dropdowns in place of open text, so the data arrives clean; and definitions for the subjective terms. \u201CLow cost\u201D and \u201Charsh conditions\u201D mean different things to different researchers.',
@@ -218,7 +218,7 @@ export const smarterLib = {
       ],
     ],
     shots: [
-      { img: 'comp-rows', alt: 'The row component at three levels, station, module and sensor, each with its default, hover, selected and keyboard focus states.', cap: 'One row, three levels, four states each. The level is a variant rather than a component of its own.' },
+      { img: 'comp-rows', alt: 'The row component at three levels, station, module and sensor, each with its default, hover, selected and keyboard focus states.', cap: 'Station, module and sensor on one row component, four states each. The level is a variant rather than a component of its own.' },
       { img: 'comp-spec', alt: 'Data display components: a spec row whose value wraps, a stacked spec row, and an entity card whose title wraps.', cap: 'The three things long content does, drawn out rather than left for the build to discover.' },
     ],
     accessLabel: 'The accessibility pass, run against finished flows',
@@ -325,7 +325,7 @@ export const smarterLib = {
   // -------------------------------------------------------------------------
   open: {
     label: '11. Where It Stands',
-    title: 'Built, in internal use, and written up',
+    title: 'Running internally, not yet open to outside researchers',
     lede: [
       'The library is built and running as internal software for the project team and its collaborators. It is not open to outside researchers yet. The design and the component library are with engineering, and the user-centred process behind it is written up as a paper.',
     ],
