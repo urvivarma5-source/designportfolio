@@ -59,6 +59,16 @@
   --m-hot-orange: #f07818;
   --m-hot-pink: #f04890;
   --m-hot-amber: #ffa800;
+  /* ILLUSTRATION BACKGROUND ONLY, and the one palette entry no component
+     reads. The case-study illustrations carry dashed blobs behind their
+     figures; mapped onto a hot they shouted louder than the subject they sit
+     behind, and mapped onto the ground they vanished. This is the quietest
+     thing that is still a colour. Urvi chose the value when mocking the
+     marks into an illustration. It is declared here so the
+     palette is the whole truth, but the SVGs carry the literal hex, because
+     they are loaded as <img> and cannot read a custom property. If this
+     value changes, re-run tools/illus/apply.mjs. See DESIGN.md Â§2.1. */
+  --illus-blush: #f0d1d1;
   /* The ink the marks and the name are set in. Declared here as well as on
      .marks and .wcard, which both set it to the same value, because the
      cursor follower sits outside <main> and inherits from :root alone. */
@@ -1164,7 +1174,7 @@ body {
 --------------------------------------------------------------------------- */
 .cs {
   /* artwork palette — local to this block, see §11b */
-  --cs-green: #2f6454;
+  --cs-green: #00a860; /* was #2f6454, onto the palette with the artwork */
   --cs-dark: #1a3740;
   --cs-coral: #d6576b;
   --cs-teal: #5b9aad;
@@ -2706,7 +2716,8 @@ body {
   --g-slate: #364156; /* the hero title, and nothing else */
   --g-coral: #cc614d; /* running prose, quotes, the icon line art */
   --g-plum: #260030; /* prose inside the four meta cards */
-  --g-green: #2d6a4f; /* every dashed frame, and the connector arrows */
+  --g-green: #00a860; /* every dashed frame, and the connector arrows. Was
+                         #2d6a4f, the same green the artwork carried. */
   --g-band: #f5f8ff; /* the tint strip behind a row of text */
 
   /* Was Roboto Slab, the export's face. See the note on --cs-display. */
@@ -4080,7 +4091,7 @@ body {
 .n {
   /* artwork palette — the case study's own swatches, §11d */
   --n-navy: #091133; /* every heading, and the body copy */
-  --n-green: #43a363;
+  --n-green: #00a860; /* was #43a363 */
   --n-blue: #355592;
   --n-yellow: #f5bd33;
   --n-teal: #58c3c3;

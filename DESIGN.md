@@ -158,6 +158,16 @@ values live in [§4](#4-component-tokens).
 
 ### 2.1 Colour
 
+> **`--illus-blush` `#f0d1d1`** was added on 2026-12-29, and it is the one
+> palette entry no component reads. Its role is **background decoration
+> inside the case-study illustrations**, nothing else. The dashed blobs
+> behind Guide's figures need to be quieter than the subject they sit behind:
+> mapped onto a hot they shouted, mapped onto the ground they vanished. Urvi
+> chose the value when mocking the marks into an illustration. The SVGs
+> carry the literal hex rather than the token, because they load as `<img>`
+> and cannot read a custom property, so changing it means re-running
+> `tools/illus/apply.mjs`. See [§14b](#14b-the-illustrations).
+
 | Token | Value | Role |
 | --- | --- | --- |
 | `--bg` | `#f5f5f5` | The ground of every page but About. The same value as `--m-paper`: the landing was the only grey page until 2026-12-29, and each navigation off it was a step to white. **About is the exception**, held at `#ffffff` by `body:has(.about)` because Urvi asked for that page left exactly as it was; `Stub` shares the block, so Photography and Contact are white too. |
@@ -2534,6 +2544,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The 85 case-study illustrations move onto the site palette.** They carried **24 colours between them with no two case studies sharing a palette**, none of them a site colour; they now use nine. The mapping is by ROLE, not hue, which two cases prove: `#2F6454` is tctd's subject (cabinet, building, crowd) and goes to the palette green, while `#2D6A4F` is Guide's dashed blob *behind* the figure and goes to a new `--illus-blush`, because mapped by hue it came out louder than the thing it sits behind. `guide1/mark-check.svg` and `guide2/icon-target.svg` use that same blob green as their subject, a tick and a target, so `OVERRIDES` keeps them green: the only two places in 85 files where colour alone gets the role wrong. Recolouring the art alone left every study mismatched, its heading in the old teal against new green artwork, so `--cs-green`, `--g-green` and `--n-green` moved too. **The rest of the per-study colour has not**, and that is the open piece. `--illus-blush` is the one palette entry no component reads; the SVGs carry the literal hex because they load as `<img>`. New §14b (§2.1, §14b, `tools/illus/`, all 85 `src/assets/*/*.svg`, global.css) |
 | _pending_ | **The case-study icons wear the marks' ring.** Urvi, 2026-12-29: adapt the existing graphics to the symbol language rather than replace them. A border and padding on the `<img>`, so no asset changes and the outer box does not move. Five treatments were rendered into a real card at real size and judged there; the reasoning and the four rejects are in §4.13. Scoped to `.sm--symbol-icons`, sensor library only, at Urvi's instruction (§4.13, global.css, `SmarterLibPage.jsx`) |
 | _pending_ | **A local-only debug panel.** Urvi asked for one whose controls change over time, starting with a slider for the scrawl's stroke thickness. Adding a control is one entry in `src/debug/controls.js`; the panel builds itself from that array. Each control writes a CSS custom property on `<html>` and the stylesheet reads it with the shipped value as its fallback (`var(--scrawl-w, 18px)`), so the property is normally unset, the panel only ever adds an override, and Reset removes it rather than setting it back. Values persist in `localStorage`; **Copy CSS** is how a value that survives the squint gets back into `global.css`. Gated twice so it cannot reach the live site: a hostname test in `main.jsx`, and a dynamic `import()` so Vite splits it into its own chunk. Verified on the built output, main bundle has no occurrence of `uv-debug-root` and the panel is a separate 2.8kB chunk; the hostname test is what lets it still work under `npm run preview`. New §14, Open threads becomes §15 (§14, `src/debug/`, `src/main.jsx`, global.css THE DEBUG PANEL) |
 | _pending_ | **Each case study carries its own symbol as the way back up.** Urvi, 2026-12-29. `src/components/ToTop.jsx`, mounted once in `Project.jsx`, so all seven get it and none of them knows about it. It draws the same `Mark` the landing grid and the work cards draw, and the hover is not re-stated: `.totop--<tint>` sets `--m-hot` on the same lines as `.marks__item--<tint>`, and the selector joins the one hover-colour block, so the three places a symbol appears cannot drift. No chrome, because every other mark on the site sits directly on the page. It waits for 0.8 of a viewport, and while hidden it is `visibility: hidden`, `tabIndex -1` and `aria-hidden`, so it is neither an invisible tab stop nor a click target over the content. Not mounted on a stub. Verified on all seven: correct symbol and correct tint each, hover reaching #00a860 on the sensor library, and the click returning to 0 (§13.13, `src/components/ToTop.jsx`, `src/pages/Project.jsx`, global.css THE SCROLL-TO-TOP MARK) |
@@ -4144,6 +4155,71 @@ and the parts are one project. `markFor` is asked for the project's slug
 rather than the part's; its `-<number>` fallback would get there anyway, but
 the project is the honest question.
 
+
+## 14b. The illustrations
+
+The case studies carry 85 SVGs: big `art-*` scenes, small `icon-*` and
+`stat-*` pictograms, and NGMA's motif sheets. They came from five different
+sources at five different times, and until 2026-12-29 they carried **24
+colours between them, with no two case studies sharing a palette**.
+
+| | colours | what they were |
+| --- | --- | --- |
+| guide1 | 12 | yellow `#FFB61D`, dark green `#2D6A4F`, terracotta, violet, pure red |
+| guide2 | 11 | another violet, a brown, a grey |
+| tctd | 3 | teal-green `#2F6454`, rose, pure red |
+| ngma | 4 | a third green, a second yellow, a second pink |
+| smarter | 2 | near-black and orange |
+
+Not one of them was a site colour. Urvi's ask was that the illustrations stay
+where they are but move "into the flavour of the new logos and symbols",
+which means collapsing those 24 onto the marks' own palette. They now use
+**nine**: the eight in [§2.1](#21-colour) plus white.
+
+### 14b.1 The mapping is by ROLE, not by hue
+
+`tools/illus/recolour.mjs` holds it, `apply.mjs` rewrites the files in place,
+and `sheet.mjs` renders before-and-after pairs so the result is judged by
+looking. The grouping that matters is not "which hex is nearest" but "what
+does this colour DO in the picture", and two places prove it:
+
+- **Two greens, two roles.** `#2F6454` is tctd's *subject*: the cabinet, the
+  building, the crowd. It goes to the palette green. `#2D6A4F` is Guide's
+  *dashed blob behind the figure*. Mapped by hue it came out louder than the
+  thing it sits behind, so it goes to `--illus-blush`. Same family, opposite
+  jobs. `#068269` is the same blob in `art-scout`, the only file that uses it.
+- **Two files break their own rule.** `guide1/mark-check.svg` and
+  `guide2/icon-target.svg` use the blob green as their *subject*, a tick and
+  a target. Sent to the background tint they all but vanish on a light
+  ground, so `OVERRIDES` keeps them green. These are the only two places in
+  85 files where colour alone gets the role wrong.
+
+### 14b.2 The CSS had to move with the artwork
+
+Recolouring the SVGs alone left every case study mismatched: its heading in
+the old teal, its artwork in the new green. The per-study tokens carried the
+same colours the illustrations did, so the three greens moved too —
+`--cs-green`, `--g-green` and `--n-green` are all `#00a860` now, 12 uses
+between them.
+
+**The rest of the per-study colour has NOT moved**, and that is the open
+piece. `--cs-coral`, `--g-coral`, `--g-plum`, `--g-slate`, `--n-navy`,
+`--n-yellow`, `--n-rose`, `--sm-orange` and about sixty other off-palette
+values are still in the stylesheet, and NGMA still has raster artwork in its
+own teal. Those are text and layout colour rather than illustration, so they
+are a bigger decision than this one.
+
+### 14b.3 Marks inside the illustrations
+
+Tried and **not** shipped. A scatter of marks around an illustration reads as
+stickers stuck onto it; Urvi's word was "be tasteful". The restrained version
+is one mark that *belongs*: several of these scenes already draw abstract dot
+patterns inside their dashboard panels, so a real project mark can be the
+thing on the screen, at the scale the panel would show it. The preview is in
+`art/illus/`. It needs doing per illustration by hand, so it waits on a
+decision about which studies get it.
+
+---
 
 ## 14. The debug panel (local only)
 
