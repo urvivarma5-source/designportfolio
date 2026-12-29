@@ -6725,10 +6725,14 @@ html:has(.landing) {
   z-index: 40;
 
   display: grid;
-  place-items: center;
-  /* The box is the 44px touch target; the symbol inside it is smaller. */
-  width: 44px;
-  height: 44px;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  /* 44px was the whole control when it was a bare symbol. It is now the
+     MINIMUM, because the label sits inside the same touch target and the box
+     has to grow to hold both. */
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
@@ -6757,6 +6761,26 @@ html:has(.landing) {
   /* Instant, like every other mark on the site: the hover colour block does
      not animate and this one must not either. */
   transition: none;
+}
+
+/* 12px is the floor for everything off the landing page, so this label sits
+   exactly on it and takes `--small`, the face that floor belongs to. No `k`
+   factor is involved, so no `max()` wrapper is needed here. See rule 5b. */
+.totop__label {
+  font-family: var(--small);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--m-ink);
+  white-space: nowrap;
+}
+
+/* The label takes the hover with the mark, so the pair reads as one control
+   rather than a symbol that lights up next to a caption that does not. */
+.totop:hover .totop__label,
+.totop:focus-visible .totop__label {
+  color: var(--m-hot);
 }
 
 .totop:focus-visible {

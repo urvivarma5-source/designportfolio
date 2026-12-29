@@ -11,6 +11,11 @@ import Mark from './Mark'
 // hover is the site's single mark hover, `color: var(--m-hot)`, reached by
 // the `.totop--<tint>` class rather than re-stated here.
 //
+// IT SAYS WHAT IT DOES. Urvi, 2026-12-29: "this should say go to top in text
+// below". A mark on its own is a rebus: the reader has to work out that this
+// particular dot pattern means the top of the page, and the symbol is the
+// project's, so it does not even hint at scrolling.
+//
 // WHY IT WAITS FOR A SCROLL. Drawn from the top it would sit over the hero,
 // which is the one screen that already carries the project's artwork, and
 // offer to scroll to where the reader already is. It fades in after most of
@@ -40,10 +45,14 @@ export default function ToTop({ mark }) {
       // nobody can see.
       tabIndex={shown ? 0 : -1}
       aria-hidden={shown ? undefined : true}
-      aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
     >
       <Mark sym={mark.sym} className="totop__mark" />
+      {/* The visible words ARE the accessible name, which is why there is no
+          aria-label here any more. An aria-label would have overridden this
+          text for a screen reader, leaving someone using voice control
+          saying "back to top" at a control labelled "go to top". */}
+      <span className="totop__label">Go to top</span>
     </button>
   )
 }
