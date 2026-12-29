@@ -28,7 +28,7 @@ export const guide1 = {
     lead: 'Guide App:',
     title: 'Building a Robust Search Experience',
     sub: [
-      'Designing a search experience for a B2B learning platform to enable quick content discovery and personalized content assignment- ',
+      'Designing a search experience for a B2B learning platform, for quick content discovery and personalised content assignment, ',
       { em: 'from scratch' },
     ],
   },
