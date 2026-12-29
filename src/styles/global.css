@@ -106,7 +106,11 @@ body {
   justify-content: center;
   min-height: var(--banner-h);
   padding: 10px clamp(20px, 3.4vw, 46px);
-  background: var(--accent);
+  /* BLACK, on Urvi's ask (2026-12-29). `--m-ink` rather than `--accent`,
+     which happens to be the same value today: the bar is black because she
+     asked for a black bar, not because it follows whatever the accent
+     becomes next. */
+  background: var(--m-ink);
   color: #fff;
 }
 

@@ -21,10 +21,9 @@ export const content = {
   // The site-wide notice above every page. Set it to null to take the bar
   // down; Banner.jsx renders nothing without it, and --banner-h collapses to
   // zero on its own so every `100svh - --banner-h` follows. Taken down
-  // 2026-12-28. The copy it carried, to put it back:
-  //   'This site is under construction, please bear with me as I update it.
-  //    Meanwhile feel free to look around, most of the projects are in here!'
-  banner: null,
+  // 2026-12-28 and put back up in black on 2026-12-29.
+  banner:
+    'This site is under construction, please bear with me as I update it. Meanwhile feel free to look around, most of the projects are in here!',
 
   // The landing page's one section heading. It was "Selected work" until
   // 2026-09-20: everything Urvi has made is on the page, so "selected" was
