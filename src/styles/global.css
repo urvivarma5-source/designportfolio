@@ -6369,10 +6369,18 @@ html:has(.landing) {
    still spaces them with `space-between`, so the gaps stay equal; they are
    just measured between bigger boxes now.
 
-   --scrawl-w is 8px against lanes 5.5 units apart on a 30-unit box that
-   renders about 31px tall, so the lanes land about 5.7px apart and the ratio
-   is 1.4. ABOVE 1 on purpose: see the long note in src/scrawl.js for why the
-   marks' "under 1" rule does not transfer to a solid box.
+   --scrawl-w IS MOST OF THE LINK'S HEIGHT, and that is the whole trick. The
+   links render 28px tall, so 18px is about 0.64 of that, matching the
+   reference's 24-on-36. One lane alone nearly fills the pill top to bottom
+   and the eleven of them overlap heavily, so the end state is solid ink edge
+   to edge with no ground showing through.
+
+   The first build set this to 8px against five HORIZONTAL traverses and got
+   a pointed lozenge with bare corners and white slashes through it. Two
+   things were wrong and both matter: horizontal lanes cannot fill the ends
+   of a pill, however many you add, and a stroke a quarter of the height
+   cannot close the gaps between them. src/scrawl.js has the reference's real
+   numbers, read off its live markup rather than guessed from a recording.
 
    THE LABEL INVERTS ITSELF rather than being swapped for a light copy. It is
    painted white under `mix-blend-mode: difference`, so against the page it
@@ -6394,9 +6402,10 @@ html:has(.landing) {
      after exactly that happened. --bg follows the page, which is #f5f5f5
      everywhere but the About page. */
   background: var(--bg);
-  /* Clips the stroke to the pill. The path overshoots the box on purpose so
-     no corner is left bald, and without this the overshoot and the round caps
-     hang out either side as loose ends. The reference fills a pill and stops
+  /* Clips the ink to the pill, and it has a lot to clip: the lanes turn at
+     y -12 and 48 on a 36-unit box and run out to x -12 and 112, all of it
+     deliberately outside the box so no corner is left bald. Without this the
+     overshoot hangs out on every side. The reference fills a pill and stops
      at its edge. */
   overflow: hidden;
 }
@@ -6411,7 +6420,7 @@ html:has(.landing) {
   overflow: visible;
   fill: none;
   stroke: var(--m-ink);
-  stroke-width: var(--scrawl-w, 8px);
+  stroke-width: var(--scrawl-w, 18px);
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;

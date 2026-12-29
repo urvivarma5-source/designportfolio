@@ -2499,6 +2499,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The scrawl fills the pill now.** Urvi: "there is too much white space ... the end state should be more filled". The first build was guessed from the recording; this one was read off two26.studio's own `.stroke-fill` markup, which settles the construction in a minute: six **tall loops**, a stroke of **24 on a 36-unit box** (0.65 of the link's height), and a **solid** end state. The old path was five horizontal traverses at an 8px stroke, a quarter of the height, and it rendered as a pointed lozenge with bare corners and white slashes through it. Horizontal lanes cannot fill the ends of a pill however many you add, and a quarter-height stroke cannot close the gaps between them. Replaced with 11 leaning near-vertical lanes on a 100 x 36 box at an 18px stroke, turns overshooting to y -12/48 and x -12/112 so no cap shows as a taper. The lean is what makes the ink arrive diagonally, as the reference does: checked at 25/50/75/100% and the leading edge is a slant at every stage, with the end state solid edge to edge on both grounds and at 375. Lane count is set by the widest link, since the viewBox stretches and the stroke does not. The geometry is **generated**: `tools/scrawl/gen.mjs`, verified to reproduce the shipped string byte for byte (§13.12, `src/scrawl.js`, `tools/scrawl/gen.mjs`, global.css THE SCRAWL) |
 | _pending_ | **The four parked landing-page directions are deleted.** Urvi's call on 2026-12-29, having kept them reachable but unlinked since they were built: the pixel living room, the shelf strip, the scatter and the 3D object field. Out with them: `src/pages/Lab.jsx` and the six components, `src/three/`, `src/voxels.json`, three generated manifests, `tools/room/`, `tools/three/`, `tools/pixel-art/`, three `public/` sprite folders, the four `art:*` scripts, the `three` / `@react-three/fiber` / `@react-three/drei` dependencies, Space Grotesk (nothing else used it), `--room-label`, and 883 lines of CSS. The 984kB Lab chunk is gone and the bundle is one 577kB file; `Suspense` and `lazy` came out of `App.jsx` with the last lazy route. The `/lab/*` paths now fall through to the catch-all and render "Not found", verified. **§12 is condensed from 535 lines to 80**, keeping only what the work taught: render and look every time (the rule that produced the marks), the four codixel failure modes that raise no error, what the 64px grid would not allow, and why Urvi dropped the whole direction. The code is in git history (§12, §1 file map, `src/App.jsx`, `index.html`, `package.json`) |
 | _pending_ | **The scrawl is back, in black, on the header's three plain links.** Urvi asked for it on 2026-12-29, and this is the reference's own case: the recording the whole thing was measured against is the two26.studio nav pill, not a mark. One serpentine path in `src/scrawl.js`, drawn on by running `stroke-dashoffset` to zero over the measured 300ms, with `pathLength="100"` so the dash array is a percentage and survives edits to the path. The label is painted white under `mix-blend-mode: difference`, so it resolves to near-black over the page and to white over the ink and tracks the stroke as the stroke is drawn; a timed colour change cannot, because for 300ms half the label is over each. Two non-obvious requirements, both found by rendering: the link must carry the page's ground as a background or the blend has no backdrop and all three links vanish, and it must clip to its pill or the path's deliberate overshoot hangs out as loose ends. **The marks' "stroke over lane spacing under 1" rule is deliberately broken here (1.4)**: that rule is about line art, and a nav link is a solid box. Also corrects §13.12, which promised the deleted 2026-12-28 build was "in git". It never was: those files were created and deleted between commits (§13.12, `src/scrawl.js`, `src/components/Nav.jsx`, global.css THE SCRAWL) |
 | _pending_ | **The mobile nav fallback had never run.** Below 760px `.nav-links` is supposed to become a right-aligned wrapping cluster, and the media query sets `flex`, `gap`, `flex-wrap` and `justify-content` on it. All four were inert: above 760 the element is `display: contents` so it has no box of its own, and the query never changed that back. The links were being squeezed as flex items of `.nav` and spilling their boxes, invisible until the scrawl's `overflow: hidden` clipped "photography" to "photograpl". The query restores `display: flex` and gives the links `flex: none`. At 375 the nav now takes two rows with nothing clipped and no overflow; at 1440 the five gaps are still equal at 245 (§13.8, §13.12, global.css NAV — SPREAD VARIANT) |
@@ -3902,20 +3903,49 @@ plain links. That is the reference's own case: the recording measured above is
 a **nav pill**, not a mark. `src/scrawl.js` holds the path, `.nav-scrawl`
 holds the paint, `Nav.jsx` puts one SVG behind each plain link's label.
 
+**The reference was read, not guessed at.** The first build worked from the
+recording alone and got the construction wrong. Opening two26.studio and
+inspecting its own `.stroke-fill` markup settled three things in a minute
+that frame-counting never would have:
+
+| | two26 | Why it matters |
+| --- | --- | --- |
+| Path | six **tall loops** marching left to right | Not horizontal traverses |
+| Stroke | `24` on a 36-unit box, so **0.65 of the link's height** | One lane alone nearly fills the pill |
+| End state | a **solid** pill, edge to edge | No ground shows through at rest-after-hover |
+
+The first build was five horizontal traverses at an 8px stroke, about a
+quarter of the height. It rendered as a pointed lozenge with bare corners and
+white slashes through it, which is what Urvi saw. Two separate things were
+wrong: **horizontal lanes cannot fill the ends of a pill**, however many you
+add, because the pill's curve cuts them short, and **a stroke a quarter of
+the height cannot close the gaps** between them.
+
 | | Value | Why |
 | --- | --- | --- |
-| Path | 5 traverses, y 28 to 1 on a 30-unit box | Lanes 5.5 units apart |
-| x range | -4 to 104 | Turns fall outside the box, so no corner is bald |
+| Path | 11 leaning near-vertical lanes on a 100 x 36 box | A vertical lane covers the full height wherever it lands, the ends included |
+| Lean | 0.55 of the lane spacing | What makes the ink arrive **diagonally**: mid-draw the leading edge is a slant, not a straight wipe |
+| Overshoot | turns at y -12 and 48, ends at x -12 and 112 | Every turn falls outside the box, so no cap shows as a taper |
 | `pathLength` | `100` | Renames the path's length, so the dash array is a percentage and survives any edit to `d` |
-| Stroke | `8px`, `non-scaling-stroke` | The viewBox is stretched per link; the stroke must not stretch with it |
-| Ratio | **1.4, above 1** | See below |
+| Stroke | `18px`, `non-scaling-stroke` | 0.64 of the 28px link, matching the reference's 24-on-36 |
 | Draw | `stroke-dashoffset` 100 to 0 over 300ms | The measured 1.05s to 1.35s |
+
+**Eleven lanes is set by the widest link, not the narrowest.** The viewBox is
+stretched per link and the stroke is not, so the lanes spread as the box gets
+wider while the stroke stays 18px. Eleven keeps the spacing under the stroke
+out to about 150px, which covers "photography" at 114px with room over. A
+narrower link just overlaps more, which costs nothing.
+
+**The geometry is generated, not hand-written and not copied.**
+`tools/scrawl/gen.mjs` builds the path from six numbers and `node
+tools/scrawl/gen.mjs` reprints it; `src/scrawl.js` carries the output. Edit
+the parameters, not the path, or the two fall out of step.
 
 **The marks' "under 1" rule does not transfer, and this is the trap.** That
 rule exists because a mark is line art and a box-wide stroke swallows it. A
 nav link is not line art; it is a solid box, and the reference fills it solid.
-So here the ratio is deliberately **above** 1 and one direction covers. Carry
-either number across and you get the wrong answer in both directions.
+So here the ratio is deliberately far **above** 1 and one direction covers.
+Carry either number across and you get the wrong answer in both directions.
 
 **The label inverts itself.** It is painted white under
 `mix-blend-mode: difference`, so against the page it resolves to near-black
@@ -3932,9 +3962,9 @@ Two things this needs that are not obvious, both found by rendering:
    the label its own white, and all three links vanish into the page. `--bg`
    therefore moves with the page: it is `#f5f5f5` everywhere and `#ffffff`
    under `body:has(.about)`.
-2. **The link must clip to its pill.** The path overshoots the box on purpose,
-   so without `overflow: hidden` the overshoot and the round caps hang out
-   either side as loose ends.
+2. **The link must clip to its pill**, and it has a lot to clip now that the
+   turns sit a third of the box outside it on every side. Without
+   `overflow: hidden` the overshoot hangs out as loose ends.
 
 **It also uncovered a bug that had been live for a day.** Below 760px the nav
 is supposed to fall back to a right-aligned wrapping cluster, and that media
@@ -3944,8 +3974,8 @@ None of them had ever applied: above 760 `.nav-links` is `display: contents`
 so the wrapper had no box and every property was ignored. The links were
 squeezed as flex items of `.nav` and spilled their boxes, which nothing showed
 until `overflow: hidden` clipped "photography" to "photograpl". The query now
-restores `display: flex` and gives the links `flex: none`. At 375 the nav
-takes two rows and nothing is clipped.
+restores `display: flex` and gives the links `flex: none`. At 375 nothing is
+clipped and there is no horizontal scroll.
 
 Also, and separately: **a mask id has to be unique per instance**, because a
 mark can be on the page twice at once, in the landing grid and on a work card.
