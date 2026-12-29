@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Mark, { markFor } from './Mark'
 import { getCaseStudy } from '../caseStudies'
 import { categories } from '../projects'
+import { SCRAWL_PATH, SCRAWL_VIEWBOX } from '../scrawl'
 
 // A grid of cards under a row of category tabs, after the reference's own
 // index: a tall cover, then one line of title and discipline, then a grey
@@ -145,7 +146,21 @@ export default function WorkGrid() {
             className="work-tab"
             onClick={() => setActive(tab.id)}
           >
-            {tab.label}
+            {/* The selected tab is already solid ink, so it gets no scrawl:
+                there is nothing left for the pen to fill. Same reason the
+                nav's last item, the contact pill, goes without one. */}
+            {active !== tab.id && (
+              <svg
+                className="work-scrawl"
+                viewBox={SCRAWL_VIEWBOX}
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d={SCRAWL_PATH} pathLength="100" />
+              </svg>
+            )}
+            <span className="work-tab__label">{tab.label}</span>
           </button>
         ))}
       </div>

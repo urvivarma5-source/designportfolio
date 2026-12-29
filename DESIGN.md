@@ -2544,6 +2544,9 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **Every case study is now white; only the landing page keeps the grey.** `body:has(.project)` joins `body:has(.about)` in overriding `--bg`. Overriding the TOKEN and not just `background` is the point: sections inside a case study tint themselves by mixing against `--bg`, so setting the background alone would leave those tints mixed against the old grey (§2.1) |
+| _pending_ | **The work filters take the nav's scrawl.** Same path, same 500ms, same ease; only the pen changes, and it is derived rather than copied: 0.643 of the element height, so 18px on a 28px nav link becomes **25px** on a 39px pill. The selected tab gets no scrawl, being solid ink already. Documents the trap for the next reuse, that lane spread is set by the WIDEST element and gaps past ~275px, because `non-scaling-stroke` spreads lanes with width while the pen stays put (§13.12, `WorkGrid.jsx`, `--tab-scrawl-w`, debug control) |
+| _pending_ | **The SMARTER problem cards line up.** They were flex with `margin-top: auto`, which bottom-aligned the tinted band and left its TOP ragged: a three-line card started its tint 44px above its two-line neighbours, and since the tint is a visible block the row read as broken. Bottom-aligning fixes the wrong half. The band needs the same top AND bottom in every card, so the cards share row tracks via **subgrid** (`.sm-probs`, `.sm-prob`) |
 | _pending_ | **The 85 case-study illustrations move onto the site palette.** They carried **24 colours between them with no two case studies sharing a palette**, none of them a site colour; they now use nine. The mapping is by ROLE, not hue, which two cases prove: `#2F6454` is tctd's subject (cabinet, building, crowd) and goes to the palette green, while `#2D6A4F` is Guide's dashed blob *behind* the figure and goes to a new `--illus-blush`, because mapped by hue it came out louder than the thing it sits behind. `guide1/mark-check.svg` and `guide2/icon-target.svg` use that same blob green as their subject, a tick and a target, so `OVERRIDES` keeps them green: the only two places in 85 files where colour alone gets the role wrong. Recolouring the art alone left every study mismatched, its heading in the old teal against new green artwork, so `--cs-green`, `--g-green` and `--n-green` moved too. **The rest of the per-study colour has not**, and that is the open piece. `--illus-blush` is the one palette entry no component reads; the SVGs carry the literal hex because they load as `<img>`. New §14b (§2.1, §14b, `tools/illus/`, all 85 `src/assets/*/*.svg`, global.css) |
 | _pending_ | **The case-study icons wear the marks' ring.** Urvi, 2026-12-29: adapt the existing graphics to the symbol language rather than replace them. A border and padding on the `<img>`, so no asset changes and the outer box does not move. Five treatments were rendered into a real card at real size and judged there; the reasoning and the four rejects are in §4.13. Scoped to `.sm--symbol-icons`, sensor library only, at Urvi's instruction (§4.13, global.css, `SmarterLibPage.jsx`) |
 | _pending_ | **A local-only debug panel.** Urvi asked for one whose controls change over time, starting with a slider for the scrawl's stroke thickness. Adding a control is one entry in `src/debug/controls.js`; the panel builds itself from that array. Each control writes a CSS custom property on `<html>` and the stylesheet reads it with the shipped value as its fallback (`var(--scrawl-w, 18px)`), so the property is normally unset, the panel only ever adds an override, and Reset removes it rather than setting it back. Values persist in `localStorage`; **Copy CSS** is how a value that survives the squint gets back into `global.css`. Gated twice so it cannot reach the live site: a hostname test in `main.jsx`, and a dynamic `import()` so Vite splits it into its own chunk. Verified on the built output, main bundle has no occurrence of `uv-debug-root` and the panel is a separate 2.8kB chunk; the hostname test is what lets it still work under `npm run preview`. New §14, Open threads becomes §15 (§14, `src/debug/`, `src/main.jsx`, global.css THE DEBUG PANEL) |
@@ -3950,6 +3953,32 @@ foot baseline 852.
   generated, but anyone hand-editing one must not rescale it.
 
 ### 13.12 The hover, and the scrawl on the nav
+
+> **REUSING THE SCRAWL ON A NEW ELEMENT (added 2026-12-29, when the work
+> filters took it).** Two numbers have to be re-derived, and only one of them
+> is obvious.
+>
+> 1. **The pen width is a ratio of the element's HEIGHT, not a constant.**
+>    The nav link is 28px and takes 18px, so the ratio is **0.643**. A 39px
+>    filter pill therefore takes **25px**. Copying 18px across would have
+>    left the pill looking half-inked.
+> 2. **The lane spread is set by the WIDEST element that uses it.** This is
+>    the one that bites. `vector-effect: non-scaling-stroke` holds the pen at
+>    a width in screen pixels while `preserveAspectRatio="none"` stretches
+>    the box, so the eleven lanes spread apart as an element widens and the
+>    pen does not spread with them. Coverage is worst at the widest element,
+>    never the average. Widest pill is "Product Design" at 173px: a 15.7px
+>    lane pitch against a 25px pen still overlaps 1.6x, so it stays solid.
+>    The nav's widest is 114px at 1.7x. **Past roughly 275px the lanes gap**,
+>    and the fix is more lanes from `tools/scrawl/gen.mjs`, not a fatter pen,
+>    which would only round the ends over.
+>
+> The label inverts by `mix-blend-mode: difference` on a white span, never by
+> a second colour transition timed to match. The blend tracks the ink at
+> every frame for free; a timed transition has to be kept in step by hand and
+> drifts the moment the duration changes. The element must not become a
+> stacking context, or the blend sees transparency instead of the page.
+
 
 Two different things, built six months of passes apart, and the rule that
 governs one is wrong for the other.

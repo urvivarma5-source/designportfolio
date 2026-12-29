@@ -737,6 +737,11 @@ body {
 
 /* The tabs sit directly over the cards, so they take the same face. */
 .work-tab {
+  position: relative;
+  /* Clips the scrawl to the capsule. The pen overshoots the box top and
+     bottom by a third of the height, which is what fills the ends; without
+     this the overshoot hangs outside the pill. */
+  overflow: hidden;
   font-family: var(--small);
   font-size: 12px;
   font-weight: 600;
@@ -748,12 +753,69 @@ body {
   border-radius: 999px;
   padding: 11px 20px;
   cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
+/* No `color` here: the label inverts itself against the ink, below. */
 .work-tab:hover {
-  color: var(--accent);
   border-color: var(--accent);
+}
+
+/* THE PILLS TAKE THE NAV'S SCRAWL (Urvi, 2026-12-29: "implement the same to
+   these, scale the thickness properly to this size of pill").
+
+   SAME path, SAME 500ms, SAME ease. Only the stroke changes, and it is not a
+   guess: the nav link is 28px tall and takes an 18px pen, a ratio of 0.643.
+   A pill measures 39px, so 0.643 x 39 = 25px.
+
+   The lane spread is the thing that can go wrong when this is reused, and it
+   is worth stating. `non-scaling-stroke` holds the pen at a width in screen
+   pixels while `preserveAspectRatio: none` stretches the box, so the eleven
+   lanes spread apart as an element gets wider while the pen does NOT get
+   wider with them. Coverage is therefore set by the WIDEST element, not the
+   average. Widest pill is "Product Design" at 173px: 173 / 11 lanes = a 15.7px
+   pitch against a 25px pen, so lanes still overlap 1.6x and the fill stays
+   solid. The nav's own widest is 114px at 1.7x, so the pills are very
+   slightly looser than the header and still have no gaps. A pill wider than
+   about 275px WOULD gap, and would need more lanes from tools/scrawl/gen.mjs
+   rather than a fatter pen. See DESIGN.md 13.12. */
+.work-scrawl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition:
+    stroke-dashoffset 500ms cubic-bezier(0.45, 0, 0.55, 1),
+    stroke-width 500ms cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.work-tab:hover .work-scrawl,
+.work-tab:focus-visible .work-scrawl {
+  stroke-dashoffset: 0;
+  stroke-width: var(--tab-scrawl-w, 25px);
+}
+
+/* The label is white and blends by difference, exactly as `.nav-label` does,
+   so it tracks the ink instead of being timed against it: black while the
+   pill is empty, white wherever the pen has already been, and correct at
+   every frame in between with no second transition to keep in step. It also
+   means the selected tab, which is solid ink already, reads white from the
+   same rule. The button must NOT become a stacking context or the blend
+   would see transparency rather than the page. */
+.work-tab__label {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  mix-blend-mode: difference;
 }
 
 .work-tab[aria-selected='true'] {
@@ -4410,7 +4472,14 @@ body {
    white with it, which is also how they were. */
 /* --bg moves with the page, not just the paint, because the nav links read it
    to give their blend mode a backdrop. See THE SCRAWL. */
-body:has(.about) {
+/* The landing page is the only thing that sits on the grey. Everything you
+   READ sits on white: the about page, and every case study. Urvi asked for
+   this on 2026-12-29, and it is why `--bg` is a token rather than a literal.
+   Overriding the token and not just `background` matters, because sections
+   inside a case study tint themselves by mixing against `--bg`; set the
+   background alone and those tints stay mixed against the old grey. */
+body:has(.about),
+body:has(.project) {
   --bg: #ffffff;
   background: var(--bg);
 }
@@ -4892,7 +4961,11 @@ body:has(.about) {
      smarterParts.jsx and DESIGN.md §4.13. `auto-fit` sized this by the space
      available and put six cards in four columns. */
   grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
-  gap: calc(51px * var(--sm-k));
+  /* Four tracks per row of cards, because each card is a subgrid spanning
+     four. `column-gap` only, since the row gap would otherwise open up
+     BETWEEN a card's own four rows. */
+  column-gap: calc(51px * var(--sm-k));
+  row-gap: 0;
   margin-top: var(--sm-block);
   overflow: clip;
   overflow-clip-margin: 56px; /* a literal, see §9.15 */
@@ -4902,10 +4975,21 @@ body:has(.about) {
   grid-column: span var(--last-span, 1);
 }
 
+/* SUBGRID, so the four rows line up ACROSS the cards, not just within one.
+   This was flex + `margin-top: auto` on the band, which bottom-aligned the
+   band and left its TOP edge ragged: a three-line card started its tint 44px
+   higher than its two-line neighbours, and because the tint is a visible
+   block the row read as broken. Bottom-aligning solves the wrong half of the
+   problem. The band needs the same top AND bottom in every card, which means
+   the cards must share row tracks, which means subgrid. The four rows are
+   icon, title, note, band. The dashed frame is the card's first child but is
+   absolutely positioned, so it takes no track. */
 .sm-prob {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  align-content: start;
   padding: calc(37px * var(--sm-k)) 0 0;
   text-align: center;
 }
@@ -4932,10 +5016,12 @@ body:has(.about) {
   color: var(--sm-blue);
 }
 
-/* `margin-top: auto` is what bottom-aligns the band across the row. */
+/* The band fills its shared track, so every card's tint is the same height,
+   and the copy sits in the middle of it however many lines it runs to. */
 .sm-prob__text {
   position: relative;
-  margin-top: auto;
+  display: grid;
+  align-content: center;
   padding: calc(20px * var(--sm-k)) calc(24px * var(--sm-k)) calc(24px * var(--sm-k));
   font-size: max(12px, calc(20px * var(--sm-k)));
   line-height: 1.4;

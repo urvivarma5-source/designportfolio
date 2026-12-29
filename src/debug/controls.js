@@ -37,4 +37,15 @@ export const CONTROLS = [
     step: 0.5,
     note: 'The nav hover\u2019s pen. 18 is 0.64 of the 28px link.',
   },
+  {
+    id: 'tab-scrawl-w',
+    label: 'Pill scrawl',
+    css: '--tab-scrawl-w',
+    unit: 'px',
+    value: 25,
+    min: 0,
+    max: 48,
+    step: 0.5,
+    note: 'The work filters\u2019 pen. The same 0.64, of a 39px pill.',
+  },
 ]
