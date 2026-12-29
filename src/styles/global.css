@@ -91,11 +91,28 @@
      proportions rather than to Times.
      ======================================================================= */
   --display: 'Clash Display', 'Figtree', 'Inter', system-ui, sans-serif;
+  /* THE CASE STUDIES' HEADING FACE, and theirs alone. Urvi picked it on
+     2026-12-29 from five pairings set against a real fragment of the sensor
+     library study. Zodiak is a high-contrast serif from the same foundry as
+     Satoshi and Clash Display, so it belongs beside them without repeating
+     either, and it turns a case study into something that reads as its own
+     publication rather than more of the landing page.
+
+     It also fixes a real defect. Every case study sets its section titles
+     and pull quotes in italic, and Clash Display HAS NO ITALIC: those were
+     rendering as a browser-faked slant. Zodiak ships a true italic. Check
+     this before swapping the face again, with
+     `[...document.fonts].map(f => f.family + ' ' + f.style)`. */
+  --display-cs: 'Zodiak', 'Source Serif 4', Georgia, serif;
   --body: 'Satoshi', 'Figtree', 'Inter', system-ui, sans-serif;
   --small: 'Figtree', 'Inter', system-ui, sans-serif;
   /* The weight --display is drawn at. A token so a heading cannot be set
      to one weight here and another there. */
   --display-wght: 500;
+  /* Body is Medium, not Regular. Urvi, 2026-12-29: "satoshi medium". At 400
+     Satoshi went thin against the headings on a #f5f5f5 ground, which is not
+     white and gives back less contrast than paper does. */
+  --body-wght: 500;
 
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   /* The pixel room's hover labels. A bitmap face was tried here and doubled
@@ -117,6 +134,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--body);
+  font-weight: var(--body-wght);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -352,6 +370,7 @@ body {
 
 .sub {
   font-family: var(--body);
+  font-weight: var(--body-wght);
   font-size: calc(clamp(13px, 0.88vw, 15px) * var(--copy-scale, 1));
   line-height: 1.6;
   color: var(--muted);
@@ -951,6 +970,7 @@ body {
 .wcard__title {
   margin: 0;
   font-family: var(--body);
+  font-weight: var(--body-wght);
   font-size: clamp(13px, 0.95vw, 15px);
   font-weight: 600;
   line-height: 1.3;
@@ -1164,7 +1184,7 @@ body {
      are Clash Display and every body is Satoshi. The block tokens stay,
      because the rest of this block's sizes and tracking are still the
      export's and still read against these names. */
-  --cs-display: var(--display);
+  --cs-display: var(--display-cs);
   --cs-body: var(--body);
 
   /* The artwork's frame is 1500pt of content; this page is 1180px wide, so
@@ -1187,6 +1207,7 @@ body {
   max-width: 1180px;
   margin: clamp(30px, 5vh, 64px) auto 0;
   font-family: var(--body);
+  font-weight: var(--body-wght);
   /* The artwork's body setting: Source Sans 24/30 with 0.05em tracking. The
      line-height is a ratio so it scales with --cs-k; the tracking is relative
      already. Both are the export's own values — the block read noticeably
@@ -2693,7 +2714,7 @@ body {
   --g-band: #f5f8ff; /* the tint strip behind a row of text */
 
   /* Was Roboto Slab, the export's face. See the note on --cs-display. */
-  --g-display: var(--display);
+  --g-display: var(--display-cs);
 
   --g-k: 0.7877; /* 1180 / 1498 — see the note above */
   --g-bleed: calc(26px * var(--g-k)); /* how far a band runs past its row */
@@ -2709,6 +2730,7 @@ body {
   max-width: 1180px;
   margin: clamp(30px, 5vh, 64px) auto 0;
   font-family: var(--body);
+  font-weight: var(--body-wght);
   /* The artwork's body setting: Source Sans 24/32. */
   font-size: max(12px, calc(24px * var(--g-k)));
   line-height: 1.34;
@@ -4075,7 +4097,7 @@ body {
      in as Bodoni Moda, Articulat CF as Figtree. Since 2026-12-29 the site has
      one type system, so both now point at it. Of the two old picks, Figtree
      survives as the site's small face. */
-  --n-display: var(--display);
+  --n-display: var(--display-cs);
   --n-body: var(--body);
 
   --n-gap: clamp(56px, 8vw, 128px);
@@ -4388,6 +4410,7 @@ body:has(.about) {
   margin: 0 auto;
   padding: 0 clamp(20px, 5vw, 64px) clamp(64px, 10vh, 140px);
   font-family: var(--body);
+  font-weight: var(--body-wght);
   font-size: clamp(15px, 1.15vw, 17px);
   line-height: 1.62;
   color: var(--ink);
@@ -4522,7 +4545,7 @@ body:has(.about) {
   --sm-band: #f4f5f6;
   --sm-sheet: #fcfcfc;
 
-  --sm-display: var(--display);
+  --sm-display: var(--display-cs);
   /* The section label's face, the same slab TCTD's `.cs-num` uses. It was
      referenced by `.sm-label` but never defined, so every section label had
      been falling back to the block's sans. */
@@ -4548,6 +4571,7 @@ body:has(.about) {
   max-width: 1180px;
   margin: clamp(30px, 5vh, 64px) auto 0;
   font-family: var(--body);
+  font-weight: var(--body-wght);
   /* TCTD's body setting: Source Sans 24/30, tracked. Both inherit. */
   font-size: max(12px, calc(24px * var(--sm-k)));
   line-height: 1.25;
@@ -5490,6 +5514,7 @@ body:has(.about) {
   border-radius: calc(8px * var(--sm-k));
   background: var(--sm-band);
   font-family: var(--body);
+  font-weight: var(--body-wght);
   font-size: max(12px, calc(18px * var(--sm-k)));
   font-weight: 600;
   line-height: 1.2;
@@ -6490,6 +6515,7 @@ body:has(.about) {
   margin: 1.15rem auto 0;
   max-width: 30rem;
   font-family: var(--body);
+  font-weight: var(--body-wght);
   font-size: 0.9375rem;
   font-weight: 400;
   line-height: 1.6;
@@ -6521,6 +6547,7 @@ body:has(.about) {
 
 .field__caption-blurb {
   font-family: var(--body);
+  font-weight: var(--body-wght);
   font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--muted);
@@ -6559,6 +6586,7 @@ body:has(.about) {
   border: 1px solid var(--ink);
   border-radius: 2px;
   font-family: var(--body);
+  font-weight: var(--body-wght);
   font-size: 0.875rem;
   color: var(--ink);
   text-decoration: none;
@@ -6808,6 +6836,7 @@ html:has(.landing) {
   transform: translateX(-50%);
   width: 130%;
   font-family: var(--body);
+  font-weight: var(--body-wght);
   font-size: 10.5px;
   font-weight: 500;
   line-height: 1.25;
@@ -6895,6 +6924,7 @@ html:has(.landing) {
 .marks__blurb {
   margin: 0;
   font-family: var(--body);
+  font-weight: var(--body-wght);
   font-size: clamp(14px, 1.011vw, 19.2px);
   line-height: 1.25;
   color: var(--m-ink);
@@ -7011,6 +7041,7 @@ html:has(.landing) {
   margin-top: clamp(20px, 3.153vw, 60px);
   padding-top: clamp(12px, 1.103vw, 21px);
   font-family: var(--body);
+  font-weight: var(--body-wght);
   font-size: clamp(11px, 0.737vw, 14px);
   letter-spacing: 0.01em;
   color: var(--m-ink);

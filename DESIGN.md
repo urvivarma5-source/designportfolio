@@ -49,12 +49,16 @@ Update this file **in the same commit**. Specifically:
   standing exception is a case study, which keeps its own artwork's palette in a
   block-scoped token set — see [§4.9](#49-case-study--cs) and
   [§11b](#11b-case-studies). Those tokens are never promoted to `:root`.
-- **Never add a fourth face.** The site has exactly three: `--display` for
-  headings, `--body` for body, `--small` for anything at the 12px floor. See
-  [§2.2](#22-type). A block may keep its own *token name* pointing at one of the
-  three; it may not name a family. This replaces the old per-case-study face
-  matching, and it overrides the faces half of
-  [§11b](#11b-case-studies)'s fidelity rule, which still governs colour.
+- **Never add a fifth face.** The site has exactly four: `--display`
+  (Clash Display) for the site's own headings, `--display-cs` (Zodiak) for the
+  case studies' headings, `--body` (Satoshi) for body, `--small` (Figtree) for
+  anything at the 12px floor. See [§2.2](#22-type). A block may keep its own
+  *token name* pointing at one of the four; it may not name a family. This
+  replaces the old per-case-study face matching, and it overrides the faces
+  half of [§11b](#11b-case-studies)'s fidelity rule, which still governs
+  colour.
+- **Never set a case study's heading in `--display`, or a site page's in
+  `--display-cs`.** The split is the system. `.about` is a site page.
 - **Never set a heading's weight by hand.** Use `var(--display-wght)`. A heading
   at a weight of its own is how a page starts drifting from the rest.
 - **Never set text below 12px, anywhere but the landing page.** The landing's
@@ -209,17 +213,44 @@ product's own palette, which is the one this project was given.
 
 ### 2.2 Type
 
-**Three faces, and only three.** Set by Urvi on 2026-12-29. Every block on the
-site points its own type tokens at these, so there is one place to change a
+**Four faces, and only four, split along one line: the site speaks in Clash
+Display, the case studies speak in Zodiak.** Set by Urvi on 2026-12-29. Every
+block points its own type tokens at these, so there is one place to change a
 face and no page can drift away from the others.
 
 | Token | Stack | Used for |
 | --- | --- | --- |
-| `--display` | `'Clash Display', 'Figtree', 'Inter', system-ui, sans-serif` | Every heading, on every page, plus the `UV` wordmark and the landing's name |
-| `--body` | `'Satoshi', 'Figtree', 'Inter', system-ui, sans-serif` | Every body column and every card title |
+| `--display` | `'Clash Display', 'Figtree', 'Inter', system-ui, sans-serif` | **The site's own** headings: the landing's name, the `UV` wordmark, section and project titles, the About page, the Guide part tabs |
+| `--display-cs` | `'Zodiak', 'Source Serif 4', Georgia, serif` | **The case studies'** headings, and nothing else |
+| `--body` | `'Satoshi', 'Figtree', 'Inter', system-ui, sans-serif` | Every body column and every card title, everywhere |
 | `--small` | `'Figtree', 'Inter', system-ui, sans-serif` | Pills, badges, nav links, card categories, captions: everything at or near the 12px floor |
-| `--display-wght` | `500` | The weight `--display` is drawn at. A token so a heading cannot be 500 here and 600 there |
+| `--display-wght` | `500` | The weight both display faces are drawn at |
+| `--body-wght` | `500` | Medium, not Regular. Urvi: "satoshi medium". At 400 Satoshi went thin against the headings on `#f5f5f5`, which is not white and gives back less contrast than paper |
 | `--sans` | `'Inter', -apple-system, …` | Fallback only. Nothing sets it directly |
+
+#### Why the case studies get their own heading face
+
+Chosen from five pairings set against a real fragment of the sensor library
+study and compared at full size, not by name. Zodiak is from the same foundry
+as Satoshi and Clash Display, so it belongs beside them without repeating
+either, and it makes a case study read as its own publication rather than as
+more of the landing page.
+
+It also fixes a real defect. Every case study sets its section titles and pull
+quotes in italic, and **Clash Display has no italic cut**, so those were
+rendering as a browser-faked slant. Zodiak ships a true italic. Before
+swapping either display face again, check:
+
+```js
+[...document.fonts].map(f => f.family + ' ' + f.style)
+```
+
+The four rejected pairings, kept because the reasoning is the useful part:
+Clash Display over Source Serif 4 (best pure reading, keeps the faked italic);
+General Sans over Satoshi (safest, Clash with the personality turned down);
+Clash and Satoshi with Martian Mono on every label (the architecture
+inflection, cheapest to adopt); Archivo over Newsreader (furthest from the
+landing, also has no italic).
 
 **Weight is part of the display token's contract.** Clash Display is drawn at
 **500, Medium**, and all 45 heading rules set `font-weight: var(--display-wght)`
@@ -242,12 +273,19 @@ resolve to changed.
 
 | Block | Token | Was | Now |
 | --- | --- | --- | --- |
-| `.cs` | `--cs-display` | Roboto Serif / Roboto Slab | `var(--display)` |
-| `.g` | `--g-display` | Roboto Slab | `var(--display)` |
-| `.sm` | `--sm-display` | Roboto Serif | `var(--display)` |
+| `.cs` | `--cs-display` | Roboto Serif / Roboto Slab | `var(--display-cs)` |
+| `.g` | `--g-display` | Roboto Slab | `var(--display-cs)` |
+| `.sm` | `--sm-display` | Roboto Serif | `var(--display-cs)` |
 | `.sm` | `--sm-small` | Roboto Slab | `var(--small)` |
-| `.n` | `--n-display` | Bodoni Moda | `var(--display)` |
+| `.n` | `--n-display` | Bodoni Moda | `var(--display-cs)` |
 | `.n` | `--n-body` | Figtree | `var(--body)` |
+
+All four case-study blocks point at `--display-cs`. **`.about` does not**: it
+is the site's own page, not a case study, so its headings are Clash Display.
+That boundary is the whole point of having two display tokens, and it is
+verified by rendering: `/about` shows Clash Display and no Zodiak, a case
+study shows Zodiak plus one or three Clash (the nav wordmark, and the Guide's
+part tabs).
 
 This **overrides the faces half of [§11b](#11b-case-studies)'s fidelity rule**.
 That rule still holds for colour: every case study keeps its export's own
@@ -278,7 +316,7 @@ base path. §9.4 still applies to every other public asset.
 
 | Source | Families |
 | --- | --- |
-| Fontshare | `clash-display@variable` · `satoshi@variable`, one `<link>` each |
+| Fontshare | `clash-display@variable` · `satoshi@variable` · `zodiak@variable`, one `<link>` each |
 | Google | `Figtree` 400..700 · `Inter` 400..600 · `Space Grotesk` 400..600 |
 
 Six Google families came out on 2026-12-29: Newsreader, Bodoni Moda, Roboto
@@ -2454,6 +2492,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The case studies get their own heading face, and body goes Medium.** Urvi picked Zodiak from five pairings on 2026-12-29, each set against a real fragment of the sensor library study and compared at full size rather than by name. The split is now the system: `--display` (Clash Display) is the site's own voice, on the landing, the wordmark, section and project titles and the About page; `--display-cs` (Zodiak) is the case studies' and nothing else. It is from the same foundry as the other two, so it belongs without repeating either. It also fixes a defect the unified system introduced: every case study sets its section titles and pull quotes in italic and **Clash Display has no italic cut**, so those were a browser-faked slant; Zodiak ships a true one, confirmed by reading `document.fonts`. Body is `--body-wght: 500` on Urvi's "satoshi medium", because 400 went thin against the headings on `#f5f5f5`. The four rejected pairings are kept in §2.2 for their reasoning. Verified: `/about` renders Clash and no Zodiak, the case studies render Zodiak with a real italic, and no route has anything under 12px (§0.3, §2.2, §11b, `index.html`, global.css) |
 | _pending_ | **Three faces, and only three.** Urvi set the type system on 2026-12-29: Clash Display Medium for every heading, Satoshi for every body, Figtree for anything at the 12px floor. It replaced seven faces, each matched per page to its own Figma export under §11b's fidelity rule, which now governs colour only. `--display`, `--body`, `--small` and `--display-wght` live at `:root`, and every block token (`--cs-display`, `--g-display`, `--sm-display`, `--sm-small`, `--n-display`, `--n-body`) points at them, so there is one place to change a face. `--serif`, `--sans-copy`, `--cs-serif`, `--cs-slab`, `--g-slab`, `--sm-serif`, `--sm-slab` and `--deva` are gone rather than aliased; no rule names a family any more. All 45 heading rules take `var(--display-wght)` instead of the 400, 600 and 700 their old faces used, which is a real change in colour on the case studies. Verified on all 17 routes: three families render and nothing else, with Clash 500, Satoshi 400/600 and Figtree 500/700 all confirmed loaded rather than synthesised (§0.3, §2.2, §4.9, §4.10, §4.13, §11b, `index.html`, global.css throughout) |
 | _pending_ | **Nothing under 12px, except the landing.** Urvi, 2026-12-29. The floor is applied at each size's source: all **155** k-scaled case-study sizes are now `max(12px, calc(Npx * var(--k)))`, not swept once over the computed output, because `k` falls to 0.656 on `.cs` and `.sm` and 0.620 on `.g` at narrow widths, which is exactly where a one-time pass would have missed. A stylesheet audit found 14 offenders; the rendered pages held far more, because sizes inherit down `em` chains the CSS does not show. Nine non-scaled rules were raised by hand from 10 and 11px. Re-measured at 375 wide with `k` at its lowest: zero elements under 12px, zero overflow, zero clipped boxes on `.cs`, `.g` and `.sm`. The landing keeps its 10.5px labels and 11px foot, which come off Urvi's frame; all 26 remaining sub-12px nodes were confirmed to sit inside `.marks` (§0.3, §2.2, global.css throughout) |
 | _pending_ | **Six webfonts and a dead loader came out.** Newsreader, Bodoni Moda, Roboto Serif, Roboto Slab, Source Sans 3 and Mukta all left `index.html`. `src/fonts.js` is deleted with its call in `main.jsx`: it registered Self Modern through the FontFace API so the URL would pick up Vite's base path, but the woff2 files were never added, so for its whole life it issued two failing requests per page load and fell back to Newsreader. `public/fonts/` went with it. **The base-path contract is three places now, not four** (§7.2), and CLAUDE.md's rule 1 is updated to match. Figtree is requested as a range, `400..700`, because `.sm .sm-label` and `.sm-keygroup__head` set 700 and the old `400;500;600` list rendered them synthesised. The `UV` wordmark moved from Mukta 800 to the display face, so the nav mark and the landing's name are now the same letters drawn the same way, and the nav links moved from Satoshi to Figtree with the rest of the 12px chrome; gaps re-measured equal at 170 x 4. `ParticleName` still wants Mukta and is not mounted anywhere: §5.1 carries the warning for anyone reviving it (§2.2, §5.1, §7.2, `index.html`, `src/main.jsx`, `CLAUDE.md`) |
@@ -2618,7 +2657,7 @@ across the whole site ([§2.2](#22-type)). Three halves of it still stand:
 | --- | --- |
 | Colour | **Yes.** The artwork's palette lives in `.cs` as block-scoped tokens ([§4.9](#49-case-study--cs)) and is the one documented exception to the palette rule in [§0.3](#03-rules-that-are-not-negotiable) |
 | Sizes, line-heights, tracking, measures | **Yes.** All of them, as point values times `k` |
-| Faces and weights | **No.** Headings are `--display` at 500, body is `--body`, site-wide |
+| Faces and weights | **No.** Headings are `--display-cs` (Zodiak) at 500, body is `--body` (Satoshi) at 500 |
 
 The history is worth keeping, because it is what the sizes were read against.
 The serif was first swapped for the site's old `--serif`, on the assumption that

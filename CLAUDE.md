@@ -48,12 +48,14 @@ library, no state manager.
    stalled ticker cannot leave the page blank. See §9.1.
 5. **Never add a colour outside the palette** in §2.1 without adding it as a
    token there first, with a stated role.
-5b. **Never add a fourth typeface, and never set text below 12px off the
-   landing page.** The site has three faces: `--display` (Clash Display,
-   headings, always at `var(--display-wght)`), `--body` (Satoshi) and `--small`
-   (Figtree). No rule may name a family. Any size multiplied by a `k` factor
-   must be written `max(12px, calc(...))`, because `k` drops to 0.62 at narrow
-   widths. See §2.2.
+5b. **Never add a fifth typeface, and never set text below 12px off the
+   landing page.** Four faces, split on one line: `--display` (Clash Display)
+   is the site's own headings, `--display-cs` (Zodiak) is the case studies'
+   headings and nothing else, `--body` (Satoshi) is body, `--small` (Figtree)
+   is anything at the 12px floor. Headings take `var(--display-wght)`, body
+   takes `var(--body-wght)`. No rule may name a family. Any size multiplied by
+   a `k` factor must be written `max(12px, calc(...))`, because `k` drops to
+   0.62 at narrow widths. See §2.2.
 6. **No dark mode.** The sparkle palette is tuned for a white ground. This is a
    deliberate single-look design.
 7. **When adding a key to `content.js`, save that file before the component that
