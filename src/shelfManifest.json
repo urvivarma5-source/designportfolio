@@ -1,0 +1,301 @@
+{
+  "width": 1886,
+  "height": 236,
+  "ground": 230,
+  "plank": 176,
+  "bench": "bench.png",
+  "figure": {
+    "x": 96,
+    "y": 40,
+    "w": 140,
+    "h": 190,
+    "z": 36,
+    "idle": "girl-idle.png",
+    "sheet": "girl-sheet.png",
+    "frames": 13,
+    "raise": 4,
+    "cycle": 8,
+    "title": "Urvi Varma",
+    "blurb": "Product Designer II at the University of Utah."
+  },
+  "objects": [
+    {
+      "name": "matryoshka",
+      "x": 304,
+      "y": 131,
+      "w": 50,
+      "h": 45,
+      "z": 20,
+      "file": "matryoshka.png",
+      "href": "/work/smarter-station-navigator",
+      "title": "Making a Sensor Station Navigable",
+      "blurb": "Product design for the SMARTER sensor station."
+    },
+    {
+      "name": "swatch-fan",
+      "x": 366,
+      "y": 124,
+      "w": 55,
+      "h": 52,
+      "z": 20,
+      "file": "swatch-fan.png",
+      "href": "/work/smarter-sensor-library",
+      "title": "A Library You Can Compare Sensors In",
+      "blurb": "A component library built for comparison."
+    },
+    {
+      "name": "ring-binder",
+      "x": 516,
+      "y": 122,
+      "w": 45,
+      "h": 54,
+      "z": 20,
+      "file": "ring-binder.png",
+      "href": "/work/smarter-ehie-process-map",
+      "title": "Mapping a Research Data Workflow",
+      "blurb": "Nine diagrams that settled a workflow."
+    },
+    {
+      "name": "guide-volumes",
+      "x": 568,
+      "y": 123,
+      "w": 34,
+      "h": 53,
+      "z": 20,
+      "file": "guide-volumes.png",
+      "href": "/work/search-experience-for-guide",
+      "title": "Building a Robust Search Experience",
+      "blurb": "Search for Guide, in two parts."
+    },
+    {
+      "name": "twist-timer",
+      "x": 758,
+      "y": 120,
+      "w": 45,
+      "h": 56,
+      "z": 20,
+      "file": "twist-timer.png",
+      "href": "/work/co-design-with-students-with-adhd",
+      "title": "Co-Designing with Students with ADHD",
+      "blurb": "Graduate students as design partners."
+    },
+    {
+      "name": "filing-cabinet",
+      "x": 810,
+      "y": 117,
+      "w": 46,
+      "h": 59,
+      "z": 20,
+      "file": "filing-cabinet.png",
+      "href": "/work/filling-cabinets-to-fingertips",
+      "title": "Filling Cabinets to Fingertips",
+      "blurb": "Paper records onto a phone."
+    },
+    {
+      "name": "brass-compass",
+      "x": 1034,
+      "y": 119,
+      "w": 43,
+      "h": 57,
+      "z": 20,
+      "file": "brass-compass.png",
+      "href": "/work/ux-research-and-design-with-ai",
+      "title": "PeacePath",
+      "blurb": "AI augmented research and design."
+    },
+    {
+      "name": "scroll-map",
+      "x": 1123,
+      "y": 129,
+      "w": 55,
+      "h": 47,
+      "z": 20,
+      "file": "scroll-map.png",
+      "href": "/work/navigating-campus-spaces",
+      "title": "Navigating Campus Spaces",
+      "blurb": "Wayfinding research on campus."
+    },
+    {
+      "name": "swiss-army-knife",
+      "x": 1186,
+      "y": 122,
+      "w": 52,
+      "h": 54,
+      "z": 20,
+      "file": "swiss-army-knife.png",
+      "href": "/work/employee-tool-use-at-intuit",
+      "title": "Mapping Employee Tool Use at Intuit",
+      "blurb": "How staff actually used their tools."
+    },
+    {
+      "name": "reading-glasses",
+      "x": 1274,
+      "y": 149,
+      "w": 63,
+      "h": 27,
+      "z": 20,
+      "file": "reading-glasses.png",
+      "href": "/work/elderease",
+      "title": "ElderEase",
+      "blurb": "Designing for older users."
+    },
+    {
+      "name": "framed-canvas",
+      "x": 1486,
+      "y": 121,
+      "w": 50,
+      "h": 55,
+      "z": 20,
+      "file": "framed-canvas.png",
+      "href": "/work/website-redesign-for-ngma-mumbai",
+      "title": "Redesigning the NGMA Mumbai Website",
+      "blurb": "A gallery site, rebuilt."
+    },
+    {
+      "name": "sweet-jar",
+      "x": 1544,
+      "y": 119,
+      "w": 42,
+      "h": 57,
+      "z": 20,
+      "file": "sweet-jar.png",
+      "href": "/work/branding-for-sugar-rush",
+      "title": "Branding for Sugar Rush",
+      "blurb": "Identity for a sweet shop."
+    },
+    {
+      "name": "film-canister",
+      "x": 1689,
+      "y": 123,
+      "w": 50,
+      "h": 53,
+      "z": 20,
+      "file": "film-canister.png",
+      "href": "/photography",
+      "title": "Photography",
+      "blurb": "Film work."
+    },
+    {
+      "name": "passport",
+      "x": 1747,
+      "y": 120,
+      "w": 42,
+      "h": 56,
+      "z": 20,
+      "file": "passport.png",
+      "href": "/about",
+      "title": "About",
+      "blurb": "Who I am, and how to reach me."
+    }
+  ],
+  "props": [
+    {
+      "name": "books",
+      "x": 412,
+      "y": 135,
+      "w": 35,
+      "h": 45,
+      "z": 30,
+      "file": "books.png"
+    },
+    {
+      "name": "concertina",
+      "x": 592,
+      "y": 126,
+      "w": 53,
+      "h": 50,
+      "z": 10,
+      "file": "concertina.png"
+    },
+    {
+      "name": "succulent",
+      "x": 980,
+      "y": 122,
+      "w": 43,
+      "h": 54,
+      "z": 20,
+      "file": "succulent.png"
+    },
+    {
+      "name": "book-stack",
+      "x": 1230,
+      "y": 143,
+      "w": 35,
+      "h": 37,
+      "z": 30,
+      "file": "book-stack.png"
+    },
+    {
+      "name": "massing-model",
+      "x": 1408,
+      "y": 121,
+      "w": 53,
+      "h": 55,
+      "z": 10,
+      "file": "massing-model.png"
+    },
+    {
+      "name": "desk-clock",
+      "x": 1580,
+      "y": 118,
+      "w": 49,
+      "h": 62,
+      "z": 30,
+      "file": "desk-clock.png"
+    }
+  ],
+  "ambient": [
+    {
+      "name": "plant-tall",
+      "x": 674,
+      "y": 24,
+      "w": 106,
+      "h": 152,
+      "frames": 14,
+      "sheet": "plant-tall.png",
+      "ms": 150,
+      "start": 0,
+      "z": 10
+    },
+    {
+      "name": "mug",
+      "x": 852,
+      "y": 128,
+      "w": 38,
+      "h": 52,
+      "frames": 16,
+      "sheet": "mug.png",
+      "ms": 130,
+      "start": 5,
+      "z": 30
+    },
+    {
+      "name": "lamp",
+      "x": 1221,
+      "y": 0,
+      "w": 80,
+      "h": 106,
+      "frames": 24,
+      "sheet": "lamp.png",
+      "ms": 115,
+      "start": 3,
+      "z": 20
+    }
+  ],
+  "puppy": {
+    "w": 60,
+    "h": 42,
+    "frames": 8,
+    "sheet": "puppy-walk.png",
+    "stand": "puppy-stand.png",
+    "standFrames": 8,
+    "walkMs": 90,
+    "standMs": 150,
+    "y": 192,
+    "from": 276,
+    "to": 1786,
+    "pxPerSec": 30,
+    "pauseMs": 2400,
+    "z": 40
+  }
+}

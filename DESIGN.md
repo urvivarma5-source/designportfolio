@@ -101,11 +101,14 @@ src/
     CursorFollower.jsx  Lagging dot / "View" badge
     Section.jsx         Generic section wrapper
     WorkGrid.jsx        Project card list
-    CardThumb.jsx       Slug → work-card artwork
+    Mark.jsx            One project mark, plus markFor(slug)
+    Marks.jsx           The landing grid of twelve marks
   caseStudies/          One data file + one page per study — see §8.3
+  photoFrames.js        Drawn frames for About photos. UNUSED, see §4.12
   assets/
     tctd/               "Filling Cabinets to Fingertips" line art (SVG)
     guide1/ guide2/     Guide line art (SVG) and screenshots (WebP)
+    about/photos/       21 cuts of the collages. UNUSED, see §4.12
 tools/                  Figma-export extractors — see §11b, §11c
   extract_case_study.py         copy, out of /Type3 fonts
   extract_case_study_art.py     line art, as vector SVG
@@ -113,6 +116,9 @@ tools/                  Figma-export extractors — see §11b, §11c
   render_case_study_regions.py  whole compositions, rendered via pdftoppm
   dump_pdf_boxes.py             the layout: every fill, every image placement
   *-regions.json                the region lists those three read
+  about/cut-photos.mjs          cuts the About photographs out of the collages
+  symbols/from-figma.mjs        rebuilds the marks from a Figma SVG export
+  figma-marks/                  the Figma plugin that exports them
 ```
 
 The `tools/` scripts are **development-time only** — nothing at build time
@@ -132,21 +138,48 @@ values live in [§4](#4-component-tokens).
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--bg` | `#ffffff` | Page ground. The sparkle palette is tuned against this exact white. |
+| `--bg` | `#f5f5f5` | The ground of every page but About. The same value as `--m-paper`: the landing was the only grey page until 2026-12-29, and each navigation off it was a step to white. **About is the exception**, held at `#ffffff` by `body:has(.about)` because Urvi asked for that page left exactly as it was; `Stub` shares the block, so Photography and Contact are white too. |
 | `--blue` | `#001d57` | Primary ink. Headlines, nav, marks, strip. |
 | `--ink` | `#001d57` | Alias of `--blue`, set as `body` colour. |
 | `--muted` | `#4a5875` | Secondary prose only (`.sub`, `.section__note`, `.project__note`). |
 | `--rule` | `rgba(0, 29, 87, 0.14)` | Every hairline divider. Always this, never a solid grey. |
-| `--accent` | `#8a4a7a` | Muted orchid plum. Eyebrow text, section titles, tabs, tags, buttons, nav hover underline, CTA underline, hover states. Chosen by Urvi (2026-09-20) after trying teal `#0d5c66` the same day, aubergine `#48005e` on 2026-09-11, and magenta `#b3197a` before that. **Saturation is what makes it work**: the magenta was 75% saturated and read as jarring; this is 30%, and 6.3:1 on white, so it passes AA as 11px tag text and as white-on-fill. It stays **deliberately not a particle colour**: the accent used to be `PALETTE[0]`, and a bright accent next to the bright name made them compete. |
-| `--cursor` | `var(--accent)` | The cursor follower and its "View" badge ([§4.8](#48-cursor-follower--cursor)), and nothing else. An alias, so the badge matches the buttons it hovers towards. It was a literal `#000000` from 2026-09-15 until 2026-09-20, while the cards had solid colour covers that an accent-coloured badge sank into; those covers are gone. |
-| `--card-ground` | `rgba(0, 29, 87, 0.035)` | The pale panel behind each work card ([§4.5](#45-work--work--work-card)). It is `--blue` at 3.5%, so the panel is the page's own ink rather than a new grey. |
-| `--rule-dash` | `var(--accent)` | Dotted and dashed rules — today the work-card rule ([§4.5](#45-work--work--work-card)). An alias, so the rules follow the accent. |
+| `--accent` | `#000000` | Section rules, headings outside the case studies, focus rings, the dashed rules. **It is the ink the name is set in**, not a colour of its own. It was `#8a4a7a`, a muted orchid plum carried over from the build with the sparkle field and the purple notice bar; Urvi took it out on 2026-12-29 ("no purple anywhere, use the same colour as my name"), because on this page the only colour should be the five that appear under the cursor. |
+| `--cursor` | `var(--m-ink)` | The cursor follower and its "View" badge. Black, on Urvi's ask: the dot is on screen the whole time, and the accent it used to take was the one saturated thing on a page whose own colour only appears on hover. |
+| `--card-ground` | `rgba(0, 29, 87, 0.035)` | **Unused since the 2026-12-28 card rebuild** — the work card's panel is gone and its cover takes `--m-paper`. Kept as the one "ink at low alpha" tint, which is the right recipe for any future pale panel. |
+| `--rule-dash` | `var(--accent)` | Dotted and dashed rules. An alias, so the rules follow the accent. **Unused since the 2026-12-28 card rebuild** removed the work-card rule. |
 | `--banner-h` | `44px` | Height of the site notice ([§4.14](#414-site-notice--banner)). A **measurement**, not a preference: the hero subtracts it. |
+
+**The landing page's own palette.** `--m-paper` and `--m-ink` are local to
+`.marks` and `.wcard`, because that ground is black on light grey rather than
+blue on white. **The five `--m-hot-*` are on `:root`**, because the landing grid and the
+work cards both reach for them and the cards are nowhere near `.marks`
+([§13.12](#1312-the-hover-scribble)). Listed here so the hover colours are
+tokens with stated roles rather than loose hexes, as the rule at the top of
+this section requires:
+
+| Token | Value | Role |
+| --- | --- | --- |
+| `--m-paper` | `#f5f5f5` | The landing ground, and the colour a knockout inside a mark is painted ([§13.8](#138-the-landing-page)). Set by Urvi 2026-12-28, over the `#f2f2f2` the Figma frame was drawn at. |
+| `--m-ink` | `#000000` | The marks and the name at rest. Pure black, unlike the rest of the site. |
+| `--m-hot-violet` | `#4830ff` | Hover colour. Also the default `--m-hot` for the foot links and the nav pill, which are not marks. |
+| `--m-hot-green` | `#00a860` | Hover colour. |
+| `--m-hot-orange` | `#f07818` | Hover colour. |
+| `--m-hot-pink` | `#f04890` | Hover colour. |
+| `--m-hot-amber` | `#ffa800` | Hover colour. |
+
+The five are read off the reference Urvi recorded on 2026-12-28, which gives
+each mark its own hover colour rather than one shared accent. Five is enough
+that none lands next to itself across or down the grid, and they are all
+strongly saturated: the reference also uses a pale yellow and a pale blue that
+would disappear against `#f5f5f5` under a hairline dash. `content.marks.items`
+says which mark takes which, by name.
 
 Case studies do **not** use this palette. `.cs` declares its own tokens, local
 to that block, because §11b's fidelity rule keeps the source artwork's colours.
 They live in [§4.9](#49-case-study--cs) and must not leak onto `:root`. The
-same is true of `.g` ([§4.10](#410-guide-case-studies--g)), `.n`
+same is true of `.marks` ([§13.8](#138-the-landing-page)), listed just above,
+of `.g`
+([§4.10](#410-guide-case-studies--g)), `.n`
 ([§4.11](#411-ngma-case-study--n)) and `.sm`
 ([§4.13](#413-smarter-case-studies-sm)). `.sm`'s eight are the SMARTER
 product's own palette, which is the one this project was given.
@@ -392,100 +425,146 @@ A pill row that only answers clicks is a mouse-only control.
 | | selected | `--accent` fill, white text — the only filled pill besides the primary button, so it reads as state |
 | | focus | `2px` `--accent` outline, offset `3px` |
 
-#### Cards — `.work-card`
+#### Cards — `.wcard`
 
-Words on the left, the case study's art on the right, on a pale rounded panel.
+**Rebuilt 2026-12-28 to the reference's card grid.** Urvi asked for the card
+layout on matthaeusjandl.com, with each cover carrying the same mark the
+project has in the landing grid. The previous card was a wide pale panel with
+the case study's own art on the right, an eyebrow, a tag row, an outcome
+sentence and a metrics `<dl>`; all of that is gone, along with
+`CardThumb.jsx`. The copy that is left is the title, the category and one
+grey line.
+
+**A four-column grid, not a stack.** `repeat(4, minmax(0, 1fr))`, gap
+`clamp(22px, 2.6vw, 42px)` down and `--wgap: clamp(14px, 1.5vw, 24px)`
+across. Three columns below `1100px`, two below `900px`, one below `520px`.
 **Finished case studies sort first**, coming-soon cards after, each group in
 `projects.js` order.
 
+**No lone card in the last row.** Urvi's standing rule from 2026-09-26, which
+the case-study grids already follow ([§4.13](#413-the-stacking-rules-and-the-grids)).
+"All" is 13 cards, which is 4 + 4 + 4 + 1. The case studies let the orphan
+span the leftover cells; a card here is a picture, and stretching its cover
+would blow the mark up with it, so the orphan spans the row and is **centred
+at exactly one column's width** — which is why the column gap is a variable
+the rule can do arithmetic against. Each breakpoint resets the wider rule
+before setting its own, because the 13th card is both `4n + 1` and `3n + 1`.
+
+**The grid item is the `<li>`, not the `.wcard` inside it.** A first version
+of the orphan rule selected `.wcard` and did nothing at all, silently.
+
 | Element | Property | Value |
 | --- | --- | --- |
-| `.work-list` | layout | grid, **two columns**, gap `clamp(20px, 2.4vw, 34px)`; each `li` is `display: flex` so cards in a row end level |
-| `.work-card` | layout | grid `minmax(0, 1fr)` + `clamp(130px, 15vw, 190px)`, centred, gap `clamp(18px, 1.6vw, 26px)` |
-| | panel | `--card-ground`, radius `22px`, padding `clamp(22px, 2vw, 32px)`. **No border, no shadow, no solid fill behind the art** |
-| `.work-card--text` | layout | one column — a project with no art |
-| `.work-card__eyebrow` | type | `--sans` `13px` / `600`, `0.18em`, `uppercase`, **`--muted`, solid**. Not `--blue` at an opacity: translucent type read as washed out on the card's pale ground (Urvi, 2026-09-20) |
-| `.work-card__context` | type | the product or domain ("Guide App", "NGMA Mumbai", "Hospital patient management") in `--accent`, after a solid `--muted` `·`. It is the part of the line that names the actual project |
-| `.work-card__note` | type | a sequence label ("Part 1"), `--accent`, after a solid `--muted` `·` |
-| `.work-card__title` | type | `--serif` `400`, `clamp(28px, 2.9vw, 46px)`, lh `1.12`, `-0.01em`, `text-wrap: balance` |
-| `.work-card__desc` | type | `clamp(15px, 1.15vw, 18px)`, lh `1.55`, `--muted`, `46ch` |
-| `.work-card__tag` | pill | `--sans` `11px` / `600`, `0.14em`, `uppercase`, `--accent` text and `1px` border, radius `999px`, padding `7px 14px` |
-| `.work-card__outcome` | type | `clamp(16px, 1.25vw, 20px)`, lh `1.5`, `--blue`, `52ch`; `1px --rule` top border, `30px` above and below it |
-| `.work-card__metrics` | row | a `<dl>`; same hairline and spacing — **dropped when an outcome precedes it**, so a card draws one hairline, not two |
-| `.work-card__value` | type | `--serif` `clamp(30px, 3vw, 46px)`, lh `1`, `--blue` |
-| `.work-card__label` | type | `--sans` `12px` / `600`, `0.16em`, `uppercase`, `--muted` |
-| `.work-btn--primary` | button | `--accent` fill, white; hover → `--blue`. "View case study" |
-| `.work-btn--secondary` | button | `1px --blue` outline; hover → `--accent`. An external link with a `→` that nudges `3px` on hover. Today only NGMA has one, to its prototype |
-| `.work-btn--soon` | statement | "Coming soon", `--muted` on a `--rule` outline, `cursor: default`, `aria-disabled` |
-| `.work-btn` | shape | `--sans` `12px` / `600`, `0.16em`, `uppercase`, radius `999px`, padding `17px 28px` |
-| `.work-card__media` | box | `4 / 3`, radius `18px`, **transparent** — the art sits on the card's own ground |
-| | hover | art `scale(1.03)` over `0.6s` |
-| | cursor | `none` on the linked media only — the follower's "View" badge ([§4.8](#48-cursor-follower--cursor)) |
+| `.wcard__cover` | box | `aspect-ratio: 1 / 1`, radius `8px`, ground `--m-paper` `#f5f5f5`, **no border** |
+| | measured | `321 x 321` at `1440`; `331` at `1100`, `375` at `820`, `350 x 280` at `390` |
+| `.wcard__mark` | size | **`height: 64%`, `width: auto`**, capped at `max-width: 72%` |
+| `.wcard__soon` | pill | bottom left of the cover, `rgba(0, 29, 87, 0.07)`, `11px`, `--muted` |
+| `.wcard__line` | layout | flex, baseline, title left and category right; stacks below `520px` |
+| | rule | `1px` above, at 8% of `--m-ink`, with `12px` of padding under it |
+| `.wcard__title` | type | Satoshi, `clamp(13px, 0.95vw, 15px)` / `600`, `--blue` |
+| `.wcard__cat` | type | Satoshi, `clamp(11px, 0.78vw, 12.5px)` / `500`, `--muted`, `nowrap` |
+| `.wcard__sub` | type | same size, `--muted`, parts joined by a `·` |
 
-**The metric row is a `<dl>`**, so each label (`dt`) precedes its value (`dd`) in
-the markup; `.work-card__metric` is `column-reverse` to put the figure on top.
+**The only line on a card is the rule above its name.** The cover is the same
+grey as the page, with no outline, no panel and no hover shadow: the grid is
+marks on the ground, and a 1px rule at 8% of the ink separates each one from
+its words.
 
-**Two links, one labelled.** The art links to the case study for pointer users,
-but it is `aria-hidden` and `tabIndex={-1}`: the "View case study" button is the
-same destination with a real label, so keyboard and screen-reader users meet it
-once, not twice.
+Four treatments were tried on 2026-12-29, when `--bg` went grey and the cover
+stopped being distinguishable from the page:
 
-**"Coming soon" is derived, not stored.** A card shows it when
-`src/caseStudies` has no page for its slug (`getCaseStudy`). A card can never
-promise a case study that does not exist, and publishing one flips its card
-with no edit to `projects.js`.
+| | Urvi |
+| --- | --- |
+| Solid black outline | thicker, and softer |
+| 1.5px at 15% of the ink | "get rid of the stroke" |
+| Hover shadow, 10% and 22% | "it's SO aggressive, I need it to be super super subtle" |
+| Hover shadow, 4% and 9% | "remove that. add a light line above the name" |
 
-**The art column is a cap, not a share.** It was `1fr` of a `1fr 1fr` card
-while the cards ran full width, so halving the card would have halved the
-picture and the words together. Capping it at `190px` shrinks the picture and
-leaves the rest to the text: at `1440px` that is a `190px` picture against a
-`386px` text column, where the full-width card's art was about `500px`.
+**The ground is why none of them worked.** On `#f5f5f5` there is no white for
+a shadow to fall on, so a shadow dark enough to see is already heavier than
+the page wants, and an outline strong enough to read turns twelve marks into
+twelve boxes. A hairline between the picture and the words does the same job
+and draws nothing around anything.
 
-Below `900px` the list drops to one column **and the card stacks** with the art
-first, because two columns that narrow are unreadable. Below `700px` the
-radius drops to `20px` and the padding to `24px`.
+The cover still declares `background: var(--m-paper)` though it matches the
+page, because that token is what the knockouts inside a mark read
+([§13.8](#138-the-landing-page)), and `border-radius` stays because
+`overflow: hidden` clips the "Coming soon" pill to the cover's shape.
+
+**The faces are the landing page's**, on Urvi's ask (2026-12-28): Satoshi on
+the titles, the categories, the grey line, the "Coming soon" pill and the
+tabs above them, which is the face the marks carry their names in on the
+landing grid. Clash Display stays on headings and the name; nothing in a card
+is a heading.
+
+**The mark is sized off the cover's height, not its width.** The twelve marks
+have very different aspect ratios — the staircase is tall, the process map is
+wide — and sizing by width made the wide ones twice the visual weight of the
+tall ones. By height they all read at one size.
+
+**It kept that size through every change to the card, until it was asked not
+to.** Urvi asked first for four in a row with the icons unchanged, then
+(2026-12-28) for the cards to be squarer. Each time the share moved to put the
+mark back at the 256px it was. Then on 2026-12-29 she asked for the icons
+themselves "a bit smaller, by 20%", which is the one step in the table that
+is not holding anything:
+
+| Columns | Cover at 1440 | Share | Mark |
+| --- | --- | --- | --- |
+| 3 up, `7 / 9` | `432 x 555` | 46% | 255 |
+| 4 up, `7 / 9` | `321 x 412` | 62% | 255 |
+| 4 up, `1 / 1` | `321 x 321` | 80% | 257 |
+| **4 up, `1 / 1`** | `321 x 321` | **64%** | **204** |
+
+80% left 32px of air above and below the mark, which was tight. 64% leaves 58.
+**The width cap moves with the share**, 90% to 72%, or it starts binding on
+the wide marks and undoes the change for exactly those.
+
+Two things this is not, both of which were tried:
+
+- **Not a `clamp()` in `vw`.** It also hits 256 at 1440, but it ignores how
+  many columns there are: at 820 the grid drops to two, the cover grows to
+  `370 x 476`, and a viewport-driven mark *shrank* to 146 inside a bigger
+  card. A percentage follows the cover at every column count.
+- **Not capped at `max-width: 82%`.** An SVG box narrower than its content
+  letterboxes rather than stretching (`preserveAspectRatio` defaults to
+  `meet`), so a binding cap quietly leaves the widest marks' ink at 249 where
+  every other mark is 256. Five of the thirteen were caught. The widest
+  aspect in the set is 1.078, which needs 86%; the cap is 90%.
+
+Verified at 1440: all thirteen marks render at exactly `256px` tall on every
+tab, none squashed, none overflowing its cover.
+
+**The right-hand slot carries the category, not a year.** The reference prints
+a year there. No project in `projects.js` has one, and a guessed date on a case
+study is worse than no date, so the slot takes `category` — the same Product
+Design / UX Research / Visual Design the landing grid shows on hover. If years
+are ever added to `projects.js`, this is the place for them.
+
+**The grey line under the title is `note` and `context`**, at most two parts,
+falling back to the leading tag when there is no context. It is never empty and
+never invented.
+
+**Guide Part 1 and Part 2 share one mark.** `markFor(slug)` in `Mark.jsx` falls
+back to the slug with a trailing `-<digit>` stripped, so
+`search-experience-for-guide-2` resolves to `guide-search`. Both Guide cards
+therefore carry the same cover. The alternative was a thirteenth mark for a
+second part of the same project, which the landing grid has no room for.
+
+**Hover is the scribble**, the same five tints as the landing grid, keyed off
+`.wcard--<tint>` and reached through `:has()` so hovering the title lights the
+cover. The behaviour is not repeated here: the cards draw the same `Mark`
+component, so they get it for free. See [§13.12](#1312-the-hover-scribble).
 
 #### Where the copy comes from
 
-Every word on a card is in `projects.js` ([§8.2](#82-srcprojectsjs)).
+Every word on a card is in `projects.js` ([§8.2](#82-srcprojectsjs)): `title`,
+`category`, `note` and `context`. `outcome`, `metrics` and `eyebrow` are no
+longer rendered anywhere — they are still in the file, and still true, but the
+card that showed them is gone.
 
-**A card says what the work achieved, in a sentence.** `outcome` is that
-sentence and it is the card's point; `metrics` is optional evidence under it.
-Urvi asked for this over a pair of figures (2026-09-20) — an earlier version
-put "8 users interviewed · 5 sprints" on the Guide cards, which measures effort,
-not impact. **Both are drawn from the project's own case study, never invented:**
+---
 
-| Card | Outcome drawn from | Metrics |
-| --- | --- | --- |
-| Filling Cabinets | `tctd.js` outcomes — "Staff could use the system on day one…", and the `0 seconds` added to a consultation | `78%` faster record retrieval · `~70%` less repeat history-taking |
-| Guide Part 1 | `guide1.js` sprint goals and the 8-user research | none — mid-project, nothing measured yet |
-| Guide Part 2 | `guide2.js` test roster, the reshaped views, and "My Guide" | none |
-| NGMA | `ngma.js` inspiration and cohesion, plus its prototype link | none; carries a `live` button instead |
-
-The seven projects without a case study carry eyebrows and tags **inferred from
-their title and description alone. They are placeholders**, flagged as such in
-`projects.js`.
-
-#### Artwork
-
-**Card artwork lives in `CardThumb.jsx`, not in `projects.js`.** It is a
-slug → component map with a `getThumb(slug)` lookup, the same shape as
-[§8.3](#83-srccasestudies)'s case-study registry: a card's art is markup, not
-copy. Four projects have art; the rest are text-only cards.
-
-The line art sits **straight on the card's ground in its own colours.** The
-solid colour covers it used to sit on (TCTD's green with the art knocked out to
-white, Guide's coral and green) were removed with this redesign. NGMA's
-thumbnail is a screenshot, so it still fills its box (`.card-art--cover`) —
-that is the design itself, not a fill behind a drawing.
-
-"Filling Cabinets to Fingertips" reuses its case study's hero art on the same
-two-column grid as `.cs-hero__art`. The two Guide cards take one drawing each
-through `.card-art--single`, which must be `display: block` with a given box
-and `object-fit: contain` — see
-[§9.16](#916-an-extracted-svg-has-no-intrinsic-size). Part 2 takes the ship from
-its pivot section rather than its hero, because both Guide pages open on the
-same drawing.
 
 ### 4.6b Dashed frame — `.dash-frame` / `DashFrame.jsx`
 
@@ -559,7 +638,7 @@ A lagging dot that swells into a "View" badge over anything carrying
 
 | State | Value |
 | --- | --- |
-| Rest | `10px` circle, `--cursor`, which follows `--accent` |
+| Rest | `10px` circle, `--cursor`, which is `--m-ink`: the ink the name is set in |
 | Over a card (`.is-view`) | `84px` circle, label `opacity 0 → 1` |
 | Transition | `0.28s` standard ease |
 | Follow | GSAP `quickTo`, `0.42s`, `power3` |
@@ -570,11 +649,52 @@ pointermove rather than per-card listeners, so cards rendered later need no
 wiring. Hidden entirely for coarse pointers and reduced motion, where the
 native cursor is left alone.
 
+**THE ATTRIBUTE IS ON THE MARK, NOT THE CARD.** It was on `.wcard__cover`,
+which meant the badge swelled anywhere over a 321px square of empty grey.
+Urvi, 2026-12-29: it "should expand only when you hover on the symbols not
+the background of the card". `WorkGrid` passes `data-cursor="view"` through
+`Mark` onto the `<svg>` itself, whose box is the mark's 204px, and the hit
+test finds it there. The whole cover is still the link, so the badge
+narrowed but the click target did not.
+
 ### 4.6 Project detail — `.project`
 
-The frame every detail page sits in: `<Nav inset />`, a back link, then either a
-case study from `src/caseStudies` or — for a slug with no case study yet — the
-title alone.
+The frame every detail page sits in: the site nav, a back link, optionally a
+row of part tabs, then either a case study from `src/caseStudies` or, for a
+slug with no case study yet, the title alone.
+
+**A PROJECT CAN HAVE PARTS.** Guide is one project whose work ran twice,
+before and after the product pivoted; Urvi asked on 2026-12-29 for one card
+with two tabs behind it rather than two cards. `parts` in `projects.js`
+declares it, and three things follow from it:
+
+- **The grid shows one card.** Its words have to cover both parts, which is
+  why the Guide outcome names the pivot: a card describing only the search
+  architecture would be a card for Part 1 standing in front of both.
+- **Either part's slug opens the page.** `resolveProject(slug)` returns the
+  project and the part asked for, so `/work/search-experience-for-guide-2` is
+  still live and lands on Part 2. Without it that URL falls through to the
+  not-found stub and every link to Part 2 in the world breaks.
+- **The part marked `default: true` opens first.** That is Part 2, the later
+  work.
+
+| Element | Property | Value |
+| --- | --- | --- |
+| `.ptabs` | layout | flex, `gap: clamp(20px, 3vw, 44px)`, 1px rule under the group |
+| `.ptabs__label` | type | Clash Display `600`, `clamp(17px, 1.6vw, 22px)` |
+| `.ptabs__sub` | type | Satoshi `400`, `clamp(12px, 1vw, 13.5px)`; hidden below `560px` |
+| selected | | `--ink`, 2px rule under the tab, sitting on the group's own |
+| unselected | | ink at 52%, no rule |
+
+It is a real `role="tablist"` with arrow-key movement and roving `tabIndex`,
+not a row of links, because **switching parts is not a navigation**: both
+parts are one project, the page does not scroll back to the top, and Back
+should return to the work grid rather than walk the tabs.
+
+**The panel is keyed on the part's slug**, so switching remounts the case
+study rather than reconciling one into the other. The two Guide pages have
+different section counts and their own scroll-linked art; reused, the second
+shows the first's measurements.
 
 | Element | Property | Value |
 | --- | --- | --- |
@@ -1191,47 +1311,109 @@ figure, and the difference is where the annotation lives:
 
 ### 4.12 About — `.about`
 
-`pages/About.jsx`, from the `abt.pdf` export. Four sections, each a column of
-prose beside a photo collage, the collage alternating sides — that structure is
-the export's and is kept exactly.
+**The ground is white**, `#ffffff`, where the rest of the site is `#f5f5f5`.
+It is the one page that did not change when `--bg` did on 2026-12-29, on
+Urvi's ask that it stay identical to how it was. The rule is
+`body:has(.about)`, not a background on `.about`, which is a 1180px centred
+column and would paint a white stripe down a grey page.
 
-**The palette and the faces are the site's, not the export's.** This is the
-one page in `src/pages/` built from a Figma export, and it is deliberately
-*not* under [§11b](#11b-case-studies)'s fidelity rule: a case study is an
-artefact being shown, and this page is the site talking about itself. So the
-headings are `--accent` and `--serif`, and the prose is `--ink` in
-`--sans-copy`. The export sets its headings in its own crimson (`#ac003f`),
-which would have put a second near-magenta in the palette for one page —
-[§0.3](#03-rules-that-are-not-negotiable) forbids that without a stated reason,
-and "one page's export used it" is not one.
+The site's own page, not a case study, so it takes the **site** palette and
+faces: `--accent` for the headings, `--ink` for the prose, `--serif` for
+display. The Figma export sets its headings in its own crimson; adopting that
+would have put a second colour in the palette for one page, which §0.3 forbids
+without a reason. (`--accent` is black as of 2026-12-29, so the headings are
+black; see [§2.1](#21-colour).)
+
+What the export **does** dictate is the structure: four sections, each a
+column of prose beside a photo collage, the collage alternating sides. Each
+collage is one `.webp` out of Figma, a loose arrangement of overlapping
+photographs, so it is one picture rather than a grid this page could rebuild.
+`Stub` shares this block so Photography and Contact land somewhere styled.
 
 | Element | Property | Value |
 | --- | --- | --- |
-| `.about` | max-width | `1180px` |
-| `.about__title` | | `--serif`, `clamp(34px, 5vw, 60px)` |
-| `.about__heading` | | `--serif`, `--accent`, `clamp(24px, 2.6vw, 36px)` |
-| `.about__row` | columns | `1fr` / `1.02fr`, gap `clamp(28px, 5vw, 84px)` |
-| | stacks at | `820px` |
+| `.about` | box | `1180px`, centred, `--sans-copy`, `clamp(15px, 1.15vw, 17px)` / `1.62` |
+| `.about__title` | type | `--serif` `400`, `clamp(34px, 5vw, 60px)` |
+| `.about__row` | grid | `1fr / 1.02fr`, `gap: clamp(28px, 5vw, 84px)`, centred; one column below `820px` |
+| `.about__heading` | type | `--serif` `400`, `clamp(24px, 2.6vw, 36px)`, `--accent` |
+| `.about__collage` | | full width, auto height |
 
-**The collages are single images.** Each is a loose arrangement of overlapping
-photographs, not a grid, so it is rendered whole out of the export by
-`render_case_study_regions.py` rather than rebuilt. Each carries descriptive
-`alt`.
+The collage alternates sides with `order: -1` rather than a second grid
+definition, so the markup stays in reading order, prose first, at every width.
+Stacked below 820 the picture goes back under the words that introduce it.
 
-**The side swap is `order`, not a second grid.** The markup stays in reading
-order — heading and prose first, picture second — at every width, and stacked
-the picture lands under the words that introduce it.
+The nav is the site nav (`<Nav inset spread />`), the same as every other page
+since 2026-12-29.
 
-`Stub` (Photography, Contact) shares this block so the two routes that have no
-content yet still land somewhere styled.
+#### Two pages were built over this one and both came off
 
----
+Both on 2026-12-29, and the code for both is in git at `767915f` and the
+commits around it. **Do not rebuild either from this description.** It is
+here so the ideas are not lost and so nobody spends the same days twice.
+
+**The Two26 page.** After the about page at two26.studio, which Urvi sent:
+pictures left and words right the whole way down, a small tracked eyebrow over
+each headline, a very thick orange ribbon weaving down the left that draws
+itself on scroll, four belief panels stacking on `position: sticky`, a cloud
+of methods built from `projects.js` tags so it could only list what a case
+study stands behind, and the name at the close. Four numbers in it were
+measured rather than guessed, and are the expensive part to recover: the
+panels need `min-height: 44vh` or the list is shorter than the screen and
+nothing parks; a 76px step or the parked panels are blank slivers; the
+ribbon's range is 68% because the story's foot is at 64% of the scroll; and
+plates span two columns, not the row, or a plate falling second in a cluster
+leaves two cells empty beside it. The ribbon's weight was measured off Urvi's
+screen recording of the reference: four scanlines give a horizontal run of 238
+to 280 device pixels on a 3420px retina capture of a 1710px window, so 119 to
+140 CSS px, about 7.5vw.
+
+**The bordered-collage page.** This page's layout, but with each collage
+rebuilt from its parts so every photograph could carry a thin coloured frame.
+`tools/about/cut-photos.mjs` cuts the 21 photographs out of the four exports
+by flood-filling the white between them; a version of it also wrote their
+positions as fractions of the collage, so the page could lay them back out in
+exactly the arrangement they came from. One measurement from that is worth
+keeping: **the tightest gutter between two photographs is 0.67% of the
+collage's width**, about four pixels at 1440. A frame drawn outside a
+photograph's box therefore lands on its neighbour's, which is what an
+`outline` with an offset did. Drawn inside the box, or with each photograph
+inset by 0.9% a side first, it does not.
+
+**What survives from both:** `src/photoFrames.js` (the ornamental frames, a
+ring, petals, an arch, a stem and a scallop, each drawn in one of the five
+landing tints around an aperture), `src/assets/about/photos/` (the 21 cut
+photographs) and `tools/about/cut-photos.mjs` itself. All of it is unused.
+`src/aboutPhotos.json` was deleted with the page that read it; the tool still
+computes those fractions and prints them.
+
+**The four `collage-*.webp` must not be deleted.** They are what this page
+draws, and they are also the source the cutting tool reads.
 
 ### 4.14 Site notice — `.banner`
 
 One bar above every page, on every route, rendered by `Banner.jsx` from
 `content.banner`. **Setting `content.banner` to `null` takes it down**; the
-component then renders nothing and the hero reclaims the height.
+component then renders nothing and every page reclaims the height.
+
+**It is down.** `content.banner` is `null` as of 2026-12-28, on Urvi's ask.
+The copy it carried is kept in a comment beside the key, so putting it back is
+one edit and nothing else has to change. Everything below describes the bar as
+it is built, for when it returns.
+
+**The token collapses on its own.** `:root:not(:has(.banner))` sets
+`--banner-h: 0px`, so the height follows the element rather than being a second
+switch that has to be remembered. Without it every
+`calc(100svh - var(--banner-h))` on the site reserves 44px (58, 62 or 80 at the
+narrower steps) for a bar that is not in the DOM, and the landing page ends
+short of the viewport. The rule outranks the plain `:root` declarations, so it
+wins at every width regardless of source order.
+
+Taking the bar down hands the landing page 44px it was not drawn with. Where
+that goes is [§13.8](#138-the-landing-page). It used to split evenly above
+and below the grid, because `.marks__rows` carried `margin-top: auto` and
+`margin-bottom: auto`; since the page was tightened to Urvi's denser frame
+those autos are gone and the slack falls into the one gap the foot's own
+`margin-top: auto` opens above it.
 
 | Element | Property | Value |
 | --- | --- | --- |
@@ -1597,8 +1779,13 @@ with no case study are marked `PLACEHOLDER` there.
 ([§4.5](#45-work--work--work-card)); only NGMA has one, taken from its case
 study's own prototype link. When adding metadata (year, role), add the fields here, extend `WorkGrid`, and
 **document the new card tokens in [§4.5](#45-work-grid--work-grid--work-card)**.
-Thumbnails are the exception — they are components in `CardThumb.jsx`, not a
-field here. See [§4.5](#45-work-grid--work-grid--work-card).
+**Card artwork is not a field here and no longer a component either.** Since
+2026-12-28 a card's cover is the project's mark from the landing grid, looked
+up by slug in `Mark.jsx`; `CardThumb.jsx` is deleted. A new project needs an
+entry in `content.js`'s `marks.items` to get a cover.
+
+`outcome`, `metrics` and `eyebrow` are still in this file and still true, but
+nothing renders them since the card rebuild.
 
 ### 8.3 `src/caseStudies/`
 
@@ -1759,7 +1946,7 @@ Never let two files in one folder differ only by case.
 ### 9.14 Raster strategy: WebP, one format, no `<picture>`
 
 The Guide case studies are the first pages with photographs and screenshots on
-them, and they settle the open question §12 used to carry. The rules:
+them, and they settle the open question §14 used to carry. The rules:
 
 - **One format: WebP**, quality 82, no JPEG fallback and no `<picture>`. Every
   browser that can run this site can decode it, and a fallback would double the
@@ -1823,9 +2010,11 @@ Two things about it:
   lost the cascade and silently did nothing. They are floored in the Part 2
   breakpoint instead.
 
-`.work-card__note` is the same problem outside a case study: a 9px tracked
-eyebrow, fine on a desktop card, floored to 11px under 700px.
-`.work-card__tag` is a flat 11px at every width for the same reason.
+`.work-card__note` and `.work-card__tag` were the same problem outside a case
+study — a 9px tracked eyebrow, fine on a desktop card, floored to 11px under
+700px. Both are gone with the card rebuild; the replacement `.wcard__cat` and
+`.wcard__sub` bottom out at `11px` by their `clamp()` minimum, so they need no
+separate floor.
 
 **`.sm` was added after this section was written and never got a floor.** Its
 `--sm-k` drops to 0.656 at 640px, which turns every `calc(18px * var(--sm-k))`
@@ -2152,6 +2341,35 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The hover scribble is gone and the hover is a colour change again.** Six passes built it: five hatch patterns trying to make the finished state look scratchy, then a masked marker stroke that drew the colour on over 900ms. The last one was right in principle, passed a per-mark coverage check in headless Chrome, and came out anyway on 2026-12-28 because it did not run on Urvi's machine. `src/scrawl.js`, `tools/scrawl/`, the `scrawl:check` script, `src/scribble.js` and `ScribbleDefs.jsx` are all deleted; `Mark.jsx` is one copy of the symbol with `color` on the wrapper. §13.12 keeps the two numbers that govern a scribble if one is ever wanted back, because neither is guessable (§13.12, §4.5, `src/components/Mark.jsx`, `src/App.jsx`, `package.json`, global.css THE MARKS + THE WORK CARDS) |
+| _pending_ | **The landing grid is denser**, measured off Urvi's Figma frame `Landing · 1903` rather than estimated: marks 158 to 166, the row gap 74 to 60, the intro column 480 to 409 so the grid and the name start at 513 instead of 584, and the whole vertical rhythm re-solved. `.marks__rows` loses its `auto` margins, which were centring the block and made every gap depend on every other; the gaps are explicit now and the foot is pinned to the bottom with `margin-top: auto`. Against her frame: row 1 ink top 99 against 100, row 2 bottom 491 against 492, grid left 513 against 511, name cap 572 against 573, intro right 473 against 470. The role line also had to change: it is one string with pipes left to wrap, and it only ever landed on three lines because the column happened to be 480 wide, so at 409 it broke as "... | Design / Strategist". `Marks.jsx` now splits it on ` | ` and sets one title per line, which is how her frame has it; the pipes stay in `content.js` as the separator they are (§13.8, `src/components/Marks.jsx`, `src/content.js`, global.css THE MARKS) |
+| _pending_ | **The work cards take the reference's layout and the marks as covers, four to a row.** A grid of square covers, each carrying its project's mark sized off the cover's *height* so the wide and tall marks read at one size, with the title left and the category right beneath, all in the landing page's Satoshi. The old `.work-card` panel, its eyebrow, tag row, outcome sentence and metrics `<dl>` are gone, and `CardThumb.jsx` with them; `Mark.jsx` holds the shared renderer and a `markFor(slug)` lookup whose trailing-digit fallback gives both Guide parts the same cover. The right-hand slot carries the category rather than a year because no project in `projects.js` has one. The share follows the cover so the mark holds its size through both changes Urvi asked for: 46% at three up and `7 / 9`, 62% at four up, 80% once the cover went square on 2026-12-28, each putting the mark back at 256px at 1440. The width cap went from 82% to 90% at the same time — at 82% five of thirteen marks letterboxed to 249 instead. A lone card in the last row is centred at one column's width, per Urvi's 2026-09-26 rule; the selector has to target the `<li>`, which is the grid item (§4.5, §8.2, `src/components/WorkGrid.jsx`, `src/components/Mark.jsx`, global.css THE WORK CARDS) |
+| _pending_ | **The About page was rebuilt and then put back.** The rebuild followed the Two26 Studio page Urvi sent: pictures left and words right, a thick ribbon drawing itself on scroll, the four flattened collages cut into 21 photographs by `tools/about/cut-photos.mjs` and each set in a drawn frame from `src/photoFrames.js`, four belief panels stacking on `position: sticky`, a methods cloud from `projects.js` tags. Then a shorter version of the original with the photographs re-laid from a position manifest and given thin coloured borders. Urvi asked on 2026-12-29 to "reset the about page to as it was before, just keep the changed nav bar", so `About.jsx`, `about.js` and the `.about` CSS block are restored from `767915f` and the page is four rows of prose beside four collage images again. What stays changed: the nav is the site nav, the headings are black rather than purple because `--accent` is, and three em dashes are gone. `photoFrames.js`, the cut photographs and the cutting tool are kept and unused; `src/aboutPhotos.json` is deleted (§4.12, `src/pages/About.jsx`, `src/about.js`, global.css ABOUT) |
+| _pending_ | **The landing page's spare height goes above the grid, not under the name.** On a viewport taller than the 894 the frame was drawn at, the slack used to fall into the gap the foot's `margin-top: auto` opened, which left the name floating over a band of nothing; Urvi drew a red line through it. `.marks__rows` takes the auto now and the foot's gap is fixed at 60. At 1049 tall: 155px of slack above the grid, the name still 60 off the foot (§13.8, global.css THE MARKS) |
+| _pending_ | **One nav, equidistant, on every page.** It was the spread nav on the landing and a right-aligned cluster of small caps everywhere else; Urvi asked for one nav on all pages (2026-12-29). The gaps were not equal either, and could not be: `.nav` spread the logo and the links box to the two ends, the box spread the links inside itself, and the logo-to-work gap was a `margin-left` that no value could hold equal to gaps whose width depends on the labels. `display: contents` on `.nav-links` promotes the four links to children of `.nav`, so one `space-between` gives one gap five times over. Measured at 1440: 270, 270, 270, 270. The `#f5f5f5` background comes off the nav, since `.landing` already paints it and a strip of its own would band the top of every other page (§13.8, `src/components/Nav.jsx`, `src/pages/Project.jsx`, `src/pages/Stub.jsx`, `src/components/Hero.jsx`, global.css NAV — SPREAD VARIANT) |
+| _pending_ | **The name's colour follows the cursor, one letter at a time.** `Marks.jsx` splits the name into spans and each takes its own tint on `:hover`, with the two letters either side taking 45% of theirs so the cursor never sits between two dead letters. The build before it ran a wave along the word on a loop; Urvi: "this is like disco lights, that is not what I want." Nothing runs on a timer now. The previous letter needs `:has()`, and where that is unsupported the spill is one-sided (§13.8, `src/components/Marks.jsx`, global.css THE MARKS) |
+| _pending_ | **The magnet into the work section actually bites.** It was `#work { scroll-snap-align: start }` under `mandatory`, and it did nothing past the first screen: a snap area taller than the viewport is oversized, so every offset inside it already counts as snapped. Measured, a ten-tick scroll from the top landed at 1000 and stayed, 100px past the section's own top, which is the "plain scroll" Urvi reported. The snap area is a zero-height `#work::before` on the section's top edge now, which cannot be oversized, with `scroll-snap-stop: always` so a flick is required to stop there. `proximity` rather than `mandatory`, because with one small area mandatory would trap the page on its second screen. Measured after: a ten-tick flick stops at exactly 900, a further flick runs free to the end, scrolling up returns to 0 (§13.8, global.css THE MARKS) |
+| _pending_ | **Guide is one project with two tabs, Part 2 open first.** It was two cards. `parts` in `projects.js` is what declares it, `resolveProject()` maps either part's slug to the project so `/work/search-experience-for-guide-2` still opens Part 2, and `Project.jsx` renders a real tablist with arrow-key support. The panel is keyed on the part's slug, so switching remounts the case study instead of reconciling one into the other: the two pages have different section counts and their own scroll-linked art. The card's own words had to be rewritten to cover both parts rather than the first (§4.5, §8.2, `src/projects.js`, `src/pages/Project.jsx`, global.css PART TABS) |
+| _pending_ | **No purple anywhere, and the whole page is `#f5f5f5`.** `--accent` was `#8a4a7a`, a muted orchid plum from the build before the landing was redrawn, standing on section rules, About headings, focus rings and the cursor follower; it is `#000000` now, the ink the name is set in, on Urvi's ask. The nav pill's `#5a3eff` hover becomes `--m-hot-violet`, a colour the page already owns. `--bg` goes from `#ffffff` to `#f5f5f5`, so the whole site is the landing's ground rather than only the landing. **Four treatments were tried on the work cards** to keep them reading as cards against it, and the last one is a hairline: a solid black outline, then 1.5px at 15% of the ink, then a two-layer hover shadow at 10% and 22% ("it's SO aggressive"), then the same at 4% and 9%, then none. What is there now is a 1px rule at 8% above each card's name and nothing around the cover at all. The ground is the lesson: on `#f5f5f5` there is no white for a shadow to fall on, so any shadow dark enough to see is heavier than the page wants. The cover keeps `background: var(--m-paper)` even though it matches the page, because that token is what the knockouts inside a mark read (§2.1, §4.5, §4.8, global.css :root + THE WORK CARDS) |
+| _pending_ | **The work-card marks drop a fifth**, 80% of the cover's height to 64%, 257px to 204 at 1440, with the width cap moving 90 to 72 so it does not start binding on the wide marks. The share table in §4.5 has all four steps. **The "View" badge is narrowed to the symbol**: `data-cursor="view"` moves off `.wcard__cover` onto the mark's `<svg>`, so the cursor swells over the artwork and not over the card's empty ground. The whole cover is still the link, so nothing got harder to click (§4.5, §4.8, `src/components/WorkGrid.jsx`, `src/components/Mark.jsx`, global.css THE WORK CARDS) |
+| _pending_ | **The twelve marks are rebuilt from Urvi's Figma export**, which replaces `kit-v3.mjs` as the source of the artwork. She reworked all of them by hand on 2026-12-28; `tools/symbols/from-figma.mjs` (`npm run symbols:build`) reads `art/symbols/landing-marks-v4.svg` and writes both `src/symbols.js` and `src/symbolInk.js`. Path data is emitted exactly as Figma wrote it, in the export's own coordinates, so nothing is rounded and the hand-set stroke widths survive; only the paint is rewritten, and each rewrite is load-bearing: black becomes `currentColor` so a mark can take its hover colour, Figma's white knockouts become `var(--m-paper)` so they stay holes rather than pale blobs, and stroked paths get an explicit `fill="none"` or they flood solid inside our wrapper. kit-v3.mjs stays for the history and must not be run (§13.8, §13.10, `tools/symbols/from-figma.mjs`, `src/symbols.js`, `src/symbolInk.js`, `package.json`) |
+| _pending_ | **Every mark gets its own hover colour**, after a reference Urvi recorded. Five saturated tokens, `--m-hot-violet` `#4830ff`, `--m-hot-green` `#00a860`, `--m-hot-orange` `#f07818`, `--m-hot-pink` `#f04890` and `--m-hot-amber` `#ffa800`, assigned per mark by name in `content.marks.items` and resolved by a modifier class, so no colour is written in the component and none lands next to itself across or down. Measured off the recording: colour is the only thing that changes, the change is immediate, and the mark returns to black when the cursor leaves. Five rather than seven because the reference's pale yellow and pale blue would disappear against the ground (§2.1, §13.8, `src/content.js`, `src/components/Marks.jsx`, global.css THE MARKS) |
+| _pending_ | **The landing ground is `#f5f5f5`**, set by Urvi over the `#f2f2f2` the Figma frame was drawn at. It carries the nav strip, the marks block and the knockouts inside a mark, which read the same token (§2.1, §13.8, global.css THE MARKS + NAV — SPREAD VARIANT) |
+| _pending_ | **The hover names the discipline as well as the project.** The label's second line is the project's `category` from `projects.js`, one of Product Design, UX Research or Visual Design, read by slug rather than repeated in `content.js` so the two cannot disagree. Below 1100 the label stops being an overlay and takes its own space in the cell, because the extra line made the out-of-flow version sit 22px into the foot at 390: the flex autos that centre the grid cannot see an absolutely positioned label, so the room was never reserved (§13.8, `src/components/Marks.jsx`, global.css THE MARKS) |
+| _pending_ | **The site notice is down**, on Urvi's ask. `content.banner` is `null` and `Banner.jsx` already renders nothing without it; the copy stays in a comment beside the key so it is one edit to put back. `--banner-h` now collapses to zero on its own through `:root:not(:has(.banner))`, so the height follows the element and no `calc(100svh - var(--banner-h))` reserves space for a bar that is not there. The 44px this hands the landing page splits evenly above and below the symbol grid rather than all going into the grid-to-name gap, which had stretched it to 164 against the frame's 120 (§4.14, §13.8, `src/content.js`, global.css site notice + THE MARKS) |
+| _pending_ | **The landing page is rebuilt to Urvi's Figma frame**, which supersedes the reference site as the spec. She redrew the page and sent the frame's SVG export, 1900 x 894, and the export is now what every number is measured against: `#f2f2f2` from y 44 to the bottom edge with no white band under the foot, the copy bottom-aligned with the name instead of set above the grid, no hairlines either side of the name, a 480 intro column, and the grid and the name both spanning x 584 to 1836. The hairlines are gone because the frame has none. §13.8 rewritten; "Not done yet" becomes §13.11 (§13.8, §13.10, `src/components/Marks.jsx`, `src/content.js` `marks`, `src/pages/Home.jsx`, global.css THE MARKS + NAV — SPREAD VARIANT) |
+| _pending_ | **The faces were identified from the export, not chosen**: Clash Display at weight 550 for the name and Satoshi at 400 and 700 for the copy, both free from Fontshare. Figma outlines all type on export, so they were recovered by fingerprinting size-independent ratios (`U`/cap, name/cap, x/cap) against candidates rendered in a browser; Clash reproduces the export's ink width to 0.1% and Satoshi its body width to 0.46%, where the previous Figtree is 4.4% out. Weight 550 needs the variable cut. Two `<link>`s, one per family, because the Fontshare CSS API silently drops every `f[]` after the first (§13.10, §13.8, `index.html`) |
+| _pending_ | **Every mark is normalised to one ink height, not one box.** The twelve share a 240 grid but fill it from 179 to 222 across, so at a single cell size they rendered at visibly different weights. `tools/symbols/from-figma.mjs` (`npm run symbols:build`) measures each mark's drawn extent and writes `src/symbolInk.js`, which `Marks.jsx` uses as the symbol's viewBox; the rows then lay out `space-between` on the ink, which is what puts column 1 and column 6 on the measure's edges. The measurement has to add half the stroke width itself: `getBBox()` is fill geometry and Chrome's `getBoundingClientRect()` leaves stroke out on SVG elements (§13.8, §13.10, `src/symbolInk.js`, `src/components/Marks.jsx`, `package.json`) |
+| _pending_ | **A magnetic scroll from the landing into the work**, as Urvi asked. CSS only, no script, with snap points on `.landing` and the top of `#work`. `.landing` needs `scroll-margin-top: var(--banner-h)` or the snap pulls the banner off screen. Off entirely under `prefers-reduced-motion`. Breaks if a footer is ever put after `#work` outside it. **Superseded the same week**: the first version used `mandatory` with `#work` itself as the snap area and did nothing past the first screen; see the row above (§13.8, `src/pages/Home.jsx`, global.css THE MARKS) |
+| _pending_ | **The landing page has a Figma file**, built by a plugin at `tools/figma-marks/` rather than pasted as SVG: two measured artboards (1900, 1440) in auto layout, the twelve marks as vectors imported at each board’s own cell size, and the palette and fixed type as named Figma styles. The geometry in `SPECS` was read off the running page at both widths, since the CSS is fluid and nothing between them can be interpolated. `sync-symbols.mjs` regenerates the marks and copy from `src/symbols.js` and `src/content.js` so the file cannot drift. New §13.9; “Not done yet” becomes §13.10 (§13.9, `tools/figma-marks/`) |
+| _pending_ | Landing page: the name drops to 66% of the measure with a hairline either side carrying it out to the margins, replacing the full-bleed setting. At full bleed a ten-character name sets near 390px at 1900 and overpowers the marks. The fraction is a token, `--m-name-fill`, so the rules always absorb the difference (§13.8, `src/components/Marks.jsx`, global.css THE MARKS) |
+| _pending_ | **The landing page is rebuilt to the reference's measured geometry.** Urvi asked for matthaeusjandl.com followed exactly, so the numbers were read off the live page at 1900px: `#f2f2f2` ground, pure black marks, 6x2 grid of 208px symbols on 16px gaps right-aligned, 24px bio lower-left, the name margin to margin, a 12px lowercase nav spread across the measure with a filled pill, and a `recent work / view all` foot. Those three colours are local to `.marks` like the case studies' are, never on `:root`. The name size is solved from its measured 4.569em rather than set in vw, which had overflowed a phone sideways. §13.8 rewritten (§13.8, §2.1, `src/components/Marks.jsx`, `src/components/Nav.jsx` spread variant, `src/content.js` `marks`, global.css THE MARKS + NAV — SPREAD VARIANT) |
+| _pending_ | **The symbol grid is the landing page.** `Marks.jsx` renders the twelve v3 marks in a four-column grid with the bio lower-left and the name across the measure, padded to both margins by a rule on each side; after matthaeusjandl.com. Hover turns a mark `--accent` and names it. Geometry is inlined from a generated `src/symbols.js` so `currentColor` works and no path resolves against BASE_URL. Figtree stands in for the reference's licensed Aeonik Pro. Hero comes off the landing page, since it put the name there a second time at display size; it is untouched and still builds. New §13.8 (§13.8, `src/components/Marks.jsx`, `src/symbols.js`, `src/pages/Home.jsx`, `src/content.js` `marks`, global.css THE MARKS, `tools/symbols/kit-v3.mjs`) |
+| _pending_ | **Symbols v3: open rings, two reverts, and a dashed layer from the case study pages.** Co-design's five members become open rings with edge-to-edge links; NGMA and Employee Tool Use revert to v1, the latter scaled to sit inside a dotted containment circle; four of the twelve gain a dashed secondary layer at stroke 9 (the device the case studies already run on: dashed card borders, dashed meanders, dashed axes). Dash counts are fitted to each path's length so circles close without a seam. v2 frozen. §13 gains 13.5 The dashed layer (§13, `tools/symbols/kit-v3.mjs`, `kit-v2.mjs` frozen, `art/symbols/v3/`, `art/symbols/v3.png`) |
+| _pending_ | **Twelve project symbols, generated from one primitive kit.** Flat geometric marks for a Jandl-style landing page: a symbol grid over a very large name. Each mark is the STRUCTURE of its project (nesting, filtering, sequence, enclosure), not a prop from its story, after a first attempt at twelve drawn props read as an icon font. Five primitives, 240 artboard, one 14px wall, `currentColor` only, verified at 88/64/48px. v2 adds about a fifth more incident using devices read off Japanese mon: odd folds, interstitial elements, elaborated terminals, a centre counterform, containment rings. v1 frozen for comparison. Nothing is wired into `src/` yet. New §13; Open threads becomes §14 (§13, `tools/symbols/kit.mjs`, `kit-v1.mjs`, `kit-v2.mjs`, `hard3.mjs`, `wrench.mjs`, `draw.mjs`, `art/symbols/v1/`, `art/symbols/v2/`) |
+| _pending_ | **The landing page is now the 3D object field.** The same fourteen pixel objects, extruded into voxels by their own silhouette distance so each has a rounded depth, lit and arranged around the name on one WebGL canvas; idle bob and sway, a measured turn and lift on hover with the other thirteen washing out toward the page, and the name in the middle swapping for the project's title. Newsreader and Inter, no Space Grotesk. A first attempt that modelled all fourteen as smooth solids is parked at `/lab/clay`. three.js is code-split so the main chunk is unchanged at 189kB gzipped. New §12.13; §12's routing table rewritten (§12, `tools/three/voxelize.cjs`, `tools/three/shotserver.cjs`, `tools/three/measure.js`, `src/three/voxel.jsx`, `src/three/kit.jsx`, `src/three/objects.jsx`, `src/three/layout.js`, `src/voxels.json`, `src/components/Field.jsx`, `src/components/ObjectSheet.jsx`, `src/components/ClaySheet.jsx`, `src/pages/Home.jsx`, `src/pages/Lab.jsx`, `src/App.jsx`, `src/content.js` `scatter`→`field`, global.css THE FIELD, `package.json` three/fiber + `art:voxels`) |
+| _pending_ | Two more landing-page directions on the same fourteen objects, each on a `/lab/*` route beside the room: the **shelf strip**, one long bench you scroll sideways after Sharvari Marathe's zine shelf, and the **scatter**, objects loose on white after aryabhushan.com. The scatter is the first of the three with a phone layout. New §12.11 and §12.12; §12 reorganised so the room is §12.0 (§12, `tools/room/strip.cjs`, `tools/room/scatter.cjs`, `src/components/Shelf.jsx`, `src/components/Scatter.jsx`, `src/pages/Lab.jsx`, `src/App.jsx`, `src/content.js` `scatter`, `src/shelfManifest.json`, `src/scatterManifest.json`, `public/shelf/`, `public/scatter/`, global.css THE SHELF STRIP + THE SCATTER, `package.json` art scripts) |
+| _pending_ | The pixel room: a living-room scene with four floating shelves, fourteen 64x64 objects and a figure who waves on hover, live on the landing page above the old hero. Flat white wall, a warm multiply scrim for the hover, a thirteen-frame rigged wave, ambient motion (a swaying plant, a steaming side table, a walking puppy, a swinging lamp, drifting clouds), lamplight, contact shadows, Space Grotesk labels. Supersedes the 48x48 scatter set. New §12; Open threads becomes §13 (§12, `tools/room/` incl. `plants.cjs`, `puppy.cjs`, `lamp.cjs`, `window.cjs`, `sidetable.cjs`, `src/components/Room.jsx`, `src/roomManifest.json`, `public/room/`, global.css THE PIXEL ROOM + `--room-label`, `index.html`, `src/pages/Home.jsx`) |
 | _pending_ | Station Navigator figures reworked: the before/after sheet is cropped into two readable halves, four unannotated product screens become cropped, pinned figures with live-text keys, and the sheets move into `art/smarter-nav/` so they can be re-cropped. The renderer now reports what each crop does to the type (§4.13, §9.24) |
 | _pending_ | Whole-site audit: `.sm` gets the 12px phone floor it never had, a second `.g-table` that cancelled the Guide's floor is removed, a duplicated `.work-card--text` is removed, `.sm-cards` is sized by its count, and an odd last work card takes the whole row (§4.5, §9.17, §9.23) |
 | _pending_ | SMARTER copy drops the forced narrative: no paradoxes, no scene-setting openers, no asides about my own process. The §11e voice rule that asked for scenes is replaced (§11e) |
@@ -2520,7 +2738,7 @@ The text stream contains a 64pt heading, **"Prototype"**, positioned through a
 nested form; the coordinates put it between the Events mockup and the Permanent
 Collection one, and a render of that region shows no such heading anywhere.
 Rather than place it by guess it is left out, and noted in `ngma.js` and in
-[§12](#12-open-threads).
+[§14](#14-open-threads).
 
 ## 11e. The SMARTER case studies
 
@@ -2696,8 +2914,8 @@ changes, re-copy from source with the new values. A name missing from the
 `icons` map renders nothing at all, silently, and that has happened once.
 
 A section's icon is chosen in the page component, never in the data file, for
-the same reason work-card art lives in `CardThumb.jsx` rather than in
-`projects.js`: an icon is markup, not copy.
+the same reason a work card's mark is looked up in `Mark.jsx` rather than
+stored in `projects.js`: an icon is markup, not copy.
 
 **Rendered from a real deliverable**: everything else. Two pipelines, and
 [§9.20](#920-a-live-text-svg-in-an-img-loses-the-pages-webfonts) explains why
@@ -2729,7 +2947,1250 @@ guide's side-by-side layout is described in the copy instead.
 
 ---
 
-## 12. Open threads
+## 12. The pixel objects
+
+Fourteen pixel-art objects, one per project, drawn at 64x64 in the Apollo 46
+palette. Hovering one names the project and recedes everything else; clicking
+it routes. That much is settled.
+
+**How they are arranged took four tries.** All four still build, on the same
+fourteen objects:
+
+| Route | Direction | Reference |
+| --- | --- | --- |
+| `/` and `/lab/field` | **The field: the objects extruded into 3D voxels, loose on white around the name** | aryabhushan.com |
+| `/lab/scatter` | The scatter: the same arrangement, flat sprites | aryabhushan.com |
+| `/lab/room` | The room: four floating shelves in a living room | an Unsplash armchair illustration |
+| `/lab/shelf` | The strip: one long bench you scroll sideways | Sharvari Marathe's zine shelf, wallofportfolios.in |
+
+**The field is what `/` renders.** The other three are on `/lab/*` routes that
+nothing links to, so they can still be compared. `src/pages/Lab.jsx` is the
+whole mechanism, and it and its routes come out when the parked ones are
+finally dropped.
+
+There is a fifth route, `/lab/clay`, which is not a landing page: it renders
+the smooth-solid models described in §12.13, kept only for comparison.
+
+§12.1 to §12.10 are the room. §12.11 is the strip, §12.12 the flat scatter,
+and **§12.13 the field, which is the live one**.
+
+### 12.0 The room
+
+The landing page is a pixel-art living room: four floating wall shelves, one per
+category, holding one object per project; an armchair with a figure in it who
+waves on hover; a window, a plant, a pendant lamp and a rug. Hovering any object
+softens the rest of the scene and names the project. Clicking it routes.
+
+The shelves sit in three rows. Product Design and UX Research take a full row
+each. Visual Design and About have two projects apiece, so they share the bottom
+row as a pair of half shelves.
+
+The wall is flat **pure white**, with no paper texture. White is the one colour
+in the artwork outside Apollo: the palette's lightest neutral, `G[9]` `#ebede9`,
+reads green against the page. The shelves sit left of where they started, so the
+gap after the armchair and the margin at the right edge match.
+
+**Every object on a shelf links somewhere.** Scenery used to fill the thin
+shelves with books and a succulent; it was removed, because a thing you can
+hover but not open is a dead end. The generator now throws if an object reaches
+a shelf without a link, so this cannot regress quietly.
+
+It is **live on the landing page, above the old hero.** Both are rendered while
+the direction is being decided; see §14.
+
+An earlier attempt at this was seventeen 48x48 objects scattered on a plain
+ground, generated by `tools/pixel-art/` into `art/objects/`. That set is
+superseded. The objects were redrawn at 64x64 and front-on, because a scatter
+tolerates mixed viewpoints and a shelf does not.
+
+### 12.1 Where it lives
+
+| Path | What it is |
+| --- | --- |
+| `tools/room/objects.cjs` | The objects. One function per object. Source of truth. |
+| `tools/room/figure.cjs` | The armchair and the figure, idle and waving. |
+| `tools/room/kit.cjs` | Apollo ramps and the shared primitives, on codixel's `core/pixel.js`. |
+| `tools/room/room.cjs` | Composes the scene and writes the plate, the sprites and the manifest. |
+| `tools/room/run.cjs` | Renders named objects to a contact sheet, for working close up. |
+| `tools/room/strip.cjs` | The shelf strip's composer. See §12.11. |
+| `tools/room/scatter.cjs` | The scatter's composer. See §12.12. |
+| `public/room/*.png` | **Generated.** The background plate and one file per sprite. |
+| `src/roomManifest.json` | **Generated.** Scene size, and every sprite's box, link and copy. |
+| `src/components/Room.jsx` | Positions the sprites over the plate and owns the interaction. |
+| `src/pages/Lab.jsx` | Puts each direction on its own route. Temporary. |
+
+Regenerate with `npm run art:room`, which writes straight into `public/room/`
+and moves the manifest to `src/roomManifest.json`. `art:shelf` and
+`art:scatter` do the same for the other two. Each generator clears its output
+directory first, so sprites from an older run cannot keep shipping.
+
+**The manifest and the plate are one artefact.** Positions in the manifest are
+pixel coordinates inside the plate. Editing either alone puts every object in
+the wrong place, and nothing will error.
+
+The generator depends on the **codixel** skill at
+`~/.claude/skills/codixel/core/pixel.js`, which is outside this repo. If that
+path moves, `kit.cjs` is the single place to fix.
+
+### 12.2 Palette
+
+Apollo 46 by AdamCYounis, as six-step ramps per hue plus a ten-step neutral.
+**Lospec states no licence for this palette.** That needs confirming before the
+site goes commercial — it is the one open legal question in the set.
+
+This palette is for the artwork only. It does not replace §2.1, which still
+governs the site's own tokens, and no Apollo colour may leak into the CSS.
+
+Every object carries one warm dark outline, `tan[0]` `#4d2b32`, rather than a
+per-hue outline. That single change did more to make the set read as one family
+than any other.
+
+### 12.3 What is on each shelf
+
+| Shelf | Object | Stands for |
+| --- | --- | --- |
+| Product Design | `matryoshka` | Making a Sensor Station Navigable |
+| | `swatch-fan` | Sensor Library (a paint-chip fan deck) |
+| | `ring-binder` | EHIE Process Map |
+| | `guide-volumes` | Guide, both parts, as one object |
+| | `twist-timer` | ADHD co-design |
+| | `filing-cabinet` | Filling Cabinets to Fingertips (phone against the front) |
+| UX Research | `brass-compass` | PeacePath |
+| | `scroll-map` | Campus Spaces |
+| | `swiss-army-knife` | Intuit |
+| | `reading-glasses` | ElderEase |
+| Visual Design | `framed-canvas` | NGMA |
+| | `sweet-jar` | Sugar Rush |
+| About | `film-canister` | Photography |
+| | `passport` | About |
+
+The figure in the chair links to About and is a target like any object.
+
+`objects.cjs` still holds `books`, `book-stack`, `succulent` and `desk-clock`
+from the version that used scenery. They are drawable but unplaced.
+
+### 12.4 Why a renderer and not hand-authored SVG
+
+Two landing-page attempts were rejected as looking AI-generated. The cause was
+not layout: it was flat two-colour SVG diagrams written as text and never
+looked at. Artwork that is never rendered is reliably mediocre.
+
+So the rule is: **render and look, every time.** Every object here was drawn,
+rendered, inspected and corrected, usually several times over.
+
+Measure as well as look. `P.edgeCheck` must report no nubs, one-pixel strips or
+holes in a silhouette, and `P.colorCount` must show no colour over about half
+the object — a single dominant colour means the shading never used its ramp.
+
+### 12.5 Failure modes that do not raise an error
+
+Each of these has already cost real time. All produce wrong art silently.
+
+- **`rect` in codixel's core is `(x0, y0, x1, y1)` with an exclusive far edge,**
+  not `(x, y, w, h)`. Read as width and height it draws small boxes in the wrong
+  places. `kit.cjs` wraps it as `box()` with inclusive corners; use that.
+- **`P.col` mis-parses hex strings.** `P.col('#e8c170')` returns `0xFF080000`.
+  Build colours with `P.rgb`; `kit.cjs` does this in `C()`.
+- **A duplicate `OBJ['name']` assignment.** The last one wins, so edits to an
+  earlier definition appear to do nothing.
+- **Draw order is the whole silhouette.** Hair drawn after the torso becomes a
+  cloak; sweets drawn after the jar base is rounded spill out of the glass.
+  Anything that should sit behind must be drawn first, and anything clipped
+  needs an explicit mask.
+
+### 12.6 Constraints the grid imposes
+
+One clear subject per object. Three nested dolls did not fit; two do. Below
+about 9px half-width a curved profile stops surviving pixel rounding and reads
+as a slab.
+
+Everything on a shelf is drawn **front-on and sits on a common baseline.** A
+mixed set of three-quarter and dead-on views reads as a mistake once the objects
+are lined up. A concertina document was abandoned for this reason: folds only
+read at an angle, and at an angle it broke the rule.
+
+### 12.7 The interaction
+
+`Room.jsx` renders the plate, then each sprite as an absolutely positioned
+element whose box is a **percentage** of the plate, so the scene scales with its
+container and nothing drifts.
+
+- `image-rendering: pixelated` is load-bearing. Without it the browser smooths
+  every sprite and the look collapses.
+- Hovering or focusing a target adds `is-hot` to the room. Everything but the
+  target softens to `blur(2.2px)`, and `.room__scrim` fades in over the scene.
+- **The scrim is the whole trick.** It is a radial gradient centred on the lit
+  object, white at the centre running to a warm cream at the edges, composited
+  with `mix-blend-mode: multiply`. White multiplies to nothing, so the object
+  you are looking at is untouched and only its surround picks up the amber.
+- Two earlier passes dimmed the sprites with `opacity` instead. Over a white
+  page that bleaches rather than recedes, and Urvi rejected both as cold
+  (2026-12-23). **Do not reintroduce an opacity fade here.** `.room` carries
+  `isolation: isolate` so the multiply cannot reach the page behind it.
+- Stacking matters: bg 0, items 1, scrim 2, lit item 3, label 4. The lit item
+  has to clear the scrim or it gets tinted with everything else.
+- The label is `--room-label` (Space Grotesk). Urvi rejected a serif, then
+  Inter, then Silkscreen (2026-12-23). The bitmap face failed for a reason
+  worth keeping: it doubled down on the pixel novelty and made the label read
+  as game UI. The room is a pixel illustration inside a design portfolio, not a
+  game, and the typography should say so.
+- Objects also cast **contact shadows** onto their board, and each board casts
+  a soft dithered shadow on the wall. Without them everything looks pasted on,
+  which is a large part of what reads as generated.
+- The label is centred on its object with its centre clamped to 17–83% of the
+  plate, so a title on an end object cannot hang off the page.
+- Objects low in the scene flip their label above themselves, or it lands on
+  whatever follows the room.
+- Scenery has no `href`, renders as a `div` with `aria-hidden`, and stays out of
+  the tab order. Linked objects are real buttons, so they take focus and fire on
+  Enter.
+- `prefers-reduced-motion` drops the blur and the lift and dims only.
+
+Sprite paths are built from `import.meta.env.BASE_URL` in JS, never as a CSS
+`url()`. See §7.2 and §9.4.
+
+### 12.8 The wave
+
+Thirteen poses in one strip, `public/room/girl-sheet.png`, packed by `P.pack`
+in one row so the page only ever shifts it along x. Frame 0 is idle, 1 to 4
+raise the arm, 5 to 12 are one wave cycle. `Room.jsx` steps frames at 70ms,
+about 14fps; faster reads as jitter.
+
+**The arm is two posed bones, not drawn frames.** `figure.cjs` holds `UL` and
+`FL` (upper arm and forearm) and every pose is a pair of angles, so each frame
+is the same arm somewhere else and the motion is continuous. The first version
+was two hand-drawn pictures the page swapped between, which snapped because
+nothing connected them.
+
+Things that each cost a pass, and will again if undone:
+
+- **A limb is a tapered capsule**, drawn by `limb()`, not a fixed-width line. An
+  untapered arm reads as a sausage.
+- **The hand's fingers are creases inside one solid mass**, not gaps in the
+  silhouette. At eight pixels across a gap is one pixel and `P.smoothEdge`
+  fills it straight back in, so a hand drawn with real gaps comes out a mitten.
+- **The resting hand is a different hand.** The open palm is drawn fingers-up
+  and is only correct once the forearm is above horizontal, so `pose.fore > 0.5`
+  switches to a curled one.
+- **Her face needs brows and light in the eyes.** With neither, and a five
+  pixel mouth, she read as sad. The eyes are three by four with a catchlight
+  and a lit lower lid, the brows arch up, the smile is seven pixels with the
+  corners clear of the middle, and the cheeks sit below the eyes rather than
+  beside them.
+- **Timing is `P.ease`, not even spacing.** `sine` spreads the raise; the wave
+  itself is a sine on the forearm angle, which puts the hand at full speed
+  through the middle of the sweep and at a stop at each end. Evenly spaced
+  frames are what make an animation look mechanical.
+- **The arm is drawn in front of the torso, not behind it.** It used to sit at
+  step 2, before the body, so at rest it disappeared behind her back and only
+  the hand showed by the lap.
+- Letting go runs the raise backwards rather than cutting, so the arm comes
+  down instead of vanishing. `prefers-reduced-motion` holds a single raised
+  frame and never steps.
+
+Check motion on the frame sheet, never on a single capture:
+`node tools/room/figure.cjs <dir>` writes a numbered sheet and a GIF.
+
+### 12.9 Ambient motion
+
+The room is meant to feel inhabited rather than laid out, so three things move
+without being touched. All of them are sprite strips stepped in `Room.jsx`,
+same as the wave, and all of them stop under `prefers-reduced-motion`.
+
+| What | Source | How |
+| --- | --- | --- |
+| A swaying plant | `tools/room/plants.cjs` | 14 frames |
+| A side table with a steaming mug | `tools/room/sidetable.cjs` | 16 frames |
+| A puppy crossing the floor | `tools/room/puppy.cjs` | 8 walk, 8 stand |
+| The pendant lamp, swinging | `tools/room/lamp.cjs` | 24 frames |
+| Clouds drifting past the window | `tools/room/window.cjs` | one strip, slid by CSS |
+
+Only the light the lamp throws is baked into the plate. Everything else that
+moves is its own layer.
+
+**The plants.** Each frond is drawn once, straight, then warped onto a posed
+spine with `P.bend`. The spine carries both the frond's resting arc and the
+travelling sine from `P.wave`, so one call does the shape and the motion
+together. `P.wave`'s `from` holds the base still and builds to full travel at
+the tip, which is how a leaf behaves: the stem barely moves, the end whips.
+
+Two rules here, both of which cost a pass:
+
+- **Do not `P.trim` an animation frame.** Trim crops to content, so a swaying
+  frond changes the frame's size, which breaks `P.pack` and `P.gif` outright
+  and would make the plant jump around its own box. The fixed buffer is the
+  anchor.
+- **Give each moving thing a different period and a different start frame.**
+  Two things on one loop at one speed move in lockstep and read as mechanical.
+- `frondSprite` is thin blades and suits the tall plant. `leafSprite` is a slim
+  stem with a blade that swells and tapers, and is there for broad-leafed
+  plants; nothing in the room uses it at the moment.
+
+**The side table** fills the right-hand corner. Two plants were tried there
+first and made the two corners rhyme rather than furnish the room.
+
+Its steam is **drawn after `P.outline`, never before**. Steam is isolated
+single pixels, which is exactly what `P.smoothEdge` removes and what
+`P.outline` would ring in dark ink; a first pass drew it first and it vanished
+from every frame. The mug's handle is a ring of small discs rather than a disc
+with a hole, because nothing here can punch a hole back out of a filled shape.
+
+**The lamp** is a pendulum hinged at the ceiling. Every frame draws the cord
+and the shade along one tilted axis rather than rotating a finished sprite:
+turning drawn pixel art by two degrees breaks its lines and makes the edges
+crawl. The cord is drawn **after** `P.outline`, because a three pixel cord with
+an outline either side is mostly outline and reads warm brown, not dark grey.
+
+**The light it throws** is an ordered dither of `tan[5]` over the wall, the
+floor and the rug, in a cone that widens as it falls. Two things matter:
+
+- **Warm cream, not amber.** A white wall has no tone between it and amber to
+  interpolate through, so however sparse the dither, amber reads as yellow
+  dots. `tan[5]` is one step off white, and over the wood floor it lightens,
+  which is also what light does.
+- **The gradient is density, not colour**, through an **8x8** Bayer matrix. A
+  4x4 leaves a visible grid at these densities, and a peak density of 1.0 is a
+  solid yellow blob. `LIT` caps it at 0.62.
+
+**The window** is a sky strip twice the tile period wide, slid left by exactly
+half itself with a CSS animation and wrapped, with the glazing bars laid over
+the top so the clouds pass behind them. A sprite strip would want a hundred-odd
+frames of a 151 by 183 pane for a smooth drift, which is several megabytes for
+a loop CSS does on its own.
+
+Two rules keep the wrap invisible, and both were found by breaking it:
+
+- **The tile period must be EVEN**, and it is not the pane's width. The sky and
+  the clouds dither on `(x + y) % 2`, so an odd period puts every repeat on the
+  opposite checker phase. The pane is 151 wide, so the period is 152 and the
+  extra column never shows.
+- **Each cloud is drawn four times**, one period apart, including one off each
+  end. Drawing two was not enough: a cloud near either edge spilled past the
+  buffer on one side and was clipped, so that column stopped matching.
+
+`window.cjs` checks the tile itself and prints whether it holds. Run it after
+any change there.
+
+**The puppy.** He walks between `from` and `to`, stands and wags, turns, and
+goes back. He is drawn facing right only; the page flips him with `scaleX`.
+
+His position advances **on the same tick as his walk frame**, not on every
+animation frame. A pixel sprite should move in whole pixels rather than slide
+through fractions of one, and it holds this to about eleven updates a second
+instead of sixty.
+
+He stands rather than sits. A side-on sit needs the rump on the floor and the
+chest well above it, and at this size every attempt merged the haunch, the
+torso and the head into one mass. The head is a separate piece from the body
+for this reason: a sitting dog and a walking dog share a head but not a torso.
+
+### 12.10 Not done yet
+
+There is no touch story **in the room or the strip**. Hover does nothing on a
+phone; the click still routes, but the labels never appear. Only the scatter
+has a phone layout, and it works by showing every caption at once.
+
+The shelf objects do not move. Only the figure, the plants and the puppy do.
+
+The scene is still more evenly spaced than a drawn room would be: the shelves
+are regular, and little overlaps or sits at a different depth. This is the one
+criticism the strip and the scatter were both built to answer.
+
+**The reference images are not cleared for use.** The puppy and the pixel-girl
+references are watermarked Shutterstock previews and the plant is Vecteezy.
+Every sprite is drawn original and the references were only ever a measured
+style spec, but that has to be true on the record before anything ships.
+Apollo 46's licence is also unresolved: lospec.com states none.
+
+### 12.11 The shelf strip
+
+One long bench you scroll sideways. `tools/room/strip.cjs` composes it,
+`src/components/Shelf.jsx` renders it, `public/shelf/` and
+`src/shelfManifest.json` are generated, and the CSS is the `THE SHELF STRIP`
+section of `global.css`.
+
+Four things are measured off the reference and are the point of it:
+
+1. **One continuous horizontal line.** No wall, no floor, no corner, no window.
+   Everything hangs off the plank.
+2. **The plate is transparent.** Only the bench and its shadows are drawn, so
+   the page's own ground is the ground and the strip has no edge of its own.
+3. **Uneven rhythm.** Clusters of two and three separated by wide breaks.
+   Evenly spaced objects are exactly what made the four shelves read as
+   generated.
+4. **The ground is implied by shadows, never drawn.** A dithered ellipse under
+   each leg and the chair does the whole job.
+
+Things that cost time:
+
+- **Nothing stands on the ground except the figure and the puppy.** A side
+  table was tried beside the bench and its top landed level with the plank, so
+  the two furniture lines collided. The mug was the part of that table worth
+  keeping and it stands on the bench now, as `mug()` in `sidetable.cjs`.
+- **`LEAD`** is 86px of blank board before the first object. Without it the
+  chair sits against the viewport's left edge and loses a leg to the edge fade.
+- **No linked object may overlap another.** Two buttons sharing a box steal
+  each other's hover, and the bug is invisible until you try it. The generator
+  throws on an overlap rather than letting it ship.
+- **The caption sits in a gutter below the plate.** The band above the bench is
+  only as tall as the plant, so a label up there lands on the art.
+- **The light pool is on the plank's top two rows only.** Spread over the whole
+  ten-pixel board the dither had nowhere to gradate and read as grit.
+- `lamp()` takes a **`drop`** argument now. The room hangs it from a real
+  ceiling at the old 160; the strip has no ceiling and hangs it short so the
+  cord runs off the top of the plate.
+
+**Unfinished:** the warm multiply scrim the room uses draws a hard warm
+rectangle here, because a multiply over a transparent plate tints the empty air
+as well as the art. The scatter solves the same problem by blurring only; this
+has not been changed over yet.
+
+### 12.12 The scatter
+
+Fourteen objects loose on a white field. `tools/room/scatter.cjs` composes it,
+`src/components/Scatter.jsx` renders it, `public/scatter/` and
+`src/scatterManifest.json` are generated, and the CSS is the `THE SCATTER`
+section of `global.css`.
+
+Measured off aryabhushan.com at 1440x900, and all of it deliberate:
+
+- **A jittered grid.** Eleven objects on the reference sit in a loose four by
+  three. It is a grid, which is why it reads as deliberate, and every slot is
+  nudged off it, which is why it does not read as a grid.
+- **Art between 76 and 217 pixels**, drawn at 1:1. The size range is wide and
+  it is what keeps the field from looking like an icon sheet.
+- **A numbered badge** at each object's top left, in reading order. That device
+  is what makes a scatter read as an index rather than confetti. It hides on
+  hover.
+- **The name and one sentence** sit in the scatter as a fifteenth object,
+  bottom left, not as a header band. They blur with everything else.
+- **One screen.** The reference's document is exactly its viewport.
+- **Nothing moves.** No CSS animation anywhere on the page, and that stillness
+  is most of why it reads as considered.
+- **The hover is blur only.** No tint, no dim, no colour shift. The room's warm
+  veil needs an opaque plate to sit on; here it would draw a rectangle on a
+  page that has no edges.
+
+Two constraints of our own:
+
+- **Integer display scales only, 2x to 4x.** Every object came off a 64x64 grid
+  so the intrinsic sizes barely vary, and the range has to come from the
+  display scale. A fractional scale gives some source pixels two screen pixels
+  and their neighbours three, and the object visibly wobbles.
+- **The generator throws on an overlap.** A scatter is only loose if you can
+  tell the objects apart, and at fourteen objects a one percent nudge is enough
+  to make a pile. `PAD` is the clear margin every object keeps.
+
+The phone layout is a two-column grid, as the reference's is. Unwinding the
+scatter for it has to be done **wholesale**: the component sets `left` and
+`top` inline as percentages, and a relatively positioned box still honours
+them, so the items got shoved right by their own authored x and the columns ran
+off the screen. The items are `position: static` there, the badge with them.
+
+---
+
+### 12.13 The field
+
+**This is the landing page.** The same fourteen pixel objects, extruded into
+3D voxels and lit, arranged around the name on one WebGL canvas. Idle, each
+one bobs and sways on its own phase. Hovering one turns it, lifts it and
+washes the other thirteen out toward the page, and the name in the middle is
+replaced by the project's title and a line about it. Clicking routes.
+
+**Files.**
+
+| File | What it is |
+| --- | --- |
+| `tools/three/voxelize.cjs` | Reads `public/scatter/*.png` and writes `src/voxels.json`: per object, a palette, a cell index per pixel and a depth per pixel. `npm run art:voxels` |
+| `src/voxels.json` | 14 objects, 25,107 voxels, 92kB. Generated. Do not hand-edit |
+| `src/three/voxel.jsx` | Turns a record into one `InstancedMesh`, one cube per pixel |
+| `src/three/kit.jsx` | The lighting rig, plus lathe/slab/tube helpers the parked §12.13 models use |
+| `src/three/layout.js` | Where each object sits, wide and narrow, and where each one links |
+| `src/components/Field.jsx` | The canvas, the per-object animation, the hover, the name block |
+| `src/components/ObjectSheet.jsx` | A contact sheet of all fourteen on `/lab/objects`, for working on them |
+| `tools/three/shotserver.cjs` | Receives canvas captures so a WebGL render can actually be looked at |
+| `tools/three/measure.js` | Projects every object to screen pixels and reports clipping and overlaps |
+
+**The objects are the pixel art, not new models.** The first attempt modelled
+all fourteen from lathes, bevelled slabs and swept tubes. It renders well and
+it is kept at `/lab/clay` and in `src/three/objects.jsx`, but it was the wrong
+answer: smooth solids read as clay, not as the same family as the rest of the
+site. Extruding the sprites keeps the drawing, the palette and the hand
+shading exactly as approved and only adds the dimension.
+
+**The depth profile is the whole trick.** A flat extrusion is a rubber stamp:
+turn it ten degrees and it is obviously a sheet on edge. Each pixel's depth
+comes instead from its Chebyshev distance to the nearest hole or silhouette
+edge, ramped over `RAMP` = 7 pixels from `DMIN` = 2 to `DMAX` = 11. The object
+gets a rounded cross-section built out of square columns, and the hand-drawn
+outline stays shallow, so it still reads as an outline rather than a wall.
+
+**Things that cost real time here:**
+
+- **A screenshot of this canvas is blank.** The preview pane does not
+  composite WebGL, so a field full of objects photographs as white. Reading
+  the pixel buffer proves it is drawing; it says nothing about how it looks.
+  `tools/three/shotserver.cjs` plus a `drawImage` onto a 2D canvas is how to
+  actually see a render. This is [§10](#10-verifying-a-change)'s rule in a new
+  costume.
+- **R3F needs the tab fronted.** In a background tab the resize observer never
+  fires, the canvas stays at its default 300x150, and nothing renders. Front
+  the tab before measuring anything.
+- **Never fade a voxel object with opacity.** A half-transparent object shows
+  you its own interior faces, so 25,000 cubes turn into static. The recede is
+  `emissive` up and `color` down, which keeps every object fully opaque and
+  walks it toward white.
+- **A continuous turntable on hover is wrong**, however obviously it says
+  "3D". A second in and you are looking at the back of a passport. Every one
+  of the fourteen is drawn to read from one angle, so the hover turns 0.52
+  radians and holds, breathing.
+- **Fourteen sprites all square-on read as fourteen stickers.** Each object
+  stands at a yaw derived from its seed, `REST_YAW` = 0.2, so the extrusion
+  shows before anyone touches anything.
+- **The margins are a fraction, not a constant.** The desktop frustum is 10.8
+  world units wide and the phone's is 3.3, so a flat 0.74 either side eats
+  half the phone and put the name under the compass. `MARGIN_MAX` caps each
+  margin at 12% of that axis.
+- **Objects are measured, not placed by their origin.** The sprites are
+  trimmed to their own ink, so they arrive 63x27 or 34x53. `Field.jsx` boxes
+  each one, centres it and normalises it to one world unit on its longest
+  side, which is what makes the `s` column in `layout.js` mean anything.
+
+**The keep-out box is asserted, not eyeballed.** `layout.js` throws at module
+load if any object sits inside the middle of the field, because a name with an
+object behind it is the one failure that makes the whole page look
+unconsidered. It also throws on a duplicate or a missing link.
+
+**Weight.** three.js is most of this page. `src/components/Field.jsx` is a
+`lazy()` import and the `/lab/*` routes are too, which keeps the main chunk at
+534kB (189kB gzipped, unchanged from before the 3D) and puts three in a
+930kB (236kB gzipped) chunk that only the landing page pulls. drei was dropped
+entirely: its `<Environment>` was the only thing importing it, and on matte
+voxels with no specular it bought nothing visible.
+
+**Type.** Newsreader for the name and the project titles, Inter underneath.
+Space Grotesk, which the pixel directions used, is deliberately absent: a
+display face and a characterful sans in the same small space argue.
+Newsreader is itself a stand-in for Self Modern, which `src/fonts.js` loads
+and `public/fonts/` does not yet contain — see [§9.4](#94-vite-does-not-rewrite-absolute-public-asset-urls-in-css).
+
+**Accessibility.** A canvas takes no focus and reads as nothing, so the same
+fourteen destinations exist under it as real links in `.field__index`,
+visually hidden rather than `display: none` so they stay in the tab order and
+show on focus. Touch has no hover, so the first tap on an object names it and
+the second navigates. `prefers-reduced-motion` stops the bob, the sway and the
+hover breathing; the turn and the recede still happen.
+
+---
+## 13. The project symbols
+
+Twelve flat geometric marks, one per project, for a landing page in the manner
+of [matthaeusjandl.com](https://www.matthaeusjandl.com): a grid of symbols
+above a very large name, with the bio in the lower left. The composition is
+borrowed. The marks are not: his are his own drawings, and ours had to be ours.
+
+Generated, not hand-drawn. `tools/symbols/kit-v3.mjs` emits every SVG and a
+contact sheet; `kit-v1.mjs` and `kit-v2.mjs` are frozen so the earlier
+versions can be regenerated for comparison. Output is checked in at
+`art/symbols/v1/`, `v2/` and `v3/`, with `v3.png` as the contact sheet.
+
+### 13.1 The spec
+
+| | |
+| --- | --- |
+| Artboard | 240 x 240, square, one per mark |
+| Live area | 16..224. Nothing exceeds it |
+| Construction grid | 8px |
+| Wall | **14px**, everywhere, no exceptions |
+| Minimum clearance | 14px between any two shapes, and for any counterform |
+| Colour | `currentColor` only. No hex in the file |
+| Legibility floor | **88px.** Verified at 88, 64 and 48 |
+
+Colour is deliberately absent from the artwork so CSS owns the palette, the one
+accent mark and every hover state. Changing which symbol is the accent is a
+one-line change in CSS, not a redraw.
+
+### 13.2 The kit is the only vocabulary
+
+Five primitives, plus two that are the same primitive bent:
+
+| Primitive | What it is |
+| --- | --- |
+| `disc` | filled circle |
+| `ring` | annulus. With a thick wall it is also "a disc with a counterform" |
+| `bar` | round-capped segment or polyline |
+| `arc` | a bar bent along a circle |
+| `spiral` | a bar bent along a growing radius |
+| `wedge` | annular sector |
+| `petal` | a vesica between two radii, from two true circular arcs |
+| `dashSeg` `dashArc` `dashCirc` | any of the above at **annotation weight**, 9 rather than 14 |
+
+The module exports nothing else **on purpose**. The constraint is enforced by
+the code rather than by discipline, because the first attempt at this set was
+twelve bespoke outlines that shared a stroke weight and nothing else, and it
+read as an icon font.
+
+`around(count, r, fn)` places a builder at each vertex of an inscribed regular
+n-gon. That is the mon drafting step: outer circle, inscribe the polygon, place
+on its vertices.
+
+### 13.3 Structure, not props
+
+Each mark is **the structure of its project**, not an object from its story.
+The rejected first list was a wrench, a filing cabinet, a ring binder and a
+stack of books, which is office supplies and was dull before a line was drawn.
+
+| Project | Structure |
+| --- | --- |
+| Sensor Station Navigator | three levels, five modules |
+| Sensor Library | a field, four pulled clear |
+| Research Data Workflow | a fork: one settled, one open |
+| Search for Guide | seven narrowed to one |
+| Co-Design with Students with ADHD | five equals, no centre |
+| Filling Cabinets to Fingertips | a stack compressed |
+| PeacePath | a heading, and the path to it |
+| Navigating Campus Spaces | a plan, and the way in |
+| Employee Tool Use | one hub, unequal use |
+| ElderEase | held from below |
+| NGMA Mumbai | a rising spiral. **The accent mark** |
+| Sugar Rush | a rosette, five-fold |
+
+Urvi accepted on 2026-12-28 that a mark may need a hover to be understood.
+That decision is what makes the abstraction possible; without it every mark
+collapses back toward depiction.
+
+### 13.4 What the mon research gave
+
+Sources: Felicia Tabing, "Mathematics in Drafting Japanese Crest Designs",
+Bridges 2018, and the crests themselves on Wikimedia Commons.
+
+- **Odd folds.** Bilateral symmetry dominates mon; three- and five-fold come
+  next; seven-, nine- and eleven-fold are rare. Tabing's stated reason is
+  legibility: mon were printed at one to two inches, so a high fold count goes
+  indistinct. That is the same constraint as our 88px floor. Every radial mark
+  that was 6-fold in v1 is **5-fold** in v2.
+- **Detail goes in the gaps.** The Kusuda mon sets kite-shaped swords between
+  its five petals. Interstitial elements add density without touching the
+  silhouette. This is the single most useful device.
+- **Terminals are events.** Arms end in lobes and discs.
+- **One more level of nesting.** A ring holds a field; a field holds a cell; a
+  cell holds a counterform.
+- **A small punched disc dead centre**, over and over.
+- **Containment.** A bold outer ring, on some marks and not all: branch
+  families marked themselves by ringing the parent crest.
+
+### 13.5 The dashed layer
+
+The case study pages run on dashed line: dashed card borders, a loose dashed
+meander around every spot illustration, dashed axes on the positioning matrix.
+v3 borrows it as a **secondary layer**, at stroke 9 against the 14 wall, so it
+reads as annotation beneath the mark rather than as part of it.
+
+Dash counts are computed from each path's own length, so a dashed circle
+closes without a seam and no path ends on a half dash.
+
+**Four of the twelve carry it**, which is the point: an easter egg found on a
+second look, not a tic applied to everything.
+
+| Mark | The dashed element | What it says |
+| --- | --- | --- |
+| Employee Tool Use | containment circle | the bounds of the toolset |
+| PeacePath | a heading escaping through the gap | where the path leads |
+| Search for Guide | two sieves between the rows | each narrowing is a filter |
+| ElderEase | a dome over the cradle | held, and watched over |
+
+Two dashes read as debris rather than as a line. PeacePath's heading needed
+three before it stopped looking like a stray mark.
+
+### 13.6 v1 to v2 to v3
+
+v2 is v1 with roughly a fifth more incident and **no silhouette made more
+complex**. Three v2 changes were regressions caught by rendering and reverted
+or redone:
+
+- The library's four shortlisted items were punched in place and vanished into
+  the field. They are now pulled clear of it, so there is a figure and a
+  ground.
+- The search funnel graded disc sizes within each row. Far too subtle. It is
+  7 → 3 → 1 now, all odd.
+- The process map's two terminals both became rings, losing the settled versus
+  open contrast. The settled branch is a solid disc again.
+
+**v3** keeps v2's construction and changes four things:
+
+- **Co-design's five members are open rings**, not punched discs. The links had
+  to be redrawn edge to edge: a centre-to-centre bar crosses the empty middle
+  of a hollow ring and reads as a mistake.
+- **NGMA reverts to v1**, the bare spiral. The v2 containment ring is gone.
+- **Employee Tool Use reverts to v1's six unequal spokes**, scaled down about a
+  fifth to clear a dotted containment circle.
+- **The dashed layer**, §13.5.
+
+### 13.7 Failure modes that do not raise an error
+
+**A knockout may never extend past its parent.** With `fill-rule="evenodd"`,
+the region of a cut-out lying outside the shape it cuts has a crossing count of
+one and paints **solid**. An open jaw cut as a capsule knocked out of a disc
+grows a spike where the capsule leaves the disc. Where a cut has to reach the
+edge, trace the whole silhouette as one outline. Cost: three rebuilds of a mark
+that no longer exists. See `tools/symbols/wrench.mjs`.
+
+**Convex and concave arcs on one outline take opposite sweep flags.** A slot
+floor traced with the same sweep as the outline's convex arcs bulges the wrong
+way and leaves a hook. Only visible above 2x zoom.
+
+**`P.trim`-style auto-cropping breaks a set.** Not applicable here because
+every artboard is fixed at 240, which is why it is fixed.
+
+**Screenshots at one size prove nothing.** Six of the twelve first-pass marks
+looked acceptable at 190px and failed at 88. Always render the strip.
+
+### 13.8 The landing page
+
+`src/components/Marks.jsx` + the THE MARKS and NAV — SPREAD VARIANT blocks in
+`global.css`, with the copy and the symbol-to-project mapping in
+`content.marks`. It is the whole landing page: `src/pages/Home.jsx` is a
+`.landing` wrapper round `<Nav inset spread />` and `<Marks />`, then the work
+section, and nothing else.
+
+**It is built to Urvi's own Figma frame**, not to the reference site. The
+first pass followed matthaeusjandl.com's measured geometry; Urvi then redrew
+the page in Figma and sent the frame's SVG export, 1900 x 894, on 2026-12-28.
+That export is the spec now, and [§13.10](#1310-the-figma-frame) records how
+every number below was read out of it. The reference's numbers are gone from
+this section because they are no longer what the page is built to.
+
+**The frame was tightened later the same day.** Urvi asked to "increase the
+density" and pointed at `Landing · 1903`, a second frame in the same file.
+It is not a redraw, it is the same page pulled in: the marks a little
+bigger, the rows closer, the intro column narrower so the grid and the name
+start further left, and every vertical gap smaller. The right-hand column
+below is what the build measures, and the deltas are called out where they
+moved.
+
+| | Frame | Here |
+| --- | --- | --- |
+| Board | 1900 x 894, one screen | `.landing` is `100svh - --banner-h` |
+| Banner | `#8a4a7a`, y 0..44 | `.banner`, `--banner-h` |
+| Ground | `#f5f5f5`, the full height | `.landing` + `.marks` + `.nav--spread` |
+| Nav strip | y 44..94, logo at x 46, pill 70 x 28 r14 at x 1784 | `--m-pad` on `.nav--inset` is 46; pill is `6.8px 15.3px` at r14. **Equidistant, and on every page**: see below |
+| Page margin | 64 | `--m-pad` on `.marks` |
+| Intro column | **409** wide (was 480), gutter 40 | `--m-intro`, `--m-introgap`; ink reaches 470 against her 470 |
+| Measure | **1326** (x 513..1839), was 1252 | `--m-measure`, derived; her grid starts at 511 |
+| Symbol | ink **166** tall (was 158), each normalised | `--m-sym`, per-symbol viewBox |
+| Row gap | **60** (was 74) | `.marks__rows` gap |
+| Row 1 ink | y 100..267 | 99..265 |
+| Row 2 ink | y 327..492 | 325..491 |
+| Name | Clash Display 550, cap top 573 | cap top 572, size solved from the measure |
+| Role line | Satoshi 700, 19.2/24, baseline 731 | same |
+| Blurb | Satoshi 400, 19.2/24, baselines 773 and 797 | same |
+| Foot | 14px, baseline 852 | same |
+| Ink | `#000000` | `--m-ink` |
+| Hover colour | one of five, per mark | `--m-hot-*`, see below |
+
+**The grey runs to the bottom edge.** The first build left a white band under
+the foot. Urvi drew a red line through it: there is no white on this page
+below the banner. The frame confirms it, with the ground rect spanning y 44
+to 894. The ground itself is **`#f5f5f5`**, which Urvi set on 2026-12-28; the
+frame was drawn at `#f2f2f2` and the lighter value supersedes it. The notice
+bar came down the same day ([§4.14](#414-site-notice---banner)), so the
+ground now runs the full height of the screen rather than starting at 44.
+
+#### The nav is the site's, and its gaps are equal
+
+Two changes on 2026-12-29, both Urvi's.
+
+**One nav everywhere.** This spread nav was the landing page's variant and
+every other page had a right-aligned cluster of small caps. `Nav` still
+takes `spread`, and every caller passes it. The plain variant is still
+styled and nothing renders it; it is the fallback if the spread nav ever
+turns out not to work on a long page, not dead code to delete on sight. The
+nav also lost its own `#f5f5f5` background, which `.landing` already paints
+and which would band the top of every white page.
+
+**Equidistant, which it could not be before.** `.nav` spread the logo and
+the links box to the two ends, the box spread the four links inside itself,
+and the logo-to-work gap was a separate `margin-left`. Those gaps depend on
+how long the labels are, so no value for that margin could hold them equal.
+`display: contents` on `.nav--spread .nav-links` drops the wrapper's box and
+promotes the links to children of `.nav`, so one `space-between` across all
+five gives one gap five times over. Measured at 1440: **270, 270, 270, 270**.
+
+#### The name's colour follows the cursor
+
+Each letter is its own span with one of the five tints. The letter under the
+pointer takes its colour; the letters either side take 45% of theirs, which
+is the spill, and it is what stops the effect reading as a flicker when the
+cursor crosses the join between two letters.
+
+**Nothing runs on a timer.** The build before this ran a wave along the word
+on a loop, staggered by position. Urvi: *"this is like disco lights, that is
+not what I want"* and *"the hover should follow cursor"*. A hover answers the
+pointer; it does not perform.
+
+The previous letter needs `:has()`, because CSS has no previous-sibling
+combinator. Where that is unsupported the spill is one-sided, which is a
+smaller failure than the effect not working at all. The heading carries
+`aria-label` and the spans are `aria-hidden`, or a ten-span heading is read
+out letter by letter.
+
+#### Spare height goes above the grid
+
+On a viewport taller than the 894 the frame was drawn at, the slack has to
+land somewhere. It used to fall into the gap the foot's `margin-top: auto`
+opened, which left the name floating over a band of nothing; Urvi drew a red
+line through it on 2026-12-29. `.marks__rows` takes the `auto` now and the
+foot's gap is fixed at 60, so the extra is air under the nav instead.
+Measured at 1049 tall: 155px above the grid, the name still 60 off the foot.
+
+**Colour is local to `.marks`**, declared on the block and never on `:root`,
+exactly as `.cs`, `.g`, `.n` and `.sm` do with their own palettes. The tokens
+and their roles are in [§2.1](#21-colour).
+
+**Each mark has its own hover colour**, not one shared accent, after the
+reference Urvi recorded on 2026-12-28. `tint` in `content.marks.items` names
+it and a `.marks__item--<tint>` modifier resolves the name to a hex, so no
+colour is written in the component. The variable is set on the item, which is
+why it reaches the mark and leaves the foot links and the nav pill on the
+block's own `--m-hot`.
+
+Three things about the behaviour, all measured off the recording rather than
+guessed. **Colour is the only thing that changes**: the hovered mark's ink
+pixel count moves by under 1%, which is the cursor, so there is no scale and
+no motion. The change is **immediate**, with no intermediate tone in frames
+0.19s apart. And the mark **returns to black** when the cursor leaves; the
+colour does not stick.
+
+The reference also gives a few of its marks **two** colours at once, one for
+the figure and one for a detail. That is not done here. Urvi's marks are
+abstract and most are a single element; where they do have a second layer it
+is the dashed easter egg ([§13.5](#135-the-dashed-layer)), which is the
+obvious thing to tint if two tones are ever wanted.
+
+**The hover names the discipline too.** The label's second line is the
+project's `category` from `projects.js`, one of Product Design, UX Research or
+Visual Design, read by slug rather than repeated in `content.js` so the two
+cannot disagree. Urvi asked for it on 2026-12-28. As the work stands that puts
+all six of row 1 under Product Design, the first four of row 2 under UX
+Research and the last two under Visual Design, so the rows happen to group by
+discipline; nothing enforces that and reordering `items` would break it.
+
+**Geometry is inlined, not fetched.** `src/symbols.js` is a plain map of slug
+to inner SVG markup. That is what lets `fill="currentColor"` drive the hover,
+and it means no symbol path has to be resolved against `BASE_URL`, which
+§7.2 and §9.4 both warn about.
+
+**The Figma file is the source of the artwork now, not the kit.**
+`tools/symbols/kit-v3.mjs` drew the marks from a primitive vocabulary and was
+the source until 2026-12-28, when Urvi reworked all twelve by hand in Figma.
+`tools/symbols/from-figma.mjs` (`npm run symbols:build`) reads her export at
+`art/symbols/landing-marks-v4.svg` and writes **both** `src/symbols.js` and
+`src/symbolInk.js`. kit-v3.mjs is kept for the history in
+[§13.6](#136-v1-to-v2-to-v3); **do not run it**, it would overwrite the new
+artwork with the old.
+
+Each mark is emitted with its path data **exactly as Figma wrote it**, in the
+export's own 1287 x 458 coordinates, and the mark's ink box becomes its
+viewBox. Nothing is translated or scaled, so no arc can be rounded into a
+different shape and the stroke widths Urvi set by hand survive untouched.
+Four things are rewritten, and each has to be:
+
+| In the export | Emitted as | Why |
+| --- | --- | --- |
+| `fill="black"` | dropped | the wrapper sets `fill="currentColor"`, which is what lets a mark take its hover colour; a literal black would pin it |
+| `stroke="black"` | `currentColor` | same |
+| `fill="white"` | `var(--m-paper, #f5f5f5)` | Figma knocks a stroke out from behind a node by painting white over it. White on the grey ground reads as a pale blob, and on hover it would stay white while the mark went colour |
+| a stroked path with no `fill` | `fill="none"` added | in the export it inherits `none` from the root `<svg>`; inside our wrapper it would inherit `currentColor` and flood solid |
+
+**Every mark is normalised to the same ink height, not the same box.** The
+twelve share a 240 x 240 grid but do not fill it equally: station-navigator's
+ink is 208 across, filling-cabinets' is 194 x 203, elderease's is 179 x 171.
+Rendered at one cell size they came out at visibly different weights and the
+grid read as ragged. `from-figma.mjs` measures each mark's own ink box into
+`src/symbolInk.js`; `Marks.jsx` uses that box as the symbol's `viewBox` and
+gives every `<svg>` the same height. **The measurement needs a browser**, see
+§13.10 for the two traps in it.
+
+**The rows are `space-between`, not a grid.** Once the ink boxes have
+different widths a six-column grid leaves the first and last marks short of
+the margins. `space-between` puts column 1's ink on the left edge of the
+measure and column 6's on the right, which is what the name is sized to match.
+The cost is that the two rows' columns do not line up with each other: the
+gaps come out 60.3 in row 1 and 54.5 in row 2, drifting up to 19px at column
+4. They do not line up in the frame either (up to 16px), because the alignment
+that carries the composition is the outer one.
+
+**The name size is solved, not guessed.** "Urvi Varma" in Clash Display at
+weight 550 draws **5.55em** of ink, measured in the browser. The measure
+divided by that is the size whose ink exactly fills it, which comes out at
+225.6px at a 1900 viewport against the frame's 224.1. Its left side bearing is
+0.04em and its right is 0.0355em, and `.marks__nameText` carries both as
+negative margins so that the **ink**, not the box, reaches both edges. All
+four numbers are face-specific: re-measure them if the name or the face
+changes. Weight 550 needs the **variable** cut, since the static instances
+step by 100. The leading is 0.75 only because the name has no descenders.
+
+**A plain `vw` value cannot work for any of this**, because the page margin is
+a clamp and so the measure is not proportional to the viewport. An earlier
+pass used `20.4vw`, right at 1900 and a sideways scroll on a 390px phone.
+
+**The vertical is a chain of fixed gaps**, not a flexible stack, because the
+frame's rhythm is what makes the page read as one screen. Solved at 1900 x 894
+where `.marks` spans 94 to 894: 49 top, row 1 ink 143..301, 74, row 2 ink
+375..533, 114, name box 647 with its cap top at 653 and its baseline at 803,
+21, foot box 837..856 with its baseline at 852, 38 bottom. The 114 is the
+frame's 120 less the 6px the name's leading puts above its cap line, and the
+38 is its 42 less the 4px the foot's leading puts below its baseline. Both
+offsets come from the faces' own metrics. `.marks__rows` carries
+`margin-bottom: auto` so a taller viewport opens the one gap that can absorb
+it, between the grid and the name.
+
+**The copy is bottom-aligned with the name**, not set above the grid. The
+area left of the marks, x 64..584 and y 143..533, is deliberately empty.
+`.marks__intro` carries a `padding-bottom` whose only job is to trim its three
+baselines onto the frame's, against the name's shared bottom edge.
+
+**The blurb's line break is a measure, not a `<br>`.** The frame breaks it
+after "public services". The role line above sets 479.9 wide in a 480 column
+and the blurb's first line is 443; adding "and" takes it to 483. So anything
+just under the column breaks it in the same place, and 98% leaves margin
+either side. A `ch` measure does **not** work: 24ch of Satoshi is 253px, which
+broke it into three lines.
+
+**The nav's spread variant** is a modifier, so no other page is touched. Two
+traps. The base `.nav-links a::after` **is the hover underline**, absolutely
+positioned and 1px tall; setting only `content` on it drops the arrow out of
+flow at the link's bottom-left. Every property it sets has to be undone. And
+the pill has to be written `a.nav-pill`, not `.nav-pill`: the link rule is
+(0,2,1) and otherwise wins, painting the label black on a black pill. The
+pill carries no arrow: the three plain links do. Its label needs
+`line-height: 1.2`, because the body's inherited leading made a 12px label a
+16px line box, which put the pill at 29.6 and the whole nav strip at 51.6
+against the frame's 28 and 50.
+
+**The nav sits on 46 and the marks on 64.** That is the frame, not an
+oversight: the logo's left edge is at 46 and the pill's right edge at 1854,
+while the copy and the marks start at 64.
+
+**The magnet.** Urvi asked for a magnetic pull from the landing into the work
+below. It is CSS, no script: `scroll-snap-type: y proximity` on
+`html:has(.landing)`, with `scroll-snap-align: start` and
+`scroll-snap-stop: always` on `.landing` and on a zero-height `#work::before`.
+
+**THE SNAP AREA IS A LINE ON THE SECTION'S TOP EDGE, NOT THE SECTION.** The
+first build put it on `#work` itself under `mandatory`, reasoning that a snap
+area taller than the viewport is "oversized" (CSS Scroll Snap §6.1) and so
+cannot trap the scroll. That is true, and it is also why it did nothing: every
+position where an oversized area covers the snapport is a valid snap position,
+so one pixel into the work section you are already snapped and there is
+nothing left to pull against. Measured on the running page at 1440 x 900, a
+ten-tick scroll from the top landed at **1000** and stayed there, 100px past
+the section's own top. Urvi, 2026-12-29: the work "should go up like a
+magnetic effect and stick to the top, i dont want a plain scroll."
+
+A zero-height `::before` cannot be oversized, so it has exactly one snap
+position. It is absolutely positioned, so it adds no height and sits on the
+border edge rather than after the section's padding.
+
+**`scroll-snap-stop: always` is what makes it a magnet** rather than a
+preference. Without it a snap is only consulted where a gesture happens to
+end, so a trackpad flick with momentum behind it sails through the join and
+the whole thing reads as an ordinary scroll. With it the scroll is required to
+stop at the work section's top on the way down and the landing's on the way
+up, however hard it was thrown.
+
+**`proximity`, not `mandatory`, now that the area is small.** Under mandatory
+a scroll must always come to rest on a snap position, and with the only
+positions at 0 and the section's top the page could not be scrolled past its
+own second screen at all. Proximity pulls near the join and leaves the rest of
+the page alone, which is the behaviour the oversized area was there to buy.
+
+Measured after the change at 1440 x 900: a ten-tick flick from the top stops
+at exactly **900**, the section's top; a further flick runs free to the
+document end at 1228; scrolling up returns to **0**. **This still breaks if a
+footer is ever added after `#work` outside it**; move the sentinel to a
+wrapper round both if that happens.
+
+`.landing` also needs `scroll-margin-top: var(--banner-h)`, because the banner
+is in the flow above it, so the landing's own top is at 44 rather than 0.
+Without it the snap pulls the banner off screen the moment you touch the
+wheel. Snapping is switched off entirely under `prefers-reduced-motion`.
+
+**Type is Clash Display and Satoshi**, both from Fontshare, both free. They
+were not chosen here: they were **identified** from the frame, see §13.10.
+Two `<link>`s, one per family, because the Fontshare CSS API silently returns
+only the **first** `f[]` family when several are passed in one request and the
+rest fall back to Times. Loaded from the CDN rather than self-hosted: the ITF
+Free Font Licence permits use and self-hosting but not redistribution, and
+this repo is a public GitHub Pages source.
+
+**Breakpoints.** Below 1100 the copy no longer fits beside the name, so the
+block goes above the grid, the grid takes the full measure and the rows wrap;
+the grid then carries `margin-top: auto` and `margin-bottom: auto` so it
+centres in the slack rather than dumping it all above the foot. Below 620 the
+rows go three up, which is where a mark would otherwise fall under the 88px
+legibility floor ([§13.1](#131-the-spec)). Below 760 the nav drops back to the
+default cluster, because five spread items do not fit a phone. On
+`hover: none` every label is permanently on.
+
+**The label is an overlay on desktop and in flow below 1100.** Above 1100 it
+is absolutely positioned under the mark, so revealing it reflows nothing and
+no row jumps under the cursor; the grid's 114px of bottom padding is what it
+hangs into. Below 1100 it becomes an ordinary child of the cell. Nearly every
+device that wide is touch, where the labels are on all the time, and an
+out-of-flow label is invisible to the flex autos that centre the grid: when
+the discipline line was added, the last row's labels sat 22px into the foot
+at 390. In flow the cell reserves the room itself, so the collision cannot
+happen at any height, and the row gaps can be a plain visual 28 rather than a
+figure hand-fitted to the tallest label.
+
+Measured at 1900, 1440, 1100, 820 and 390: no sideways scroll at any of them,
+no content overflowing `.marks`, the landing exactly one viewport tall, no
+label touching the row below it or the foot, and the mark never falling below
+94px.
+
+**Hero came off the landing page.** It carried the sparkle particle name, and
+the marks block already ends in the name set large, so the two put Urvi's name
+on the page twice at display size. `Hero.jsx` is untouched and still builds.
+What left the landing page with it: the three-line headline, the sub, the
+credential pills, the sparkle name and the scroll cue. `content.headline`,
+`sub`, `eyebrow` and `credentials` are still in `content.js` and are now unused
+on the landing page. To restore, put `<Hero />` back in `Home.jsx` and take
+the name block out of `Marks.jsx`.
+
+### 13.9 The Figma file
+
+`tools/figma-marks/` is a Figma plugin that draws this page as editable
+layers. It exists because the design has to be adjustable by hand, and pasting
+an SVG into Figma gives one flat group: no layout, no styles, no editable
+text.
+
+**What it draws.** Two artboards, 1900 and 1440, each carrying the banner, the
+spread nav and the marks block; a hover-state frame; and the palette as
+swatches. Six paint styles (`marks/paper`, `marks/ink`, `marks/hot`,
+`marks/rule`, `site/page`, `site/banner`) and six text styles.
+
+**The numbers are measured, not derived.** `SPECS` in `code.js` holds two sets
+of constants read off the running page at a 1900 and a 1440 viewport. The CSS
+is fluid: the page margin, the gaps and the name are each a `clamp()` or a
+fraction of the measure, so a value only means something paired with the width
+it was taken at, and there is nothing to interpolate between the two. Change a
+token that moves the layout and `SPECS` has to be re-measured by hand. The
+sync script does not touch it.
+
+**Three deliberate departures from the DOM.**
+
+- The grid is two explicit rows of six, not one wrapping row. With
+  space-between, six columns land on both margins at any cell size; a wrapping
+  row only does that when the arithmetic comes out exact, and 6 x 201.625 +
+  5 x 16 is exactly 1289.75, which is the worst case for a wrap rule.
+- The marks are imported at each board's own cell size rather than placed as
+  instances of one 240px master. Figma's SVG importer scales stroke weight and
+  dash arrays; resizing afterwards does not, and these marks are mostly
+  strokes of 14 to 30 units with four dashed elements on top (§13.5). The same
+  reason the README says to resize a mark with the Scale tool, not a drag.
+- `currentColor` means nothing to Figma, so it resolves to black on import and
+  the hover becomes a separate frame rather than a state.
+
+**The name and the bio get no text style.** Both are sized from the measure,
+so they are a different size on each board and one style would describe
+neither. Their values sit in `SPECS` beside the width they were measured at.
+The two rules either side of the name are set to fill, so they absorb whatever
+the name is changed to, which is `--m-name-fill` expressed as auto layout.
+
+**Keeping it in step.** `node tools/figma-marks/sync-symbols.mjs` rewrites the
+generated block in `code.js` from `src/symbols.js` and `src/content.js`. It
+refuses to write a partial block: every item in `content.marks.items` must
+name a symbol that exists, and there must be twelve of them. Run it after any
+change to a mark or to landing-page copy, then re-run the plugin.
+`tools/figma-marks/README.md` has the install steps and what to adjust first.
+
+### 13.10 The Figma frame
+
+**There are two exports, and they do different jobs.** The page frame below,
+1900 x 894, is where the layout came from. A second export of just the twelve
+marks, 1287 x 458, arrived later the same day and is the **artwork**: it lives
+at `art/symbols/landing-marks-v4.svg` and `tools/symbols/from-figma.mjs`
+builds `src/symbols.js` and `src/symbolInk.js` out of it
+([§13.8](#138-the-landing-page)). The two agree, which is worth knowing:
+the marks' ink heights read out of the artwork export, 159.8, 159.1, 163.7,
+166.6, 156.7, 151.5, 157.4, 160.7, 158.1, 165.3, 168.3, 163.9, are the same
+numbers the page frame gives, so the artwork can be dropped in without the
+layout moving.
+
+Urvi redrew the landing page in Figma and sent the frame's **SVG export**,
+1900 x 894, on 2026-12-28. The export is the spec for [§13.8](#138-the-landing-page).
+This section is how it was read, because the next person given a Figma export
+will have the same problems.
+
+**An SVG export has no type and no strokes in it.** Figma outlines everything:
+every glyph and every stroke arrives as a filled path. Nothing says "Clash
+Display 550" or "stroke-width 24". What it does give is exact coordinates, and
+those are enough to recover both.
+
+**Identifying the faces.** Ratios between a face's own features are intrinsic
+to the face and independent of the size it is set at, so they fingerprint it.
+Three were measured off the outlined name, `U` width over cap height, whole-name
+ink over cap height, and x-height over cap height, then compared against every
+candidate rendered in a browser at a known size:
+
+| | `U`/cap | name/cap | x/cap |
+| --- | --- | --- | --- |
+| **Target (the export)** | **0.9388** | **8.274** | **0.7418** |
+| Clash Display 500 | 0.9333 | 8.0815 | 0.7407 |
+| Clash Display 600 | 0.9778 | 8.3704 | 0.7481 |
+| Chillax 700 | 0.9044 | 8.1324 | 0.7426 |
+| Syne 500 | 0.9154 | 7.8462 | 0.7692 |
+| Figtree 500 | 0.7872 | 6.8652 | 0.7163 |
+
+Clash Display brackets the target between 500 and 600. Solving on ink width
+across the variable axis gives **550 at 224.1px**, which reproduces the
+export's 1242.29px of ink to 0.1%. The same method on the body copy, comparing
+line width over cap height, gives **Satoshi**: 32.108 against a target of
+32.256 at 400, and 33.546 against 33.76 at 700, where Figtree is 4.4% out.
+Both lines solve to **19.15px**. The apparent difference in their cap heights
+is just Satoshi's weight-dependent cap, not two sizes.
+
+Note what is **not** diagnostic: letter-spacing moves name-over-cap but leaves
+`U`-over-cap alone, so a face that matches on one ratio and misses on the
+other has been tracked, not misidentified.
+
+**`document.fonts.check()` lies.** It returns true for faces that are not
+loaded. The reliable test is to measure the same string in `"Family",
+monospace` and then in plain `monospace` and compare the widths. Browsers also
+only fetch the weights actually used on the page, so probe at the weight the
+page sets.
+
+**The symbols are not at one scale.** Each mark in the frame has been
+hand-sized to roughly the same drawn height. Reading the stroke widths out of
+the export shows the spread directly: 24.86, 23.67, 25.89, 17.70, 11.60,
+10.93, 10.36, 10.13, 5.92, 4.93, where the source kit uses a handful of round
+values. Dividing each mark's ink box in the export by its ink box in
+`src/symbols.js` gives a per-symbol scale from 0.72 to 0.92, and the heights
+that come out of it are 159.8, 159.1, 158.9, 158.1, 161.6, 158.5, 154.3,
+156.1, 158.1, 156.5, 156.1, 157.8. That is one target of **158** with about
+2px of hand wobble, which is what `--m-sym` is.
+
+The gaps between adjacent ink boxes average 53.75 in row 1 and 53.64 in row 2,
+near enough identical, which is what says the intent is space-between on the
+ink rather than a column grid.
+
+**Two traps in measuring a symbol's ink box.** `tools/symbols/from-figma.mjs`
+hits both:
+
+1. **`getBBox()` is fill geometry only.** Six of the twelve marks are stroked,
+   at widths from 7 to 30, so their drawn extent is the geometry box grown by
+   half the stroke. Every stroke in the kit is round-capped and round-joined,
+   so half the width is the exact overhang on all four sides.
+2. **`getBoundingClientRect()` on an SVG element does not include stroke in
+   Chrome**, so it cannot be used instead. A first pass that did use it
+   under-reported elderease's height by 18 units and its width not at all,
+   which showed up as an impossible non-uniform scale against the export:
+   0.9246 across and 1.0292 down. Any x and y scale that disagree by more than
+   about 1% mean the measurement is wrong, not the drawing.
+
+An earlier attempt to read the marks off a **pixel scan** of the rendered page
+failed and is not worth repeating: the run-width filter needed to separate
+marks from noise drops the dot-grid symbols entirely, so run indices stop
+corresponding to symbol indices and the scales come out anywhere between 0.91
+and 1.11. Exact path coordinates are the only reliable source.
+
+**Reading it back.** Every number in §13.8's table was verified against the
+running page in a browser at 1900 x 894 on 2026-12-28, by measuring the DOM
+rather than by looking at a screenshot (§10). Baselines are not directly
+measurable, so they come from the line box plus the face's own
+`fontBoundingBoxAscent`, and ink edges from `actualBoundingBoxLeft/Right`,
+both off a canvas set to the element's computed font. Everything landed: nav
+strip 50 tall, both rows' ink at x 584..1836, row 1 at y 143..301, row 2 at
+375..533, name cap top 653, role baseline 731, blurb baselines 773 and 797,
+foot baseline 852.
+
+### 13.11 Not done yet
+
+- The landing page has never been seen **on a real device**, only in an
+  emulated viewport at 1900, 1440, 1024, 600 and 390.
+- The site notice is still `--accent` plum, which is loud against the
+  `#f2f2f2` ground the landing page now uses. It was tuned against white.
+- The landing page is grey and the work section below it is white, so there
+  is a visible band edge at the fold.
+- The nav's horizontal padding is 46px (`.nav--inset`) and the marks block's
+  is 64px (`.marks`), so at 1900 the `UV` logo sits 18px outside the content
+  margin that everything else lines up on. The reference puts its logo on the
+  margin. The Figma file reproduces this rather than quietly correcting it.
+- `content.headline`, `sub`, `eyebrow` and `credentials` are now unused on the
+  landing page; see the note on Hero in §13.8. Either fold them into the marks
+  block or accept that they live only on `/about`.
+- There is no scroll cue any more, so the work section below the fold has
+  nothing pointing at it but the nav.
+- The NGMA spiral fills in below about 40px, so it is not usable as a favicon
+  as drawn.
+- The dashed elements begin to merge at 48px. They are clean at the 88px
+  floor, but the dashed layer is the first thing to go if the grid ever has to
+  render smaller.
+- Employee Tool Use and Co-Design no longer rhyme: v3's dotted circle and open
+  rings separate them. The open question is closed.
+- Strokes are not expanded to filled paths. Harmless while the files are
+  generated, but anyone hand-editing one must not rescale it.
+
+### 13.12 The hover, and the scribble that is not there
+
+**The hover changes the mark's colour and nothing else.** It changes at once,
+over 140ms, which is what the reference Urvi recorded does. That is the whole
+behaviour. `Mark.jsx` draws the symbol once, `color` carries the tint, and the
+five `--m-hot-*` tokens are the only place a hover colour is written.
+
+The rest of this section is why there is nothing more to it, because six
+passes went into building something more and all six came out.
+
+#### What was tried
+
+| | What it did |
+| --- | --- |
+| Hatch, tile 26 / weight 4.6 | Cut the dotted marks (Search for Guide, Sensor Library) to crumbs. |
+| Hatch, 34 / 7.5 | Visible as scribble, but the page showed between the strokes. |
+| Hatch, 34 / 18 opaque | Past the gap threshold, so solid. The scribble vanished entirely. |
+| Hatch, 34 / 13 + wash | Strokes read, but over a pale rectangle rather than the page. |
+| Hatch, two translucent crossing families | Readable as marker strokes. Still the wrong idea. |
+| Masked marker stroke | Right in principle. Did not run for Urvi, and came out on 2026-12-28. |
+
+The first five were all the same mistake: trying to make the *finished* state
+look scratchy. A hatch cannot be both visible as strokes and gapless, and the
+brief never asked for both at once. Urvi's recording of the two26.studio nav
+pill is what showed it. Measured frame by frame, sampling orange pixels at 20
+fps: first ink at 1.05s, solid at 1.35s. **The scribble is the way the colour
+arrives, not a texture that stays.**
+
+The sixth build did that correctly. `Mark.jsx` drew the symbol twice, the
+upper copy in the hot colour masked by one long marker stroke from
+`src/scrawl.js`, and `stroke-dashoffset` ran the mask on hover. It passed its
+own coverage check on all twelve marks. It is out anyway, because it did not
+run on Urvi's machine and a hover that works here and not there is not a
+feature. **Everything it needed is deleted**: `src/scrawl.js`,
+`tools/scrawl/`, the `scrawl:check` script, and before them `src/scribble.js`
+and `ScribbleDefs.jsx` with their five `--m-scribble` paint servers.
+
+#### If it is ever wanted back
+
+It is in git. Do **not** rebuild it from this description: two numbers govern
+it and neither is guessable.
+
+**Stroke over lane spacing must stay under 1.** At 0.86 each direction leaves
+gaps about a seventh of a lane wide for the next to fill. Above 1 the first
+direction closes behind itself, the other three have nothing to do, and the
+whole thing reads as a wipe. Two builds died on this.
+
+**Coverage is measured against the ink, not the ink box.** A mark is line
+work: a ring 11 units thick inside a 160-unit box. A stroke wide enough to
+cover the box swallows that ring in two passes, so a box test passes while the
+scribble reads as a wipe, and a stroke thin enough to read leaves specks the
+box test cannot see. Three wrong answers came from checking the box.
+
+Also, and separately from the scribble: **a mask id has to be unique per
+instance**, because a mark can be on the page twice at once, in the landing
+grid and on a work card.
+
+
+## 14. Open threads
 
 - **Five of twelve project pages are still stubs.** "Filling Cabinets to
   Fingertips", the two Guide parts, the NGMA redesign and the three SMARTER
@@ -2762,10 +4223,10 @@ guide's side-by-side layout is described in the copy instead.
   worth a look before this is shown to anyone.
 - **The work card still carries no metadata** (year, role). Nothing needs it
   yet, but the decision is still open — see [§8.2](#82-srcprojectsjs).
-- **Seven of eleven cards have no artwork.** The four case studies have
-  thumbnails; the other seven show the plain ground and will keep doing so
-  until there is source artwork for them — there is none in the repo. Add each as a
-  component in `CardThumb.jsx` — see [§4.5](#45-work-grid--work-grid--work-card).
+- ~~Seven of eleven cards have no artwork.~~ Settled 2026-12-28: every card's
+  cover is its mark from the landing grid, so all thirteen have artwork. Six
+  still carry a "Coming soon" pill because they have no case study behind
+  them — see [§4.5](#45-work--work--work-card).
 - **Self Modern is not installed.** Newsreader is standing in, for the site
   only — the case study sets its own serif and is unaffected.
 - **No `photography` or `contact` content.** Both are their own routes now and

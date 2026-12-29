@@ -26,7 +26,7 @@ const collages = {
 export default function About() {
   return (
     <>
-      <Nav inset />
+      <Nav inset spread />
       <article className="about">
         <h1 className="about__title">{about.title}</h1>
 

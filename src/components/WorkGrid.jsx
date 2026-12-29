@@ -1,11 +1,19 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getThumb } from './CardThumb'
+import Mark, { markFor } from './Mark'
 import { getCaseStudy } from '../caseStudies'
 import { categories } from '../projects'
 
-// One large card per project, stacked, under a row of category tabs. Modelled
-// on nicolearoberts.com's case-study list — see DESIGN.md §4.5.
+// A grid of cards under a row of category tabs, after the reference's own
+// index: a tall cover, then one line of title and discipline, then a grey
+// line of context. See DESIGN.md §4.5.
+//
+// THE COVER IS THE PROJECT'S MARK, the same symbol it has in the landing
+// grid, drawn large on the landing's own paper grey. That is the whole point
+// of the change Urvi asked for on 2026-12-28: the twelve marks are the index,
+// so a card has to be recognisably the thing you just hovered upstairs, not a
+// screenshot of the work. It also hovers the same way, filling with its
+// hover colour (§13.8), and carries the cursor's "view" pill (§4.8).
 //
 // The tabs are a real WAI-ARIA tablist rather than a row of buttons: arrow
 // keys move between them and only the selected tab is in the tab order, so the
@@ -29,102 +37,68 @@ const forTab = (tabId) => {
 }
 
 function Card({ project }) {
-  const Thumb = getThumb(project.slug)
+  const mark = markFor(project.slug)
   // "Coming soon" is derived, never stored: publishing a case study flips its
   // card with no edit to projects.js, and a card can never promise a page that
   // does not exist.
-  const href = getCaseStudy(project.slug) ? `/work/${project.slug}` : null
+  const study = Boolean(getCaseStudy(project.slug))
+  const href = study ? `/work/${project.slug}` : null
+
+  // The grey line under the title. The reference prints the client there; the
+  // nearest true thing here is the context (Guide App, NGMA Mumbai) and the
+  // part label, and failing both the leading method, so the line is never
+  // empty and never invented. Years are deliberately absent: projects.js does
+  // not record them, and a guessed date on a case study is worse than none.
+  const sub = [project.note, project.context, !project.context && project.tags?.[0]]
+    .filter(Boolean)
+    .slice(0, 2)
+
+  const cover = (
+    <>
+      {mark ? (
+        // THE "VIEW" BADGE BELONGS TO THE SYMBOL, NOT THE CARD. Urvi,
+        // 2026-12-29: it "should expand only when you hover on the symbols
+        // not the background of the card". The whole cover is still the
+        // link, so the click target is unchanged and nothing gets harder to
+        // hit; only the cursor's swell is narrowed to the artwork.
+        <Mark className="wcard__mark" sym={mark.sym} data-cursor="view" />
+      ) : (
+        <span className="wcard__mark wcard__mark--none" aria-hidden="true" />
+      )}
+      {!study && <span className="wcard__soon">Coming soon</span>}
+    </>
+  )
 
   return (
-    <article className={Thumb ? 'work-card' : 'work-card work-card--text'}>
-      <div className="work-card__body">
-        {/* category · context · note, the middots drawn by CSS. `context` is
-            the product or domain (Guide App, NGMA Mumbai); `note` is a
-            sequence label (Part 1) and takes the accent. */}
-        <p className="work-card__eyebrow">
-          {project.category}
-          {project.context && <span className="work-card__context">{project.context}</span>}
-          {project.note && <span className="work-card__note">{project.note}</span>}
-        </p>
+    <article className={`wcard${mark ? ` wcard--${mark.tint}` : ''}`}>
+      {href ? (
+        <Link className="wcard__cover" to={href} aria-label={project.title}>
+          {cover}
+        </Link>
+      ) : (
+        <span className="wcard__cover wcard__cover--flat">{cover}</span>
+      )}
 
-        <h3 className="work-card__title">{project.title}</h3>
-
-        {/* One paragraph, not two. `outcome` says what the work achieved and
-            supersedes the one-line `desc`, which is all a project without a
-            case study has. Rendering both made the card a wall of text. */}
-        {(project.outcome || project.desc) && (
-          <p className="work-card__outcome">{project.outcome || project.desc}</p>
-        )}
-
-        {project.tags && (
-          <ul className="work-card__tags">
-            {project.tags.map((tag) => (
-              <li className="work-card__tag" key={tag}>
-                {tag}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {/* a <dl>, so each label belongs to its figure. .work-card__metric is
-            column-reverse to put the figure on top — see DESIGN.md §4.5 */}
-        {project.metrics && (
-          <dl className="work-card__metrics">
-            {project.metrics.map((metric) => (
-              <div className="work-card__metric" key={metric.label}>
-                <dt className="work-card__label">{metric.label}</dt>
-                <dd className="work-card__value">{metric.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-
-        <div className="work-card__actions">
+      <div className="wcard__line">
+        <h3 className="wcard__title">
           {href ? (
-            <Link className="work-btn work-btn--primary" to={href}>
-              View case study
+            <Link className="wcard__link" to={href}>
+              {project.title}
             </Link>
           ) : (
-            <span className="work-btn work-btn--soon" aria-disabled="true">
-              Case study coming soon
-            </span>
+            project.title
           )}
-
-          {project.live && (
-            <a
-              className="work-btn work-btn--secondary"
-              href={project.live.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {project.live.label}
-              <span className="work-btn__arrow" aria-hidden="true">
-                &rarr;
-              </span>
-            </a>
-          )}
-        </div>
+        </h3>
+        <span className="wcard__cat">{project.category}</span>
       </div>
 
-      {/* The art is the same link as the button above, so it is hidden from
-          assistive tech and taken out of the tab order: keyboard and screen
-          reader users meet the destination once, with a real label. */}
-      {Thumb &&
-        (href ? (
-          <Link
-            className="work-card__media"
-            to={href}
-            aria-hidden="true"
-            tabIndex={-1}
-            data-cursor="view"
-          >
-            <Thumb />
-          </Link>
-        ) : (
-          <span className="work-card__media" aria-hidden="true">
-            <Thumb />
-          </span>
-        ))}
+      {sub.length > 0 && (
+        <p className="wcard__sub">
+          {sub.map((bit) => (
+            <span key={bit}>{bit}</span>
+          ))}
+        </p>
+      )}
     </article>
   )
 }

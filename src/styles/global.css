@@ -5,28 +5,57 @@
 
 :root {
   --blue: #001d57;
-  --bg: #ffffff;
+  /* THE WHOLE SITE IS THE LANDING'S GROUND. Urvi, 2026-12-29: "make the
+     whole page f5f5f5". It was #ffffff everywhere but the landing, so every
+     navigation from the landing to a case study was a step from warm grey
+     to white. One ground, and `--m-paper` is now the same value rather than
+     a second one for the marks to sit on. */
+  --bg: #f5f5f5;
   --ink: #001d57;
   --muted: #4a5875;
   --rule: rgba(0, 29, 87, 0.14);
-  /* Muted orchid plum. Deliberately NOT a particle colour: the sparkle palette
-     is bright, and a darker accent lets the name stay the loudest thing.
-     The saturation is the point: the old magenta #b3197a read as jarring at
-     75% saturation, and this sits at 30%, so it reads as a considered colour
-     next to the navy rather than a signal flare. */
-  --accent: #8a4a7a;
+  /* THE ACCENT IS THE NAME'S INK. Urvi, 2026-12-29: "no purple anywhere,
+     use the same colour as my name."
+
+     It was #8a4a7a, a muted orchid plum, from the build before the landing
+     page was redrawn. That page had a sparkle field and a purple notice bar
+     to sit beside; this one is black marks on grey with five hot colours
+     that appear only under the cursor, and a standing purple on section
+     rules, headings and focus rings was the one colour on screen that
+     nothing had chosen.
+
+     It stays a token rather than being spelled out at each of its eighteen
+     uses, so there is still one place to change it. */
+  --accent: #000000;
   /* dotted and dashed rules (the work-card rule, pills) */
   --rule-dash: var(--accent);
-  /* The cursor follower and its "View" badge. It follows the accent, so the
-     badge is the same colour as the buttons it hovers towards. It was black
-     while the cards had solid colour covers that the accent sank into; those
-     covers are gone. */
-  --cursor: var(--accent);
+  /* The cursor follower and its "View" badge. THE SAME INK AS THE NAME, on
+     Urvi's ask (2026-12-28): the dot is on screen the whole time, and the
+     purple accent it used to take was the one saturated thing on a page
+     whose own colour only appears on hover. Black keeps the colour where
+     the page puts it. */
+  --cursor: var(--m-ink);
 
   /* Height of the site-wide notice bar. The hero subtracts it, so the two must
      stay in step: if the banner's copy, padding or type changes, re-measure
      and update this and its two responsive steps. See DESIGN.md §4.14. */
   --banner-h: 44px;
+
+  /* THE MARK HOVER PALETTE (DESIGN.md §2.1, §13.8). Each of the twelve marks
+     takes one of these when the cursor is on it, on the landing grid and on
+     the work cards alike. Five, so no mark lands next to itself across or
+     down the landing grid.
+     Site-wide rather than local to .marks because the About page reads the
+     same five for its photo frames, and that page is not inside .marks. */
+  --m-hot-violet: #4830ff;
+  --m-hot-green: #00a860;
+  --m-hot-orange: #f07818;
+  --m-hot-pink: #f04890;
+  --m-hot-amber: #ffa800;
+  /* The ink the marks and the name are set in. Declared here as well as on
+     .marks and .wcard, which both set it to the same value, because the
+     cursor follower sits outside <main> and inherits from :root alone. */
+  --m-ink: #000000;
   /* the ground of a work card: --blue at 3.5%, so a pale blue-grey panel that
      is still the page's own ink, not a new grey */
   --card-ground: rgba(0, 29, 87, 0.035);
@@ -38,6 +67,10 @@
      for anyone who has it installed locally. */
   --sans-copy: 'Source Sans 3', 'Source Sans Pro', var(--sans);
   --deva: 'Mukta', system-ui, sans-serif;
+  /* The pixel room's hover labels. A bitmap face was tried here and doubled
+     down on the novelty: it made the label read as game UI rather than as a
+     designer's portfolio. See DESIGN.md §12.7. */
+  --room-label: 'Space Grotesk', var(--sans);
 }
 
 /* Deliberate single light look — the sparkles are built for a white ground. */
@@ -75,6 +108,18 @@ body {
   padding: 10px clamp(20px, 3.4vw, 46px);
   background: var(--accent);
   color: #fff;
+}
+
+/* The bar is down whenever content.banner is falsy, and then Banner.jsx
+   renders nothing at all. The height token has to follow it, or every
+   `calc(100svh - var(--banner-h))` on the site reserves 44px (58, 62 or 80 at
+   the narrower steps) for a bar that is not there, and the landing page ends
+   short of the viewport. Written against the element rather than a class on
+   the root so the two can never fall out of step: the token is zero exactly
+   when the bar is absent. It outranks the plain :root rules, so it wins at
+   every width regardless of source order. */
+:root:not(:has(.banner)) {
+  --banner-h: 0px;
 }
 
 .banner__text {
@@ -438,6 +483,94 @@ body {
   overflow-x: clip;
 }
 
+/* ---------------------------------------------------------------------------
+   PART TABS — `.ptabs`
+
+   One project whose work ran in two parts: Guide. Urvi asked for one card in
+   the grid and two tabs behind it (2026-12-29), with Part 2 open first.
+
+   They are set in the landing page's faces, because this is the site's own
+   furniture rather than anything a case study brings with it. The selected
+   tab is black on the page's ground with a rule under it; the other is grey
+   with no rule. No pill and no box: the case study below is already a dense
+   page and a boxed control at the top of it reads as a second nav.
+--------------------------------------------------------------------------- */
+.ptabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 3vw, 44px);
+  margin: clamp(18px, 2.4vw, 30px) 0 clamp(26px, 3.6vw, 48px);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.ptabs__tab {
+  display: block;
+  margin: 0;
+  padding: 0 0 clamp(10px, 1.2vw, 16px);
+  border: 0;
+  /* The rule under the selected tab sits on the group's own border, so it
+     has to be the same thickness and offset by it. */
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: color-mix(in srgb, var(--ink) 52%, var(--bg));
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.ptabs__label {
+  display: block;
+  font-family: 'Clash Display', 'Figtree', var(--sans);
+  font-size: clamp(17px, 1.6vw, 22px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.ptabs__sub {
+  display: block;
+  margin-top: 3px;
+  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-size: clamp(12px, 1vw, 13.5px);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.ptabs__tab:hover {
+  color: color-mix(in srgb, var(--ink) 78%, var(--bg));
+}
+
+.ptabs__tab[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.ptabs__tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The panel takes focus when a tab is chosen by keyboard, and a focus ring
+   around a whole case study is noise. The tab itself still shows one. */
+#ptabs-panel:focus {
+  outline: none;
+}
+
+@media (max-width: 560px) {
+  .ptabs {
+    gap: 18px;
+  }
+
+  /* The subtitle is the first thing to go: at this width the two of them
+     take four lines above the case study. */
+  .ptabs__sub {
+    display: none;
+  }
+}
+
+
 .project__back {
   display: inline-block;
   margin-bottom: clamp(22px, 4vh, 44px);
@@ -536,8 +669,9 @@ body {
   margin: 0 0 clamp(28px, 4.4vh, 52px);
 }
 
+/* The tabs sit directly over the cards, so they take the same face. */
 .work-tab {
-  font-family: var(--sans);
+  font-family: 'Satoshi', 'Figtree', var(--sans);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -567,388 +701,356 @@ body {
   outline-offset: 3px;
 }
 
-/* Two cards to a row. They were full-width rows until 2026-09-24, which made
-   each one enormous; halving the width means the card stacks internally
-   instead of splitting, so the art sits above the words. */
+/* THE CARD GRID. Three to a row, after the reference's index. Each card is a
+   tall cover holding the project's mark, a line of title and discipline, and
+   a grey line of context: no body copy, no tag list, no metrics and no
+   buttons. Those were all on the card until 2026-12-28, which made the list a
+   wall of text you had to read before you could choose. The mark does the
+   recognising now and the case study does the explaining. */
 .work-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 34px);
+  /* FOUR UP, not three (Urvi, 2026-12-28). The cover shrinks with the
+     column but the mark inside it does not: see `.wcard__mark`.
+     The column gap is a variable because the orphan rule below has to do
+     arithmetic with it. */
+  --wgap: clamp(14px, 1.5vw, 24px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(22px, 2.6vw, 42px) var(--wgap);
 }
 
-/* the li is only a grid cell; the card inside it fills the row's height so
-   two side by side always end level */
+/* NO LONE CARD IN THE LAST ROW. Urvi's standing rule from 2026-09-26, which
+   the case-study grids already follow (§4.13): a card stranded on its own at
+   the left of a row reads as a mistake. "All" is 13 cards, which is 4 + 4 +
+   4 + 1.
+
+   The case studies let the orphan span the leftover cells, but a card here
+   is a picture and stretching its cover would blow the mark up with it. So
+   the orphan spans the row and is centred at exactly one column's width —
+   hence the arithmetic against `--wgap`. It reads as placed rather than
+   left over.
+
+   Each breakpoint resets the wider rule before setting its own, because a
+   card can satisfy two of these at once: the 13th is both `4n + 1` and
+   `3n + 1`. Same specificity, so the later one wins.
+
+   THE GRID ITEM IS THE `<li>`, not the `.wcard` inside it. A first version
+   of this rule selected `.wcard` and did nothing at all, silently, because
+   the card is not a child of the grid. */
+.work-list > li:last-child:nth-child(4n + 1) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 3 * var(--wgap)) / 4);
+}
+
 .work-list > li {
   display: flex;
 }
 
-/* An odd number of projects leaves the last card alone in its row. It takes
-   the whole row instead, which reads as the list ending rather than as a gap.
-   Product Design has seven and All has thirteen, so this fires on both.
-   The art column grows with it: at full width the capped 190px thumbnail
-   beside a 930px column of text looks like a mistake rather than a card. */
-.work-list > li:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-
-.work-list > li:last-child:nth-child(odd) .work-card:not(.work-card--text) {
-  grid-template-columns: minmax(0, 1fr) clamp(200px, 24vw, 340px);
-}
-
-/* One project per row: words on the left, the case study's own art on the
-   right, on a pale panel. Modelled on nicolearoberts.com's case-study cards. A
-   project with no art is a one-column card of the words alone. */
-/* Words left, art right, as before. The art column is capped rather than a
-   share of the card, so halving the card width shrinks the picture instead of
-   squeezing the words: the text takes whatever is left. */
-.work-card {
+.wcard {
+  /* The paper the mark was drawn on. The knockouts inside a mark read this
+     token (DESIGN.md §13.8), so setting it here is what keeps a hole a hole
+     on a card rather than a white blob: change the cover's ground and they
+     follow. */
+  --m-paper: #f5f5f5;
+  --m-ink: #000000;
   flex: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(130px, 15vw, 190px);
-  align-items: center;
-  gap: clamp(18px, 1.6vw, 26px);
-  padding: clamp(22px, 2vw, 32px);
-  border-radius: 22px;
-  background: var(--card-ground);
-  color: var(--blue);
-}
-
-.work-card--text {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.work-card__body {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
 }
 
-.work-card__eyebrow {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  /* a solid token, not --blue at an opacity: translucent type reads as washed
-     out against the card's pale ground */
-  color: var(--muted);
-}
-
-.work-card__note {
-  color: var(--accent);
-}
-
-/* the product or domain, in the accent: it is the part of the line that names
-   the actual project */
-.work-card__context {
-  color: var(--accent);
-}
-
-.work-card__context::before,
-.work-card__note::before {
-  content: '·';
-  margin: 0 0.6em;
-  color: var(--muted);
-}
-
-.work-card__title {
-  margin: 14px 0 0;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(21px, 1.6vw, 28px);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--blue);
-  text-wrap: balance;
-}
-
-.work-card__desc {
-  margin: 18px 0 0;
-  font-size: clamp(15px, 1.15vw, 18px);
-  line-height: 1.55;
-  color: var(--muted);
-  max-width: 46ch;
-  text-wrap: pretty;
-}
-
-.work-card__tags {
-  list-style: none;
-  margin: 22px 0 0;
-  padding: 0;
+/* An aspect-ratio rather than a height, so a row stays level however wide
+   the column gets. */
+.wcard__cover {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.work-card__tag {
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  padding: 7px 14px;
-}
-
-/* The card's one paragraph. Quiet and small on purpose: the title carries the
-   card and this supports it. It used to sit under a hairline below a second
-   paragraph, which made every card a block of text. */
-.work-card__outcome {
-  margin: 16px 0 0;
-  font-size: clamp(13px, 0.92vw, 15px);
-  line-height: 1.65;
-  color: var(--muted);
-  max-width: 50ch;
-  text-wrap: pretty;
-}
-
-/* the hairline and the figures under it */
-.work-card__metrics {
-  align-self: stretch;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px clamp(24px, 2.6vw, 44px);
-  margin: 24px 0 0;
-  padding: 24px 0 0;
-  border-top: 1px solid var(--rule);
-}
-
-
-
-.work-card__metric {
-  display: flex;
-  /* the <dl> puts the label (dt) first; reversed so the figure reads first */
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  margin: 0;
-}
-
-.work-card__value {
-  margin: 0;
-}
-
-.work-card__value {
-  font-family: var(--serif);
-  font-size: clamp(30px, 3vw, 46px);
-  line-height: 1;
-  color: var(--blue);
-}
-
-.work-card__label {
-  margin-top: 10px;
-  font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.work-card__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 26px;
-}
-
-.work-btn {
-  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  justify-content: center;
+  /* SQUARE, on Urvi's ask (2026-12-28). It was 7 / 9, the reference's
+     portrait cover; she asked for the cards to be more square. */
+  aspect-ratio: 1 / 1;
+  /* NOTHING IS DRAWN AROUND THE COVER AT ALL. It is the same grey as the
+     page, so the grid is marks on the ground, and the only line on a card
+     is the rule above its name (see .wcard__line).
+
+     FOUR THINGS WERE TRIED HERE ON 2026-12-29 AND NONE OF THEM STAYED: a
+     solid black outline, 1.5px at 15% of the ink, a two-layer hover shadow
+     at 10% and 22%, and the same shadow at 4% and 9%. Urvi on the last
+     one: "it's SO aggressive, I need it to be super super subtle", and
+     then "remove that". The lesson is in the ground: on #f5f5f5 there is
+     no white for a shadow to fall on, so any shadow dark enough to see is
+     already heavier than the page wants. A hairline is the quieter answer
+     and it is the one in use.
+
+     The background stays declared even though it matches the page, because
+     `--m-paper` is what the knockouts inside a mark read (§13.8): take it
+     off and a hole in a mark stops tracking the ground it is cut from.
+
+     `border-radius` is kept because `overflow: hidden` clips the "Coming
+     soon" pill to the cover's shape. */
+  background: var(--m-paper);
+  border-radius: 8px;
+  overflow: hidden;
+  color: var(--m-ink);
   text-decoration: none;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  padding: 14px 24px;
-  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
 }
 
-.work-btn--primary {
-  color: #fff;
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.work-btn--primary:hover {
-  background: var(--blue);
-  border-color: var(--blue);
-}
-
-.work-btn--secondary {
-  color: var(--blue);
-  border-color: var(--blue);
-}
-
-.work-btn--secondary:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-/* "Coming soon": a button-shaped statement, not a control */
-.work-btn--soon {
-  color: var(--muted);
-  border-color: var(--rule);
-  cursor: default;
-}
-
-.work-btn:focus-visible {
+.wcard__cover:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-.work-btn__arrow {
-  transition: transform 0.2s;
-}
+/* THE MARK KEEPS ITS SIZE WHILE THE CARD CHANGES AROUND IT. Urvi asked for
+   four cards in a row with the icons unchanged, and then for the cards to be
+   squarer. Each time the share had to move to put the mark back at the 256px
+   it was:
 
-.work-btn:hover .work-btn__arrow {
-  transform: translateX(3px);
-}
+     3 up, 7 / 9    cover 432 x 555    46%
+     4 up, 7 / 9    cover 321 x 412    62%
+     4 up, 1 / 1    cover 321 x 321    80%
+     4 up, 1 / 1    cover 321 x 321    64%   <- now
 
-/* The art, on the card's own ground — no fill of its own. It is a link to the
-   case study and carries the cursor follower's "View" badge, so the native
-   cursor is hidden over it and only over it. */
-.work-card__media {
+   THE LAST STEP IS NOT ABOUT HOLDING THE SIZE. Urvi asked on 2026-12-29 for
+   the icons "a bit smaller, by 20%", so 80 x 0.8 = 64 and the mark goes from
+   257px to 205. The 80% before it left 32px of air top and bottom, which was
+   tight; 64% leaves 58 and the card has room to breathe inside its outline.
+   The width cap moves by the same fifth, 90 to 72, or it would start
+   binding on the wide marks again and undo the change for those.
+
+   IT IS A SHARE, NOT AN ABSOLUTE SIZE. A `clamp()` in `vw` also hits 256 at
+   1440, and that is what this was first, but it ignores how many columns
+   there are: at 820 the grid drops to two, the cover grows to 370 x 476, and
+   a viewport-driven mark *shrank* to 146 inside a bigger card. A percentage
+   follows the cover at every column count.
+
+   SIZED OFF THE HEIGHT, not the width, for the same reason the landing grid
+   is (DESIGN.md §13.8): the twelve marks are different shapes, and sizing by
+   width makes the wide ones (process-map's Y, elderease) tower over the round
+   ones. By height they all read at one size. max-width is only a guard, so a
+   mark wider than it is tall cannot touch the cover's edges. */
+.wcard__mark {
   display: block;
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: 18px;
-  overflow: hidden;
+  /* Black at rest, its own hot colour on hover, the same as .marks__svg.
+     See the hover-colour block next to the .marks__item--* tints. */
+  color: var(--m-ink);
+  transition: color 140ms ease-out;
+  height: 64%;
+  width: auto;
+  /* THE CAP MUST NOT BIND, or the mark stops being 64% tall. An SVG box
+     narrower than its content letterboxes (`preserveAspectRatio` defaults to
+     `meet`), so a cap that clips the widest marks leaves their ink short
+     while every other mark is full height. The widest aspect in the set is
+     1.078, which needs 69% at this height; 72 clears it with room for a
+     mark that is drawn wider later. */
+  max-width: 72%;
+  overflow: visible;
 }
 
-a.work-card__media {
-  cursor: none;
+/* A project with no mark of its own still gets a card; it just gets an empty
+   cover rather than somebody else's symbol. See markFor() in Mark.jsx. */
+.wcard__mark--none {
+  display: block;
+  width: 52%;
+  aspect-ratio: 1;
 }
 
-.work-card__media .card-art img {
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
-}
-
-a.work-card__media:hover .card-art img {
-  transform: scale(1.03);
-}
-
-/* Card artwork. The composition is the case study's own hero art, so it keeps
-   the artwork's baked-in colours the same way the case study does — see
-   DESIGN.md §11b. The pieces are laid out on the same 2-column grid as
-   `.cs-hero__art`, sized as a share of the media block so they hold their
-   arrangement at every card width. */
-.card-art {
+/* On the cover rather than in the meta, so the title line is identical on
+   every card whether or not the study is written. */
+.wcard__soon {
+  font-family: 'Satoshi', 'Figtree', var(--sans);
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  padding: 9% 8%;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(0, 29, 87, 0.07);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
 }
 
-.card-art img {
-  display: block;
+/* THE HOVER IS THE LANDING'S HOVER: the same component, the same rules, so
+   a mark behaves the same wherever it is drawn. Only the tint is
+   set here; the behaviour is in the shared block next to .marks__item--*.
+   The tint classes are repeated rather than shared with that block because
+   the two set them on different elements; the values are the same :root
+   tokens. */
+.wcard--violet { --m-hot: var(--m-hot-violet); }
+.wcard--green { --m-hot: var(--m-hot-green); }
+.wcard--orange { --m-hot: var(--m-hot-orange); }
+.wcard--pink { --m-hot: var(--m-hot-pink); }
+.wcard--amber { --m-hot: var(--m-hot-amber); }
+
+/* Title left, discipline right, on one line. Baseline rather than centre, so
+   the two sizes sit on the same rule even when the title wraps. */
+/* A LIGHT LINE ABOVE THE NAME, on Urvi's ask (2026-12-29), and the only
+   thing drawn on a card. It does the work the cover's outline and then its
+   hover shadow were tried for: it separates the words from the picture and
+   gives the row of cards a common baseline to sit on, without boxing
+   anything in.
+
+   8% of the ink rather than `--rule`, which is mixed from `--blue` and
+   reads faintly warm against a mark that is pure black. */
+.wcard__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--m-ink) 8%, transparent);
 }
 
-/* A thumbnail that is one drawing, fitted inside the card's padding.
-   The extracted SVGs carry a viewBox and NO width/height (see §11b), so an
-   `<img>` of one has no intrinsic size: `width: auto` collapses it to nothing
-   and the card looks empty. The box has to be given, and `object-fit` does the
-   letterboxing — which is also why this variant is `block`, not the `grid`
-   with `place-content: center` that `.card-art` sets. */
-.card-art--single {
-  display: block;
-  padding: 6% 5%;
+/* THE LANDING PAGE'S FACES, on Urvi's ask: Satoshi for the labels, the same
+   face the marks carry their names in. Clash Display is the display face and
+   stays on the headings and the name; nothing here is a heading. */
+.wcard__title {
+  margin: 0;
+  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-size: clamp(13px, 0.95vw, 15px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: var(--blue);
 }
 
-.card-art--single img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.wcard__link {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* A thumbnail that is a photograph or a screenshot rather than line art: it
-   fills the media block edge to edge, with no padding to sit inside. */
-.card-art--cover {
-  display: block;
-  padding: 0;
+.wcard__link:hover {
+  color: var(--accent);
 }
 
-.card-art--cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.wcard__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
-.card-art--tctd {
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  column-gap: 4%;
+/* Right-aligned and never wrapping, so it behaves like the reference's year:
+   a short fixed thing the title flows around. */
+.wcard__cat {
+  flex: none;
+  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-size: clamp(11px, 0.78vw, 12.5px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--muted);
 }
 
-.card-art--tctd .card-art__cabinet {
-  grid-column: 1;
-  width: 72%;
-  margin-bottom: 10%;
+.wcard__sub {
+  margin: 3px 0 0;
+  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-size: clamp(11px, 0.78vw, 12.5px);
+  line-height: 1.35;
+  color: var(--muted);
 }
 
-.card-art--tctd .card-art__arrow {
-  grid-column: 1;
-  justify-self: end;
-  width: 46%;
-  margin-right: -8%;
+/* Middots drawn rather than typed, so one bit never leaves a hanging
+   separator. */
+.wcard__sub span + span::before {
+  content: '\00b7';
+  margin: 0 6px;
+  opacity: 0.6;
 }
 
-.card-art--tctd .card-art__board {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  align-self: center;
-  width: 88%;
+/* Four up to three to two to one. Without the 1100 step the cards jump
+   straight from four narrow columns to two wide ones and the mark's absolute
+   size suddenly looks small in the cover. */
+@media (max-width: 1100px) {
+  .work-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .work-list > li:last-child:nth-child(4n + 1) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .work-list > li:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 2 * var(--wgap)) / 3);
+  }
 }
 
-/* Below 900px the two columns become one, art first, as the reference does */
-/* One card per row below 900px, and the card itself stacks: at that width the
-   two columns would both be too narrow to read. */
 @media (max-width: 900px) {
   .work-list {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .work-card {
-    grid-template-columns: minmax(0, 1fr);
+  .work-list > li:last-child:nth-child(4n + 1),
+  .work-list > li:last-child:nth-child(3n + 1) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
   }
 
-  .work-card__media {
-    order: -1;
+  .work-list > li:last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--wgap)) / 2);
   }
 }
 
 @media (max-width: 700px) {
-  .work-card {
-    border-radius: 20px;
-    padding: 24px;
-  }
-
-  .work-btn {
-    padding: 15px 22px;
-  }
-
   .work-tab {
     padding: 10px 16px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .work-card__media .card-art img,
-  .work-btn__arrow {
-    transition: none;
+/* One column below 520, where two covers would each be under 220px and the
+   mark inside its 52% inset would fall through the 88px legibility floor
+   (DESIGN.md §13.1). The cover goes landscape there so a single card does not
+   take most of the screen. */
+@media (max-width: 520px) {
+  /* One column: every card is alone in its row, so there is no orphan to
+     place and the rules above would shrink the last card to half width. */
+  .work-list > li:last-child:nth-child(4n + 1),
+  .work-list > li:last-child:nth-child(3n + 1),
+  .work-list > li:last-child:nth-child(2n + 1) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .work-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  /* One per row, so the cover can be wide rather than square without the
+     grid going ragged. */
+  .wcard__cover {
+    aspect-ratio: 5 / 4;
+  }
+
+  .wcard__mark {
+    height: 70%;
+  }
+
+  /* One line will not hold a wrapping title and the discipline beside it at
+     this width: they ran into each other. Stacked, the card reads title,
+     discipline, context down the page. */
+  .wcard__line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-top: 12px;
+  }
+
+  .wcard__sub {
+    margin-top: 1px;
   }
 }
+
 
 /* ---------------------------------------------------------------------------
    Scroll cue — two chevrons in the sparkle material (see ScrollCue.jsx)
@@ -4204,6 +4306,16 @@ a.work-card__media:hover .card-art img {
    column of prose beside a photo collage, the collage alternating sides.
    `Stub` shares this block so Photography and Contact land somewhere styled.
 --------------------------------------------------------------------------- */
+/* THE ABOUT PAGE STAYS WHITE. `--bg` went to #f5f5f5 for the whole site on
+   2026-12-29, and Urvi asked for this page to be left exactly as it was.
+   `:has()` on the body rather than a background on `.about` itself, which is
+   a 1180px centred column and would have painted a white stripe down a grey
+   page. `Stub` shares the `.about` block, so Photography and Contact stay
+   white with it, which is also how they were. */
+body:has(.about) {
+  background: #ffffff;
+}
+
 .about {
   max-width: 1180px;
   margin: 0 auto;
@@ -5515,5 +5627,1560 @@ a.work-card__media:hover .card-art img {
     width: max(22px, calc(26px * var(--sm-k)));
     height: max(22px, calc(26px * var(--sm-k)));
     font-size: max(12px, calc(15px * var(--sm-k)));
+  }
+}
+
+/* ===========================================================================
+   THE PIXEL ROOM
+   ---------------------------------------------------------------------------
+   A background plate with every object positioned over it as a percentage, so
+   the scene scales with its container. Geometry comes from src/roomManifest.json,
+   which the generator in tools/room writes; never hand-edit one without
+   the other. See DESIGN.md §12.
+
+   image-rendering: pixelated is load-bearing. Without it the browser smooths
+   the sprites and the whole look collapses.
+
+   Hovering one object lays a warm veil over the scene, clear at the object and
+   amber at the edges, and softly blurs everything but the object itself. The
+   veil is a multiply blend, so it tints rather than washes: fading the scene
+   toward the page white instead made it look cold and bleached.
+   =========================================================================== */
+
+.u-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.room {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  /* Contains the scrim's multiply blend, so it cannot tint the page behind. */
+  isolation: isolate;
+}
+
+/* Warm spotlight. White multiplies to nothing, so the centre is untouched and
+   only the surround picks up the amber. */
+.room__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(
+    circle at var(--lit-x, 50%) var(--lit-y, 50%),
+    #ffffff 0%,
+    #fffcf7 11%,
+    #fdf2e2 27%,
+    #f8e7d0 52%,
+    #f4dfc3 100%
+  );
+  mix-blend-mode: multiply;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.room.is-hot .room__scrim {
+  opacity: 1;
+}
+
+.room__bg,
+.room__item img,
+.room__item .room__sprite {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  transition: filter 0.34s ease, opacity 0.34s ease, transform 0.34s ease;
+}
+
+.room__item {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+}
+
+.room__item img {
+  height: 100%;
+}
+
+.room__item--link {
+  cursor: pointer;
+}
+
+/* The veil does the recessing now, so this only has to soften focus. Dropping
+   opacity as well would bring the cold back. */
+.room.is-hot .room__bg,
+.room.is-hot .room__item img,
+.room.is-hot .room__item .room__sprite {
+  filter: blur(2.2px);
+}
+
+/* Above the veil, so the lit object keeps its own colour. */
+.room.is-hot .room__item.is-lit {
+  z-index: 3;
+}
+
+.room.is-hot .room__item.is-lit img,
+.room.is-hot .room__item.is-lit .room__sprite {
+  filter: none;
+  transform: translateY(-5%);
+}
+
+/* The figure is a sprite strip, not a single image: its frame is set from the
+   component. No transition on background-position, or the frames smear into
+   each other instead of cutting. */
+.room__item .room__sprite {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  transition: filter 0.34s ease, transform 0.34s ease;
+}
+
+.room__item--link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* The label lands on whatever happens to be behind it, which at the bottom of
+   a shelf is a wooden name tag. Blurred busy pixels are still busy pixels, so
+   the text carries its own soft ground. */
+.room__label::before {
+  content: '';
+  position: absolute;
+  inset: -0.7rem -1.4rem;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 253, 249, 0.97) 0%,
+    rgba(255, 253, 249, 0.92) 42%,
+    rgba(255, 253, 249, 0) 76%
+  );
+}
+
+.room__label {
+  position: absolute;
+  z-index: 4;
+  width: min(36ch, 52vw);
+  margin-top: 0.9rem;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.room__label-title {
+  margin: 0;
+  font-family: var(--room-label);
+  font-size: clamp(1.02rem, 1.45vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+.room__label-blurb {
+  margin: 0.35rem 0 0;
+  font-family: var(--room-label);
+  font-size: clamp(0.76rem, 0.95vw, 0.9rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  opacity: 0.62;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room__bg,
+  .room__item img,
+  .room__item .room__sprite {
+    transition: opacity 0.34s ease;
+  }
+
+  .room.is-hot .room__bg,
+  .room.is-hot .room__item img,
+  .room.is-hot .room__item .room__sprite {
+    filter: none;
+    opacity: 0.72;
+  }
+
+  .room.is-hot .room__item.is-lit img,
+  .room.is-hot .room__item.is-lit .room__sprite {
+    transform: none;
+  }
+}
+
+/* Low objects would drop their label onto whatever follows the room. */
+.room__label--above {
+  margin-top: -0.9rem;
+  transform: translate(-50%, -100%);
+}
+
+/* Scenery that animates on its own: plants and the puppy. Dimmed with
+   everything else on hover, never a target, never in the tab order. */
+.room__item--idle {
+  pointer-events: none;
+}
+
+/* The puppy is flipped with scaleX when he turns, so his own lift on hover
+   would fight that transform. He is never lit, so he never needs one. */
+.room__puppy {
+  transform-origin: 50% 100%;
+}
+
+/* The window. The sky strip is twice the tile period wide and slides left by
+   exactly half itself, so the wrap lands on an identical image. The period is
+   even on purpose; see tools/room/window.cjs. */
+.room__window {
+  overflow: hidden;
+}
+
+.room__sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  image-rendering: pixelated;
+  animation: room-drift linear infinite;
+}
+
+@keyframes room-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.room__mullions {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room__sky {
+    animation: none;
+  }
+}
+
+/* ===========================================================================
+   THE SHELF STRIP
+   ---------------------------------------------------------------------------
+   One long bench you scroll sideways, after the zine-shelf reference
+   (DESIGN.md §12). It supersedes the four stacked shelves of .room, which is
+   kept while the direction is being decided.
+
+   Two things differ from .room and both are load-bearing:
+
+   1. The plate is TRANSPARENT. There is no wall and no floor, so the page's
+      own ground is the ground and the strip never has an edge of its own.
+   2. The hover caption sits in a gutter BELOW the plate. The band above the
+      bench is only as tall as the plant, so a label up there lands on the art.
+
+   image-rendering: pixelated is load-bearing. Without it the browser smooths
+   the sprites and the whole look collapses.
+   =========================================================================== */
+
+.shelf {
+  position: relative;
+  padding-top: clamp(1.5rem, 4vh, 3.25rem);
+  /* Contains the scrim's multiply blend, so it cannot tint the page behind. */
+  isolation: isolate;
+}
+
+/* The plate's drawn height. Everything else is derived from it, so this is
+   the one number that sets the strip's scale. */
+.shelf__scroller {
+  --shelf-h: clamp(220px, 23vw, 330px);
+  --shelf-gutter: 5.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  cursor: grab;
+  /* No scrollbar: the edge fades say there is more, and a bar under a drawing
+     of a shelf reads as chrome. */
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.shelf__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.shelf__scroller:active {
+  cursor: grabbing;
+}
+
+.shelf__stage {
+  position: relative;
+  width: calc(var(--shelf-h) * var(--shelf-ratio));
+  /* Enough air that the first object is not jammed against the viewport edge,
+     and the bench still runs off both sides. */
+  padding-bottom: var(--shelf-gutter);
+}
+
+.shelf__plate {
+  position: relative;
+  height: var(--shelf-h);
+}
+
+.shelf__bench {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+/* Warm spotlight. White multiplies to nothing, so the centre is untouched and
+   only the surround picks up the amber. The radius is in pixels, not a
+   percentage: on a strip this wide a percentage radius would cover the whole
+   plate and tint nothing. */
+.shelf__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 34;
+  background: radial-gradient(
+    circle 420px at var(--lit-x, 50%) var(--lit-y, 50%),
+    #ffffff 0%,
+    #fffcf7 14%,
+    #fdf2e2 36%,
+    #f7e5cc 70%,
+    #f3dcbe 100%
+  );
+  mix-blend-mode: multiply;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.shelf.is-hot .shelf__scrim {
+  opacity: 1;
+}
+
+.shelf__item {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+}
+
+.shelf__item img,
+.shelf__sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  user-select: none;
+  transition: filter 0.34s ease, transform 0.34s ease;
+}
+
+.shelf__sprite {
+  background-repeat: no-repeat;
+}
+
+.shelf__item--idle {
+  pointer-events: none;
+}
+
+.shelf__item--link {
+  cursor: pointer;
+}
+
+/* The veil does the recessing. Dropping opacity as well brings the cold back:
+   over a white page, fading bleaches rather than recedes. */
+.shelf.is-hot .shelf__bench,
+.shelf.is-hot .shelf__item img,
+.shelf.is-hot .shelf__sprite {
+  filter: blur(2px);
+}
+
+/* Above the veil, so the lit object keeps its own colour. */
+.shelf.is-hot .shelf__item.is-lit {
+  z-index: 40;
+}
+
+.shelf.is-hot .shelf__item.is-lit img,
+.shelf.is-hot .shelf__item.is-lit .shelf__sprite {
+  filter: none;
+  transform: translateY(-6%);
+}
+
+.shelf__item--link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.shelf__gutter {
+  position: relative;
+  height: var(--shelf-gutter);
+}
+
+.shelf__label {
+  position: absolute;
+  top: 1.1rem;
+  width: min(34ch, 60vw);
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.shelf__label-title {
+  margin: 0;
+  font-family: var(--room-label);
+  font-size: clamp(1rem, 1.35vw, 1.28rem);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+.shelf__label-blurb {
+  margin: 0.3rem 0 0;
+  font-family: var(--room-label);
+  font-size: clamp(0.76rem, 0.92vw, 0.88rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  opacity: 0.6;
+}
+
+/* Edge fades. They are the only thing saying the bench continues past the
+   viewport, since there is no scrollbar. Each one lifts when that end is
+   reached, so the strip reads as finished rather than endlessly long. */
+.shelf::before,
+.shelf::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 50;
+  width: clamp(40px, 6vw, 96px);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.shelf::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg) 12%, rgba(255, 255, 255, 0));
+}
+
+.shelf::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg) 12%, rgba(255, 255, 255, 0));
+}
+
+.shelf:has(.is-at-start)::before,
+.shelf:has(.is-at-end)::after {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf.is-hot .shelf__bench,
+  .shelf.is-hot .shelf__item img,
+  .shelf.is-hot .shelf__sprite {
+    filter: none;
+    opacity: 0.74;
+  }
+
+  .shelf.is-hot .shelf__item.is-lit img,
+  .shelf.is-hot .shelf__item.is-lit .shelf__sprite {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===========================================================================
+   THE SCATTER
+   ---------------------------------------------------------------------------
+   Fourteen objects loose on a white field, after aryabhushan.com. A third
+   landing-page direction beside .room and .shelf; all three build.
+   See DESIGN.md §12.
+
+   Three things are measured off the reference and should not drift:
+
+   1. Nothing moves. No ambient animation anywhere. The page is still until
+      you point at it, and that stillness is most of why it reads as
+      considered rather than as a toy.
+   2. The hover is blur ONLY. No tint, no dim, no colour shift. The warm veil
+      the room uses needs an opaque plate to sit on; here it would draw a
+      rectangle on a page that has no edges.
+   3. The name block blurs with everything else. It is a slot in the scatter,
+      not a header, and exempting it would make it read as chrome.
+
+   image-rendering: pixelated is load-bearing. Without it the browser smooths
+   the sprites and the whole look collapses.
+   =========================================================================== */
+
+.scatter {
+  position: relative;
+  /* One screen. The reference's document is exactly its viewport and nothing
+     scrolls; that is what makes the field read as a composition. */
+  height: calc(100svh - var(--banner-h));
+  min-height: 640px;
+  overflow: hidden;
+}
+
+.scatter__name {
+  position: absolute;
+  z-index: 1;
+  transition: filter 0.32s ease;
+}
+
+.scatter__name-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 2.4vw, 2.3rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.scatter__name-bio {
+  margin: 0.55rem 0 0;
+  font-family: var(--room-label);
+  font-size: clamp(0.82rem, 1vw, 0.95rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  opacity: 0.68;
+}
+
+.scatter__item {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: filter 0.32s ease, transform 0.32s ease;
+}
+
+.scatter__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+/* The badge is what turns a scatter into an index: without it the objects
+   read as decoration rather than as a numbered list of work. It goes when
+   anything is lit, so the lit object is alone on the page with its caption. */
+.scatter__badge {
+  position: absolute;
+  top: -0.35rem;
+  left: -1.55rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  font-family: var(--room-label);
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.12rem;
+  text-align: center;
+  color: var(--muted);
+  transition: opacity 0.24s ease;
+}
+
+.scatter.is-hot .scatter__badge {
+  opacity: 0;
+}
+
+/* The caption hangs under its own object and is left-aligned to it, so the
+   text lands where your eye already is. It is aria-hidden: the button's own
+   visually hidden label is what a screen reader reads, and announcing the
+   title twice is worse than not showing it. */
+.scatter__caption {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 0;
+  width: max(15rem, 100%);
+  opacity: 0;
+  text-align: left;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.scatter__item.is-lit .scatter__caption {
+  opacity: 1;
+}
+
+.scatter__caption-title {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(0.98rem, 1.25vw, 1.18rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.scatter__caption-blurb {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--room-label);
+  font-size: clamp(0.74rem, 0.9vw, 0.85rem);
+  line-height: 1.4;
+  color: var(--ink);
+  opacity: 0.62;
+}
+
+/* Blur only. Everything that is not the lit object goes soft, including the
+   name block. Adding opacity here washes the page out; the reference does
+   not do it and neither should this. */
+.scatter.is-hot .scatter__item,
+.scatter.is-hot .scatter__name {
+  filter: blur(7px);
+}
+
+.scatter.is-hot .scatter__item.is-lit {
+  z-index: 3;
+  filter: none;
+  transform: scale(1.04);
+}
+
+.scatter__item:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 8px;
+}
+
+/* Under about 900px the scatter stops being a composition and becomes a pile.
+   The reference drops to a two-column list at the same sort of width.
+
+   Every absolutely positioned part has to be unwound together. Leaving the
+   badge absolute while the item goes static anchors it to .scatter and throws
+   it across the page; leaving the caption at its authored width makes each
+   grid track as wide as its longest title, and the whole page scrolls
+   sideways. Both were real bugs here. */
+@media (max-width: 900px) {
+  .scatter {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(2rem, 6vw, 3rem) clamp(0.75rem, 3vw, 1.5rem);
+    align-items: start;
+    height: auto;
+    min-height: 0;
+    padding: 1.5rem clamp(1rem, 5vw, 2rem) 4rem;
+    overflow: visible;
+  }
+
+  .scatter__name {
+    position: static;
+    width: auto !important;
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  /* static, not relative. The component sets left and top inline as
+     percentages, and a relatively positioned box still honours them: every
+     item got shoved right by its own authored x and the columns ran off the
+     screen. Static ignores them outright, and the badge is static here too so
+     nothing needs the item to be a containing block. */
+  .scatter__item {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* A grid item defaults to min-width:auto, so a long caption would widen
+       its own track past the viewport. */
+    min-width: 0;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+
+  /* The sprites are 27 to 63 pixels wide at source. Left at their intrinsic
+     size they come out the size of a favicon, so the height is set and the
+     width follows. */
+  .scatter__item img {
+    width: auto;
+    height: clamp(72px, 22vw, 120px);
+    max-width: 100%;
+  }
+
+  .scatter__badge {
+    position: static;
+    flex: none;
+    margin-bottom: 0.5rem;
+  }
+
+  .scatter.is-hot .scatter__badge {
+    opacity: 1;
+  }
+
+  /* No hover on a touch screen, so every caption is simply always on. */
+  .scatter__caption {
+    position: static;
+    width: 100%;
+    margin-top: 0.6rem;
+    opacity: 1;
+    text-align: center;
+  }
+
+  .scatter.is-hot .scatter__item,
+  .scatter.is-hot .scatter__name {
+    filter: none;
+  }
+
+  .scatter.is-hot .scatter__item.is-lit {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scatter.is-hot .scatter__item.is-lit {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   THE FIELD
+   Fourteen 3D objects on one WebGL canvas, around a name in the middle.
+   Component: src/components/Field.jsx. Geometry: src/three/. See DESIGN.md
+   §12.13.
+
+   The type here is deliberately only two faces. Newsreader carries the voice,
+   at a size where its contrast actually shows, and Inter stays out of the way
+   underneath it. Space Grotesk, which the pixel version used, is not in this
+   page: a display face and a characterful sans in the same small space argue
+   with each other.
+   ========================================================================== */
+
+.field {
+  position: relative;
+  height: calc(100svh - var(--banner-h));
+  min-height: 620px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.field--loading { background: var(--bg); }
+
+.field__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  touch-action: pan-y;
+}
+
+.field.is-hot .field__canvas { cursor: pointer; }
+
+/* The name and the caption occupy the same place. Pointing at an object
+   swaps one for the other: the field keeps a single focal point instead of
+   growing a second one in a corner, and the object you are pointing at is
+   then the only sharp thing on the page. */
+.field__name,
+.field__caption {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(38rem, 82vw);
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.field__name {
+  transition: opacity 340ms ease, filter 340ms ease;
+}
+
+.field.is-hot .field__name {
+  opacity: 0;
+  filter: blur(8px);
+}
+
+.field__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.2rem, 8.4vw, 6.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+
+.field__bio {
+  margin: 1.15rem auto 0;
+  max-width: 30rem;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.field__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  opacity: 0;
+  filter: blur(6px);
+  transition: opacity 300ms ease 60ms, filter 300ms ease 60ms;
+}
+
+.field.is-hot .field__caption {
+  opacity: 1;
+  filter: none;
+}
+
+.field__caption-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.field__caption-blurb {
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* The canvas takes no focus and reads as nothing, so the same destinations
+   exist here as real links. Visually hidden, never display:none, so they
+   stay in the tab order. */
+.field__index { position: absolute; }
+.field__index ul { margin: 0; padding: 0; list-style: none; }
+
+.field__index a {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.field__index a:focus-visible {
+  position: fixed;
+  left: 1rem;
+  top: calc(var(--banner-h) + 1rem);
+  z-index: 10;
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip: auto;
+  clip-path: none;
+  padding: 0.55rem 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@media (max-width: 899px) {
+  .field { min-height: 560px; }
+  .field__title { font-size: clamp(2.6rem, 13vw, 4rem); }
+  .field__bio { font-size: 0.875rem; max-width: 22rem; }
+  .field__name, .field__caption { width: min(24rem, 86vw); }
+}
+
+/* A field that drifts is motion the user did not ask for. Hold every object
+   still; hover still works, it just stops turning. */
+@media (prefers-reduced-motion: reduce) {
+  .field__name,
+  .field__caption {
+    transition-duration: 1ms;
+  }
+}
+
+/* ===========================================================================
+   THE MARKS
+   The symbol-grid landing page, built to the Figma frame Urvi drew over the
+   first build (DESIGN.md §13.10). Every number below is measured off that
+   frame's SVG export at 1900 x 894, so the whole page is one screen:
+
+     banner           44        symbol ink h   158      name    Clash Display
+     nav              50        row gap        74               550, ink width
+     page margin      64        grid -> name   120              == the measure
+     intro column    480        name -> foot    49      copy    Satoshi 19.2/24
+     intro gap        40        foot -> edge    42               role at 700
+     measure        1252        grid top        49      ground  #f5f5f5
+
+   THE ONE RULE THAT MATTERS: the marks' ink and the name span exactly the
+   same measure, 584 to 1836 at a 1900 viewport. The grid is indented from
+   the left by the intro column so the copy has somewhere to sit, and the
+   name is sized so its drawn width equals what the grid spans. Change the
+   intro column and the name resizes with it.
+
+   COLOUR IS LOCAL TO THIS BLOCK, like .cs, .g, .n and .sm (see §2.1). The
+   reference is black on warm grey with one hot violet; the site's own palette
+   is deep blue on white. Putting those on :root would repaint every page, so
+   they are declared here and go no further.
+   =========================================================================== */
+
+/* The landing is one screen with the work directly under it, and the scroll
+   between them is magnetic.
+
+   `scroll-snap-stop: always` on both ends is what makes it a magnet rather
+   than a preference. Without it a snap is only consulted where a scroll
+   gesture happens to end, so a trackpad flick with any momentum behind it
+   sails straight through the join and the whole thing reads as an ordinary
+   scroll, which is what Urvi saw on 2026-12-29. With it the scroll is
+   required to stop at the work section's top on the way down and at the
+   landing's on the way up, however hard it was thrown. */
+html:has(.landing) {
+  scroll-snap-type: y proximity;
+}
+
+.landing {
+  min-height: calc(100svh - var(--banner-h));
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  /* The banner is in the flow above the landing, so the landing's own top is
+     at --banner-h, not 0. Without this the snap pulls the banner off screen
+     the moment you touch the wheel. */
+  scroll-margin-top: var(--banner-h);
+}
+
+/* THE OTHER END OF THE MAGNET IS A LINE, NOT THE WHOLE SECTION.
+
+   This was `#work { scroll-snap-align: start }` and it did nothing after
+   the first screen. A snap area taller than the viewport is "oversized"
+   (CSS Scroll Snap §6.1): every offset where it covers the viewport counts
+   as a snap position, so the moment you are one pixel into the work
+   section you are already snapped and there is nothing left to pull
+   against. Measured: a ten-tick scroll from the top landed at 1000 and
+   stayed there, 100px past the section's own top. Urvi, 2026-12-29: the
+   work "should go up like a magnetic effect and stick to the top, i dont
+   want a plain scroll."
+
+   So the snap area is a zero-height line on the section's top edge
+   instead. It cannot be oversized, so there is exactly one position it
+   snaps to, and `scroll-snap-stop: always` makes the scroll stop there
+   even when a flick was going to carry past it. Absolutely positioned, so
+   it adds no height and sits on the border edge rather than after the
+   section's padding.
+
+   PROXIMITY, NOT MANDATORY, NOW THAT THE AREA IS SMALL. Under mandatory a
+   scroll must always come to rest on a snap position, and with the only
+   positions at 0 and the section's top the page could not be scrolled past
+   its own second screen. Proximity pulls near the join and leaves the rest
+   of the page alone, which is the behaviour the oversized area was there
+   to buy. */
+#work {
+  position: relative;
+}
+
+#work::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  pointer-events: none;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landing) {
+    scroll-snap-type: none;
+  }
+}
+
+
+.marks {
+  --m-paper: #f5f5f5;
+  --m-ink: #000000;
+
+  /* The hover palette itself is on :root, because the work cards use it too
+     and they are nowhere near this block. See DESIGN.md §2.1. This is just
+     the default for the foot links and the nav pill, which are not marks. */
+  --m-hot: var(--m-hot-violet);
+
+  --m-pad: clamp(20px, 3.368vw, 64px);
+  --m-intro: clamp(201px, 21.49vw, 409px);
+  --m-introgap: clamp(16px, 2.105vw, 40px);
+  /* What the grid spans, and therefore what the name spans. */
+  --m-measure: calc(100vw - 2 * var(--m-pad) - var(--m-intro) - var(--m-introgap));
+  /* The drawn height every mark is normalised to (see Marks.jsx). */
+  --m-sym: clamp(61px, 8.723vw, 166px);
+
+  flex: 1;
+  background: var(--m-paper);
+  color: var(--m-ink);
+  /* THE VERTICAL IS A CHAIN OF FIXED GAPS, NOT A CENTRED STACK. It used to
+     be both: .marks__rows carried `margin-top: auto; margin-bottom: auto`
+     and a large padding-bottom, which centred the grid in whatever was
+     left. That makes every gap depend on every other one, and it is why
+     tightening the page to Urvi's denser frame could not be done by
+     adjusting a single number: increasing the rows' padding moved the grid
+     up and the name down by half as much each.
+
+     So the autos are gone. The grid sits under the nav, the name sits a
+     fixed distance under the grid, and the foot is pinned to the bottom
+     with its own `margin-top: auto`.
+
+     Solved from her frame `Landing · 1903` at 1903 x 894, measured off the
+     artwork rather than estimated:
+
+       nav ink 22..48
+       -> row 1 ink 100..267   (.marks padding-top, 49)
+       -> 60                   (.marks__rows gap)
+       -> row 2 ink 327..492
+       -> 81                   (.marks__lower margin-top, 86 less the 5px
+                                the name's leading puts above its cap)
+       -> name cap 573
+       -> foot, pinned to the bottom
+       -> 38 bottom.
+
+     What the build measures against that: row 1 top 99, row 2 bottom 491,
+     name cap 572. Re-measure the 5px if the face or the line-height
+     changes. */
+  padding: clamp(18px, 2.58vw, 49px) var(--m-pad) clamp(16px, 1.987vw, 38px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* No background of its own. The landing's ground is painted by `.landing`,
+   which the nav sits inside, and this nav is on every page now: a #f5f5f5
+   strip of its own would draw a band across the top of the white ones. */
+
+/* The grid, and where a taller viewport's spare height goes: see the
+   margin-top below. */
+.marks__rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(23px, 3.153vw, 60px);
+  margin-left: calc(var(--m-intro) + var(--m-introgap));
+  /* SPARE HEIGHT GOES ABOVE THE GRID. Urvi, 2026-12-28: "the gap that is
+     below my name should be above the symbols." On a viewport taller than
+     the 894 the page was drawn at, the extra has to land somewhere; it used
+     to fall into the one gap the foot's `margin-top: auto` opened, which
+     left the name floating with a band of nothing under it. This auto takes
+     it first, so the grid is pushed down from the nav and everything below
+     the grid keeps the spacing the frame has. */
+  margin-top: auto;
+}
+
+/* space-between, not a grid: see Marks.jsx. */
+.marks__row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.marks__cell {
+  min-width: 0;
+}
+
+.marks__item {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  outline-offset: 6px;
+}
+
+/* height is the normalised dimension; width follows from the mark's own ink
+   box, which is its viewBox. overflow:visible because a round cap can round
+   a hair past the box at fractional scales. */
+/* --m-paper is read from inside the mark markup too: Figma knocks a stroke
+   out from behind a node by painting over it, and those paths are emitted as
+   fill="var(--m-paper, #f5f5f5)" so the hole matches the ground at rest and
+   stays a hole when the mark takes its hover colour. Change the ground and
+   they follow. */
+.marks__svg {
+  display: block;
+  height: var(--m-sym);
+  width: auto;
+  overflow: visible;
+  /* Black at rest, its own hot colour while the cursor is on it. The
+     transition is short on purpose: the reference changes colour at once,
+     and 140ms reads as immediate without snapping. */
+  color: var(--m-ink);
+  transition: color 140ms ease-out;
+}
+
+/* Out of flow, in the row gap below its mark. In flow it added a line to
+   every row and pushed the name off a 900px-tall viewport. Nothing reflows
+   either way, so reserving the space bought nothing. The row gap has to stay
+   larger than two lines of label. */
+.marks__label {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130%;
+  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  text-align: center;
+  color: var(--m-ink);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+/* The discipline, under the project's name. Lighter than the name rather than
+   smaller: at 10.5px there is no room to step the size down and still have it
+   read, so the weight and the ink carry the hierarchy instead. */
+.marks__cat {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--m-ink) 52%, var(--m-paper));
+}
+
+/* One per tint in content.js. The variable is set on the item, so it reaches
+   the mark and nothing else; the foot and the nav sit outside and keep the
+   block's own --m-hot. */
+.marks__item--violet { --m-hot: var(--m-hot-violet); }
+.marks__item--green { --m-hot: var(--m-hot-green); }
+.marks__item--orange { --m-hot: var(--m-hot-orange); }
+.marks__item--pink { --m-hot: var(--m-hot-pink); }
+.marks__item--amber { --m-hot: var(--m-hot-amber); }
+
+/* THE HOVER COLOUR, FOR EVERY MARK ON THE SITE. One block, because the
+   landing grid and the work cards draw the same component and the behaviour
+   has to be identical in both.
+
+   Colour is the only thing that changes, and it changes at once. That is
+   what the reference Urvi recorded does, and it is what the page does now.
+
+   A SCRIBBLE USED TO LIVE HERE and does not any more. Six passes went into
+   it: five hatch patterns trying to make the *finished* state look scratchy,
+   then a masked marker stroke that drew the colour on over 900ms. The last
+   one was right in principle and still came out on 2026-12-28, because it
+   did not run for Urvi. If it is wanted back, §13.12 has the mechanism, the
+   measurements and the two numbers that govern it, and the code is in git.
+   Do not rebuild it from memory. */
+.marks__item:hover .marks__svg,
+.marks__item:focus-visible .marks__svg,
+.wcard__cover:hover .wcard__mark,
+.wcard__cover:focus-visible .wcard__mark,
+.wcard:has(.wcard__link:hover) .wcard__mark,
+.wcard:has(.wcard__link:focus-visible) .wcard__mark {
+  color: var(--m-hot);
+}
+
+/* The knockouts inside a mark are emitted as fill="var(--m-paper)", not as
+   an unset fill, so they stay the ground colour rather than taking the hover
+   colour with everything else. That is the whole reason the export rewrites
+   them: see §13.8. */
+
+.marks__item:hover .marks__label,
+.marks__item:focus-visible .marks__label {
+  opacity: 1;
+}
+
+/* The copy and the name are one band: flex-end puts them on a shared bottom
+   edge, and the intro's padding-bottom trims the difference between the two
+   last baselines (6px in the frame). */
+.marks__lower {
+  margin-top: clamp(30px, 4.519vw, 86px);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--m-introgap);
+}
+
+.marks__intro {
+  flex: 0 0 var(--m-intro);
+  min-width: 0;
+  /* Trims the intro up off the shared bottom edge until its three baselines
+     land where the frame puts them: role 731, blurb 773 and 797, against the
+     name's 803. Measured, not eyeballed. */
+  padding-bottom: clamp(4px, 0.753vw, 14.3px);
+}
+
+.marks__role,
+.marks__blurb {
+  margin: 0;
+  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-size: clamp(14px, 1.011vw, 19.2px);
+  line-height: 1.25;
+  color: var(--m-ink);
+}
+
+/* One title per line: the spans come from Marks.jsx splitting on the pipes.
+   A block span rather than <br>, so the break cannot be undone by a copy
+   edit and the markup says what it means. */
+.marks__role {
+  font-weight: 700;
+}
+
+.marks__role span {
+  display: block;
+}
+
+/* The frame breaks this after "public services". The role line above sets
+   479.9 wide in a 480 column, and the blurb's first line is 443; adding
+   "and" takes it to 483. So anything just under the column breaks it in the
+   same place, and 98% leaves margin either side of that without hard-coding
+   a <br> into content.js. A ch measure does not work here - 24ch of Satoshi
+   is 253px, which broke it into three lines. */
+.marks__blurb {
+  margin-top: clamp(8px, 0.95vw, 18px);
+  max-width: 98%;
+  font-weight: 400;
+}
+
+/* The size is solved, not guessed. "Urvi Varma" in Clash Display at weight
+   550 draws 5.55em of ink (measured in the browser, 2026-12-28), so the
+   measure divided by 5.55 is the size whose ink exactly fills it. The left
+   side bearing at that weight is 0.04em and the right is 0.0355em; the
+   negative margins pull the INK, not the box, out to both edges, which is
+   what has to line up with the first and last marks. Re-measure all four
+   numbers if the name or the face ever changes.
+   550 needs the variable cut of the face - the static instances step 100.
+   The leading is 0.75 because the name has no descenders. */
+.marks__nameText {
+  margin: 0 -0.0355em 0 -0.04em;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: 'Clash Display', 'Figtree', var(--sans);
+  font-size: calc(var(--m-measure) / 5.55);
+  font-weight: 550;
+  font-variation-settings: 'wght' 550;
+  line-height: 0.75;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--m-ink);
+}
+
+/* THE COLOUR FOLLOWS THE CURSOR ALONG THE NAME, one letter at a time.
+
+   Urvi, 2026-12-29: "the hover should follow cursor, this is like disco
+   lights, that is not what I want." The build before this ran a wave along
+   the word on a loop, which lights letters the cursor is nowhere near. A
+   hover should answer the pointer.
+
+   So the letter under the cursor takes its own colour, and the two either
+   side take a little of it: that is the spill, and it is what keeps a
+   single lit letter from reading as a flicker as the pointer crosses the
+   gap between two. Nothing runs on a timer, and the whole name is never
+   coloured at once however fast the cursor moves.
+
+   The letter before the hovered one needs `:has()`, because CSS has no
+   previous-sibling combinator. Where `:has()` is unsupported the spill is
+   simply one-sided, which is a smaller thing than the effect not working.
+
+   `display: inline-block` would break `white-space: nowrap` across the
+   letters and let the name wrap mid-word, so these stay inline. Nothing
+   here needs a box: only the colour changes. */
+.marks__ch {
+  color: inherit;
+  transition: color 170ms ease-out;
+}
+
+.marks__ch--violet { --ch-hot: var(--m-hot-violet); }
+.marks__ch--green { --ch-hot: var(--m-hot-green); }
+.marks__ch--orange { --ch-hot: var(--m-hot-orange); }
+.marks__ch--pink { --ch-hot: var(--m-hot-pink); }
+.marks__ch--amber { --ch-hot: var(--m-hot-amber); }
+
+.marks__ch:hover {
+  color: var(--ch-hot);
+}
+
+/* The spill. 45% of the neighbour's own tint, so the three letters are
+   never the same colour and the one under the cursor is plainly the one
+   being pointed at. */
+.marks__ch:hover + .marks__ch,
+.marks__ch:has(+ .marks__ch:hover) {
+  color: color-mix(in srgb, var(--ch-hot) 45%, var(--m-ink));
+}
+
+/* The hovered letter outranks the spill: a letter can be both the one under
+   the cursor and the neighbour of one, when the pointer sits on the join. */
+.marks__ch:hover {
+  color: var(--ch-hot);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marks__ch {
+    transition: none;
+  }
+}
+
+.marks__foot {
+  display: flex;
+  align-items: center;
+  /* Fixed, not `auto`. An auto here would take the slack back off the top
+     of the grid, which is the thing it is not supposed to do. 60 is the gap
+     the frame leaves between the name's descender and the foot. */
+  margin-top: clamp(20px, 3.153vw, 60px);
+  padding-top: clamp(12px, 1.103vw, 21px);
+  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-size: clamp(11px, 0.737vw, 14px);
+  letter-spacing: 0.01em;
+  color: var(--m-ink);
+}
+
+.marks__foot > :first-child {
+  margin-right: auto;
+}
+
+.marks__foot > :last-child {
+  margin-left: auto;
+}
+
+.marks__arrow {
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+.marks__foot a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.marks__foot a:hover {
+  color: var(--m-hot);
+}
+
+/* Under this the copy no longer fits beside the name, so it goes above the
+   grid and the grid takes the full measure. */
+@media (max-width: 1100px) {
+  .marks {
+    --m-sym: clamp(58px, 12.4vw, 132px);
+    --m-measure: calc(100vw - 2 * var(--m-pad));
+  }
+  /* Stacked, the order is copy, name, grid, foot, and the grid is the only
+     thing that can take the slack from a tall viewport. Auto on both sides
+     centres it in what is left rather than dumping 370px of nothing above
+     the foot, which is what margin-top:auto on the foot used to do. */
+  .marks__rows {
+    margin-left: 0;
+    order: 2;
+    margin-top: auto;
+    margin-bottom: auto;
+    padding-bottom: 0;
+    gap: 28px;
+  }
+  .marks__row {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 28px 12px;
+  }
+  .marks__lower {
+    order: 1;
+    display: block;
+    margin-bottom: clamp(22px, 4vw, 44px);
+  }
+  .marks__intro {
+    padding-bottom: 0;
+  }
+  .marks__blurb {
+    max-width: 40ch;
+  }
+  .marks__nameText {
+    display: block;
+    margin-top: clamp(10px, 2vw, 24px);
+    text-align: left;
+    margin-left: -0.04em;
+    margin-right: 0;
+  }
+  .marks__foot {
+    order: 3;
+    margin-top: 0;
+    padding-top: 24px;
+  }
+}
+
+/* Three up rather than six, so a mark never falls under the 88px legibility
+   floor (DESIGN.md §13.1). */
+@media (max-width: 620px) {
+  .marks {
+    --m-sym: clamp(72px, 24vw, 108px);
+  }
+  .marks__row {
+    justify-content: space-around;
+    gap: 28px 10px;
+  }
+}
+
+/* 130% overflows the cell and runs into the neighbouring label once the
+   marks are close together, and on touch every label is showing at once. */
+@media (max-width: 1100px) {
+  /* BELOW 1100 THE LABEL TAKES ITS OWN SPACE instead of hanging under the
+     mark. Nearly every device this wide is touch, where the labels are on
+     all the time (see the `hover: none` rule below), so the overlay was
+     being read as part of the grid while the layout could not see it: an
+     absolutely positioned label is out of flow, the flex autos above and
+     below the grid distributed space as if it were not there, and at 390 the
+     last row's labels sat 22px into the foot. In flow the cell reserves the
+     room itself and the collision cannot happen at any height. It also lets
+     the row gaps go back to a plain visual 28 rather than a figure hand-fitted
+     to the tallest label. */
+  .marks__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .marks__label {
+    position: static;
+    transform: none;
+    width: 104%;
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 420px) {
+  .marks__label {
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* The hover is the only way to read an abstract mark, so on touch, where
+   there is no hover, the labels are simply always on. */
+@media (hover: none) {
+  .marks__label {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marks__label {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   NAV — SPREAD VARIANT (landing page only, DESIGN.md §13.8)
+   The reference pushes its links out across the full measure at 12px
+   lowercase, each with a trailing arrow, and makes the last one a filled
+   pill. Every other page keeps the default cluster, so none of this leaks.
+   --------------------------------------------------------------------------- */
+
+/* EVERY ITEM THE SAME DISTANCE FROM THE NEXT, the logo included. Urvi,
+   2026-12-28: "the nav bar should be equidistant from each other."
+
+   It was not, and could not be, while the links were a box of their own:
+   `.nav` spread the logo and that box to the two ends, the box spread the
+   four links inside itself, and the logo-to-work gap was a separate
+   `margin-left` that no amount of tuning could hold equal to gaps whose
+   width depends on how long the labels are.
+
+   `display: contents` drops the wrapper's box and promotes the four links
+   to children of `.nav`, so one `space-between` across all five produces
+   one gap, five times over. The element stays in the DOM and the
+   `.nav--spread .nav-links a` rules still reach it. */
+.nav--spread .nav-links {
+  display: contents;
+}
+
+.nav--spread .nav-links a {
+  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-size: 12px;
+  /* The body's inherited leading made the 12px label a 16px line box, which
+     put the pill at 29.6 and the nav strip at 51.6. 1.2 brings the pill to
+     the frame's 28 and the strip to 50. */
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: #000;
+  opacity: 1;
+  /* The arrow is a separate word, so without this it wraps to its own line. */
+  white-space: nowrap;
+}
+
+/* The base .nav-links a::after IS the hover underline: absolutely
+   positioned, 1px tall, zero width, growing on hover. Setting only `content`
+   on it put the arrow out of flow at the bottom-left of the link, under the
+   word. Everything it sets has to be undone, and the spread nav simply has
+   no underline, which is also what the reference does. */
+.nav--spread .nav-links a {
+  padding-bottom: 0;
+}
+
+.nav--spread .nav-links a::after,
+.nav--spread .nav-links a:hover::after {
+  content: '\00a0\2192';
+  position: static;
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+/* Written as a.nav-pill, not .nav-pill: the rule above is (0,2,1) and would
+   otherwise win on specificity and paint the label black on a black pill. */
+/* 70 x 28 at a radius of 14 in the frame, and no arrow: the three plain
+   links carry one, the pill does not. */
+.nav--spread .nav-links a.nav-pill {
+  padding: 6.8px 15.3px;
+  border-radius: 14px;
+  background: #000;
+  color: #f5f5f5;
+  transition: background 150ms ease;
+}
+
+.nav--spread .nav-links a.nav-pill::after,
+.nav--spread .nav-links a.nav-pill:hover::after {
+  content: '';
+}
+
+.nav--spread .nav-links a.nav-pill:hover {
+  /* No purple here either: the pill goes to the hot violet the marks use,
+     which is a colour the page already owns. */
+  background: var(--m-hot-violet);
+}
+
+.nav--spread .mark {
+  color: #000;
+}
+
+/* Five items spread across a phone do not fit. Below this the landing nav
+   falls back to the default right-aligned cluster, arrows off, and the pill
+   is the only thing that stays. */
+@media (max-width: 760px) {
+  .nav--spread .nav-links {
+    flex: 0 1 auto;
+    margin-left: auto;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .nav--spread .nav-links a::after,
+  .nav--spread .nav-links a:hover::after {
+    content: '';
+  }
+  .nav--spread .nav-links a.nav-pill {
+    padding: 5px 11px;
   }
 }

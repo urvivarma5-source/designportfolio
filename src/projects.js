@@ -67,27 +67,44 @@ export const categories = [
         outcome:
           'Two transcripts, one tentative swimlane, and a team that disagreed on what follows a study\'s conception. Nine diagrams built from the transcripts settled part of the workflow and named the six questions still open.',
       },
+      // GUIDE IS ONE PROJECT WITH TWO PARTS, not two projects. It was two
+      // cards until 2026-12-29, when Urvi asked for "one project, once you
+      // enter it, there should be two tabs for part 1 and part 2".
+      //
+      // So `parts` is what makes the difference: a project that has one
+      // shows a single card in the grid and a tabbed page behind it, and
+      // the part marked `default: true` is the one that opens. Part 2 is
+      // the default because it is the later work and the one Urvi shows
+      // first. Each part keeps its own slug, so /work/<part slug> is still
+      // a live URL and opens the page on that tab.
+      //
+      // The card's own words are the project's, not either part's. They
+      // have to cover both, which is why the outcome names the pivot: a
+      // card that described only the search architecture would be a card
+      // for Part 1 standing in front of both.
       {
         slug: 'search-experience-for-guide',
         title: 'Building a Robust Search Experience',
-        // The product and the part both sit on the eyebrow line, so the title
-        // is the work itself. Urvi's call, 2026-09-20.
+        // The product sits on the eyebrow line, so the title is the work
+        // itself. Urvi's call, 2026-09-20.
         context: 'Guide App',
-        note: 'Part 1',
-        desc: 'Designing a search experience for a B2B learning platform to enable quick content discovery and personalized content assignment, from scratch.',
-        tags: ['0 to 1 design', 'B2B platform', 'Search'],
+        desc: 'Designing search for a learning platform, twice: once for the B2B training library it began as, and again after it became a mental health product.',
+        tags: ['0 to 1 design', 'Search', 'Usability testing'],
         outcome:
-          'Guide\'s training library had outgrown any way of searching it. Interviews with eight HR leads, business owners and employees set the information architecture now being built out over five sprints.',
-      },
-      {
-        slug: 'search-experience-for-guide-2',
-        title: 'Building a Robust Search Experience',
-        context: 'Guide App',
-        note: 'Part 2',
-        desc: 'Designing a search and tracking experience for a learning platform that keeps patients engaged between therapy sessions.',
-        tags: ['Mental health', 'Search & tracking', 'Usability testing'],
-        outcome:
-          'After Guide pivoted to mental health, therapists assigned content between sessions and patients lost track of it. Testing with ten therapists, patients and a clinical expert produced My Guide, one place showing what was assigned and what was watched.',
+          'Guide\'s training library had outgrown any way of searching it, and interviews with eight HR leads, business owners and employees set the information architecture. The product then pivoted to mental health, and testing with ten therapists, patients and a clinical expert produced My Guide, one place showing what was assigned and what was watched.',
+        parts: [
+          {
+            slug: 'search-experience-for-guide',
+            label: 'Part 1',
+            title: 'The B2B training library',
+          },
+          {
+            slug: 'search-experience-for-guide-2',
+            label: 'Part 2',
+            title: 'After the pivot to mental health',
+            default: true,
+          },
+        ],
       },
       {
         slug: 'co-design-with-students-with-adhd',
@@ -170,3 +187,27 @@ export const projects = categories.flatMap((c) =>
 )
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug)
+
+/**
+ * The project a slug belongs to, whether the slug is the project's own or
+ * one of its parts, plus which part was asked for.
+ *
+ * `/work/search-experience-for-guide-2` has no project of its own any more
+ * (Guide is one card with two tabs). Without this it would fall through to
+ * the not-found stub, and every link to Part 2 that exists in the world
+ * would break. Instead it finds Guide and reports that Part 2 is the tab to
+ * open.
+ *
+ * Returns `{ project, part }`, where `part` is null for a project with no
+ * parts and for a project's own slug when no part is named.
+ */
+export const resolveProject = (slug) => {
+  const own = getProject(slug)
+  if (own) return { project: own, part: own.parts?.find((x) => x.default) ?? null }
+
+  for (const project of projects) {
+    const part = project.parts?.find((x) => x.slug === slug)
+    if (part) return { project, part }
+  }
+  return { project: undefined, part: null }
+}

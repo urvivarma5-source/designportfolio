@@ -7,7 +7,7 @@
 // { em } objects. `em` is the export's bold-italic run.
 //
 // Unlike a case study this page is the *site's* own, so it takes the site's
-// palette and faces rather than the export's — see DESIGN.md §4.12. The
+// palette and faces rather than the export's. See DESIGN.md §4.12. The
 // export's structure is kept exactly: four sections, each a column of prose
 // beside a photo collage, alternating sides.
 // ---------------------------------------------------------------------------
@@ -33,7 +33,7 @@ export const about = {
           { em: 'for the better.' },
         ],
         [
-          { em: "My passion: Decoding human behavior to create experiences that don't just work—they resonate." },
+          { em: "My passion: Decoding human behavior to create experiences that don't just work - they resonate." },
         ],
       ],
     },
@@ -60,7 +60,7 @@ export const about = {
       alt: 'Research and workshop photographs: affinity mapping on a wall of sticky notes, a whiteboard session, and a group workshop in progress.',
       body: [
         "This perspective really changed how I see design's impact, and eventually led me toward the human-centered world of UX design.",
-        "Working across a variety of different disciplines taught me something important—good design is really just about solving human problems, no matter what you're designing.",
+        "Working across a variety of different disciplines taught me something important: good design is really just about solving human problems, no matter what you're designing.",
         [
           'My architectural training ',
           { em: 'gives me both a systematic way to tackle complex problems and an eye for balancing form with function.' },
@@ -79,7 +79,7 @@ export const about = {
       alt: 'Away from the desk: a darkroom print, a live music venue, drumming, and hiking in the mountains with a film camera.',
       body: [
         "When I'm not sketching interfaces or conducting research, you'll find me exploring other creative pursuits. I've been a drummer for years, finding rhythm in unexpected places.",
-        "Film photography has become my contemplative practice—there's something magical about spending hours in the darkroom, developing film and watching images slowly emerge on paper.",
+        "Film photography has become my contemplative practice. There's something magical about spending hours in the darkroom, developing film and watching images slowly emerge on paper.",
         'Nature is my ultimate reset button. Hiking through forests and mountains lets me disconnect from screens completely, giving my mind space to wander and recharge. These moments among the trees are essential to keeping my perspective fresh and my creativity flowing.',
         [
           { em: "I've found that this intentional balance between digital and analog experiences keeps me ready to tackle any design challenge that comes my way." },

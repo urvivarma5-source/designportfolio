@@ -182,7 +182,7 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top">
-      <Nav />
+      <Nav inset spread />
 
       {/* Full-bleed backdrop; on wide screens it occupies the right-hand
           field so the copy column below stays on clean white. */}

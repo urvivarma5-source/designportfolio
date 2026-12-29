@@ -9,7 +9,7 @@ import Nav from '../components/Nav'
 export default function Stub({ title, note }) {
   return (
     <>
-      <Nav inset />
+      <Nav inset spread />
       <article className="about">
         <h1 className="about__title">{title}</h1>
         <p className="about__stub">{note}</p>
