@@ -81,7 +81,7 @@ export const smarterLib = {
 
   stats: [
     { icon: 'eye', v: '90.4', k: 'System Usability Scale, Grade A' },
-    { icon: 'context', v: '6', k: 'Experts on the test panel' },
+    { icon: 'users', v: '6', k: 'Experts on the test panel' },
     { icon: 'states', v: '4', k: 'Rounds of testing' },
     { icon: 'compare', v: '90', k: 'Sensors in the catalogue' },
   ],
@@ -284,7 +284,7 @@ export const smarterLib = {
     stats: [
       { icon: 'eye', v: '90.4', k: 'Average SUS score, Grade A' },
       { icon: 'compare', v: '68', k: 'Industry average, for comparison' },
-      { icon: 'context', v: '6', k: 'Panelists, scoring 85 to 100' },
+      { icon: 'users', v: '6', k: 'Panelists, scoring 85 to 100' },
       { icon: 'clock', v: '45', k: 'Minutes per session' },
     ],
     // `done` out of `panel`, drawn as a row of dots rather than as a

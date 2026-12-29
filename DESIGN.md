@@ -1498,6 +1498,46 @@ more honest figure than "0%"**, because six is a small panel and a reader is
 entitled to see it. The component takes `of` and each task takes `done`;
 `pct` is gone.
 
+**All three SMARTER pages draw from the locked set.** Urvi, 2026-12-29:
+"icons are almost commited in the other chat, once they are, use the
+appropriate ones in this study." They landed in `0ae9282`, and the fifteen
+slots the pages already had moved onto them.
+
+They were an `<img>` pointed at `src/assets/smarter/icon-*.svg`: Streamline
+Freehand, Urvi's own licensed set, fine strokes on a 24 unit grid with
+`#f07818` baked in. Those files stay on disk, unreferenced. They are Urvi's,
+not mine to delete, and the Guide studies still draw from the same family,
+so two hands now sit side by side on the site until those pages move too.
+
+`tools/gen-smarter-marks.mjs` generates `smarterMarks.jsx` from
+`art/icons/v3`. Which drawing took which slot is `tools/icons/map.json`'s
+mapping, written by the set's author. Three things the generator exists to
+guarantee:
+
+- **Inlined, not `<img>`.** Every path is `currentColor`, so one CSS rule
+  tints a mark with whatever it sits in. An `<img>` resolves `currentColor`
+  against the SVG's own root and renders it black, the trap §11b records for
+  `icons.js`.
+- **Ids are unique per INSTANCE, from `useId`.** Prefixing by slug is not
+  enough. The set numbers masks per file, so many ship `id="k1"`, and the
+  same mark often appears more than once on a page: measured on the station
+  navigator, 15 mask ids with **8 duplicates**, every `url(#...)` resolving
+  to whichever copy mounted first. The generator emits a `p` prefix prop and
+  `Mark` fills it from `useId`. The build passes either way, so this is only
+  ever caught by measuring the DOM.
+- **`#fff` and `#000` inside a `<mask>` are luminance, not colour.** Swapping
+  them for `currentColor` turns the mask off.
+
+A mark is an inline `<svg>` now, so its rules state `width` as well as
+`height`: `.sm--symbol-icons` sets `box-sizing: border-box` and a width, and
+a stated width is what keeps the content box square inside the ring. They
+take `color: var(--sm-orange)`, which is what the baked `#f07818` was.
+
+`users` replaced `context` on the two stats that count people. `context` is
+the team mark, and it was drawing the same shape twice on one screen,
+directly above the Team meta. `map.json` records `users` for "8 Users, 6
+Users", which is that.
+
 **The eight roles carry their icons.** Urvi, 2026-12-29: "the roles- use the
 icons we made in the other chat." They come from `art/icons/v3`, the set
 drawn in the landing marks' hand, and `smarterRoleIcons.jsx` inlines them.
@@ -2823,6 +2863,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **All three SMARTER pages draw from the locked icon set.** Urvi, 2026-12-29: "use the appropriate ones in this study." New `tools/gen-smarter-marks.mjs` generates `smarterMarks.jsx` from `art/icons/v3`; the fifteen Streamline `<img>` slots retire (files kept, unreferenced). Ids unique per instance via `useId`, fixing 8 duplicate mask ids on the navigator. `users` replaces `context` on the two people counts (§4.13, global.css, `smarterParts.jsx`, `smarterArt.js`, `smarterLib.js`) |
 | _pending_ | **The roles become a grid of marks.** Urvi, 2026-12-29: "roles should be in this format, big icon and role below, remove the intermediate strokes ... I dont want any circles around the icons ... increase the size a bit, I want the aesthetic to be in sync with the landing page." Centred column per role, icon `40pt` to `66pt`, the per-cell hairline and the index number dropped, no ring. Two across below 600px (§4.13, global.css, `smarterParts.jsx`) |
 | _pending_ | **The case-study icon set is in the repo: 49 icons, locked.** Urvi, 2026-12-29: "Thick, bold, slightly abstracted", and on the last four, "Use all A". `tools/icons/kit-v3.mjs` draws `art/icons/v3`, and `tools/figma-icons/` takes it to Figma and back. Nothing on the site changes: only the eight roles use it, from their own copy (new §13.14, §11e, the file map) |
 | _pending_ | **The eight roles carry their icons.** Urvi, 2026-12-29: "the roles- use the icons we made in the other chat." New `smarterRoleIcons.jsx` inlines the eight from `art/icons/v3` so `currentColor` tints them with the section; mask ids namespaced per slug because all five masked icons ship as `id="k1"` and would collide. `40pt`, and the index number dropped (§4.13, global.css, `smarterParts.jsx`, `smarterLib.js`) |

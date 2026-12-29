@@ -4890,11 +4890,16 @@ body:has(.project) {
   margin-top: auto;
 }
 
+/* Inline <svg>, so `color` tints it and the width must be stated: `auto`
+   resolves square from the viewBox, but `.sm--symbol-icons` below sets
+   width and `box-sizing: border-box`, and a stated width is what keeps the
+   content box square inside the ring. */
 .sm-stat__icon {
   display: block;
   height: calc(74px * var(--sm-k));
-  width: auto;
+  width: calc(74px * var(--sm-k));
   margin: 0 auto calc(14px * var(--sm-k));
+  color: var(--sm-orange);
 }
 
 .sm-stat__v {
@@ -4942,8 +4947,9 @@ body:has(.project) {
 .sm-meta__icon {
   display: block;
   height: calc(66px * var(--sm-k));
-  width: auto;
+  width: calc(66px * var(--sm-k));
   margin: 0 auto calc(12px * var(--sm-k));
+  color: var(--sm-orange);
 }
 
 /* ---------- three diagrams that stand in for paragraphs ----------------- */
@@ -5337,8 +5343,9 @@ body:has(.project) {
 .sm-prob__icon {
   display: block;
   height: calc(74px * var(--sm-k));
-  width: auto;
+  width: calc(74px * var(--sm-k));
   margin: 0 auto calc(30px * var(--sm-k));
+  color: var(--sm-orange);
 }
 
 .sm-prob__title {
@@ -5984,7 +5991,8 @@ body:has(.project) {
 
 .sm-keygroup__icon {
   height: calc(34px * var(--sm-k));
-  width: auto;
+  width: calc(34px * var(--sm-k));
+  color: var(--sm-orange);
 }
 
 .sm-keyrows {

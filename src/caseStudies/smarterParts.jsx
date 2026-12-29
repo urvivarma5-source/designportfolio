@@ -10,8 +10,8 @@
 // See DESIGN.md §4.13.
 
 import Rich from '../lib/rich'
-import { icons, art } from './smarterArt'
-import RoleIcon from './smarterRoleIcons'
+import { art } from './smarterArt'
+import Mark from './smarterMarks'
 
 /**
  * The dashed frame, drawn rather than bordered. CSS `border-style: dashed`
@@ -25,10 +25,21 @@ export const DashFrame = ({ radius = 9 }) => (
   </svg>
 )
 
-export const Icon = ({ name, className }) =>
-  icons[name] ? (
-    <img className={className} src={icons[name]} alt="" aria-hidden="true" />
-  ) : null
+/**
+ * One mark from the locked set in `art/icons/v3`, inlined.
+ *
+ * It was an `<img>` pointed at `src/assets/smarter/icon-*.svg` until
+ * 2026-12-29. Those were a different hand: fine strokes on a 24 unit grid
+ * with `#f07818` baked in, which could not be recoloured and did not match
+ * the landing page's marks. Urvi: "use the appropriate ones in this study."
+ *
+ * Inlined because every path in the set is `currentColor`. An `<img>` would
+ * resolve that against the SVG's own root and render each mark black.
+ *
+ * Only the three SMARTER pages use this `Icon`. The Guide and TCTD pages
+ * each define their own against their own artwork, so they are untouched.
+ */
+export const Icon = ({ name, className }) => <Mark name={name} className={className} />
 
 /** The hero: line art in a narrow column, the title in a dashed frame. */
 export const Hero = ({ drawing, hero }) => (
@@ -409,7 +420,7 @@ export const Roster = ({ label, items }) => (
     <ul className="sm-roster__list">
       {items.map((r) => (
         <li className="sm-roster__item" key={r.t}>
-          <RoleIcon slug={r.icon} className="sm-roster__icon" />
+          <Mark name={r.icon} className="sm-roster__icon" />
           <span className="sm-roster__t">{r.t}</span>
         </li>
       ))}
