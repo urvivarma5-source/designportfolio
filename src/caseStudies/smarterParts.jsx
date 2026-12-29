@@ -388,14 +388,20 @@ export const Results = ({ items, of }) => (
  * things a reader is meant to take in: they wrap into a cramped block, every
  * one is the same weight, and nothing tells you how many there are.
  *
- * A grid fixes all three. The rule above each cell gives the eye a line to
- * run along, and at four across the set reads as two tidy rows.
+ * A grid of eight marks fixes all three: at four across the set reads as two
+ * tidy rows, and each role is told apart by its own drawing.
  *
- * It carried an index number until the icons arrived (Urvi, 2026-12-29: "the
- * roles- use the icons we made in the other chat"). The number was there to
- * give each row something of its own, and an icon does that better than 01
- * does; the count is already in the label. Two markers competing in one
- * narrow cell is one too many, so the number went.
+ * It went through an index number and a hairline rule per cell before the
+ * icons arrived. Urvi, 2026-12-29: "the roles- use the icons we made in the
+ * other chat", then "roles should be in this format, big icon and role
+ * below, remove the intermediate strokes". Both the number and the rules
+ * were compensating for rows that looked alike, which is a job the marks now
+ * do; eight rules round eight short names only fenced the set back into the
+ * table it was supposed to stop being.
+ *
+ * The shape is the stat card's, a centred column with the mark on top, but
+ * **without the stat row's ring**: Urvi, same day, "I dont want any circles
+ * around the icons, leave them as is." See the note by `.sm-roster__icon`.
  */
 export const Roster = ({ label, items }) => (
   <div className="sm-roster">

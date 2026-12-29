@@ -6147,56 +6147,65 @@ body:has(.project) {
 
 /* ---------- a named set, as content rather than as tags ----------------- */
 /* Urvi, 2026-12-29: the eight roles "looks like an afterthought there is
-   nothing that makes it readable". Pills are right for three or four tags
-   and wrong for eight things a reader is meant to take in: they wrap into a
-   cramped block, each one carries the same weight, and nothing tells you how
-   many there are. The index does that, and the rule above each cell gives
-   the eye a line to run along. */
+   nothing that makes it readable", then "roles should be in this format, big
+   icon and role below, remove the intermediate strokes ... I dont want any
+   circles around the icons, leave them as is. increase the size a bit, I
+   want the aesthetic to be in sync with the landing page."
+
+   So it takes the stat card's shape: a centred column, the mark on top and
+   its name under it. The hairline above each cell is gone. Eight rules
+   round eight short names fenced the set into a table, and the marks now do
+   the work of telling one row from the next, which is what both the rules
+   and the index number were compensating for.
+
+   NOT the stat row's ring. `.sm--symbol-icons` draws that round
+   `.sm-stat__icon`, `.sm-prob__icon` and `.sm-meta__icon`, and it must not
+   be extended to `.sm-roster__icon`: these marks are shown as drawn. */
 .sm-roster__list {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 calc(22px * var(--sm-k));
-  margin: 0;
+  gap: calc(40px * var(--sm-k)) calc(20px * var(--sm-k));
+  margin: calc(26px * var(--sm-k)) 0 calc(6px * var(--sm-k));
   padding: 0;
 }
 
 .sm-roster__item {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: calc(12px * var(--sm-k));
-  padding: calc(12px * var(--sm-k)) 0;
-  border-top: 1px solid var(--sm-rule);
+  gap: calc(14px * var(--sm-k));
+  text-align: center;
 }
 
-/* The icon replaced the index number. It is `currentColor` all the way
-   down, so this one rule tints all eight with the section's structure. The
-   strokes are drawn heavy on a 240 unit grid, so they stay legible small;
-   anything under about 22px starts to fill in. */
+/* 66pt, up from 40. The ringed stat icons are 74pt including 11pt of padding
+   and a 3pt border, so a 66pt mark with nothing round it carries about the
+   same weight, which is what "in sync with the landing page" asks for:
+   there the marks are large and unboxed. `currentColor` all the way down,
+   so this one rule tints all eight. */
 .sm-roster__icon {
-  flex: none;
-  width: calc(40px * var(--sm-k));
-  height: calc(40px * var(--sm-k));
-  /* Optically centred on the text rather than sitting on its baseline: the
-     glyphs are drawn to the full height of the box. */
-  align-self: center;
+  display: block;
+  width: calc(66px * var(--sm-k));
+  height: calc(66px * var(--sm-k));
   color: var(--sm-teal);
 }
 
 .sm-roster__t {
   font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.3;
+  /* Balanced, so "Biomedical informatician" breaks into two even lines
+     rather than a long one and a widow. */
+  text-wrap: balance;
   color: var(--sm-dark);
 }
 
-@media (max-width: 900px) {
-  .sm-roster__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Four across holds to about 600px: the names are short and each cell is
+   only as wide as it needs to be. Below that, two. */
+@media (max-width: 600px) {
+  .sm-roster__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
-
-@media (max-width: 520px) {
-  .sm-roster__list { grid-template-columns: minmax(0, 1fr); }
-}
-
 .sm-result__d {
   margin: calc(12px * var(--sm-k)) 0 0;
   font-size: max(12px, calc(18px * var(--sm-k)));

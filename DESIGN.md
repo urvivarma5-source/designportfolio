@@ -141,6 +141,8 @@ tools/                  Figma-export extractors — see §11b, §11c
   about/cut-photos.mjs          cuts the About photographs out of the collages
   symbols/from-figma.mjs        rebuilds the marks from a Figma SVG export
   figma-marks/                  the Figma plugin that exports them
+  icons/                        draws the case-study icon set, see §13.14
+  figma-icons/                  the Figma plugin that takes it out for editing
 ```
 
 The `tools/` scripts are **development-time only** — nothing at build time
@@ -1515,11 +1517,28 @@ Three things about that file, all of which bite if it is hand-edited:
   them for `currentColor` turns the mask off. Only paths outside the mask
   are tinted.
 
-They are `40pt`, which is 28px at 1024. The strokes are drawn heavy on a 240
-unit grid and start to fill in below about 22px, which `30pt` (21px) did.
-The index number went with them: it was there to give each row something of
-its own, an icon does that better than `01` does, the count is already in
-the label, and two markers in one narrow cell is one too many.
+**The set takes the stat card's shape, without its ring.** Urvi, same day:
+"roles should be in this format, big icon and role below, remove the
+intermediate strokes ... I dont want any circles around the icons, leave
+them as is. increase the size a bit, I want the aesthetic to be in sync with
+the landing page." So: a centred column per role, mark on top and name
+under it, four across and two down.
+
+The index number and the hairline above each cell are both gone. Each was
+compensating for rows that looked alike, which the marks now handle, and
+eight rules round eight short names only fenced the set back into the table
+it was meant to stop being.
+
+`66pt`, which is 46px at 1024 and 43px at 375. The ringed stat icons are
+`74pt` including 11pt of padding and a 3pt border, so a `66pt` mark with
+nothing round it carries about the same weight: that is what "in sync with
+the landing page" asks for, where the marks are large and unboxed. `40pt`
+(28px) was legible but read as an inline bullet rather than as artwork.
+Below about 22px these strokes start to fill in, so do not go under it.
+
+**`.sm--symbol-icons` must not be extended to `.sm-roster__icon`.** That rule
+draws the orange ring round `.sm-stat__icon`, `.sm-prob__icon` and
+`.sm-meta__icon`. These marks are shown as drawn.
 
 **The eight roles are a `Roster`, not `Chips`.** Urvi, same day: it "looks
 like an afterthought there is nothing that makes it readable". Pills are
@@ -2804,6 +2823,8 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The roles become a grid of marks.** Urvi, 2026-12-29: "roles should be in this format, big icon and role below, remove the intermediate strokes ... I dont want any circles around the icons ... increase the size a bit, I want the aesthetic to be in sync with the landing page." Centred column per role, icon `40pt` to `66pt`, the per-cell hairline and the index number dropped, no ring. Two across below 600px (§4.13, global.css, `smarterParts.jsx`) |
+| _pending_ | **The case-study icon set is in the repo: 49 icons, locked.** Urvi, 2026-12-29: "Thick, bold, slightly abstracted", and on the last four, "Use all A". `tools/icons/kit-v3.mjs` draws `art/icons/v3`, and `tools/figma-icons/` takes it to Figma and back. Nothing on the site changes: only the eight roles use it, from their own copy (new §13.14, §11e, the file map) |
 | _pending_ | **The eight roles carry their icons.** Urvi, 2026-12-29: "the roles- use the icons we made in the other chat." New `smarterRoleIcons.jsx` inlines the eight from `art/icons/v3` so `currentColor` tints them with the section; mask ids namespaced per slug because all five masked icons ship as `id="k1"` and would collide. `40pt`, and the index number dropped (§4.13, global.css, `smarterParts.jsx`, `smarterLib.js`) |
 | _pending_ | **Captions off the 12px floor, three figures recropped, the matrix note moved beside the table.** Urvi, 2026-12-29: "too much white space", "text under images is too small and gaps are too huge they look unintentional and erronious." Caption `16pt` to `20pt`; `max-height`/`cover` dropped from `.sm-pair` images; `filter` 7113px to 2016, `detail` 3333 to 2516, `browse` 1850 to 1740, each cut on a measured background row; the matrix note now sits in the empty half beside the table. New §9.25 on `sips -c` centring and on finding a crop boundary in a canvas (§4.13, §9.25, global.css, `smarter-lib-png-regions.json`) |
 | _pending_ | **§03's spine becomes a coverage matrix.** Urvi, 2026-12-29: "improve these graphics, why are they so poor." The dashed box, connector line and bracket are replaced by a seven-row table checked cell by cell against the shipped screens, which turned up that each surface adds what only it needs (Community on the detail page, Manufacturer on the intake form, cost and quality split in two there). `Spine` and `.sm-spine` are gone. `.sm-mx__cell` carries `position: relative` to stop the hidden `.sm-sr` spans dragging the page to 407px at 375 (§4.13, global.css, `smarterParts.jsx`, `smarterLib.js`) |
@@ -3482,7 +3503,9 @@ An earlier version of this block held icons I drew to match. They were close
 but not the real thing, and there is no reason to imitate a set Urvi owns. **If
 a slot needs a new icon, take it from that folder rather than drawing one.**
 `smarterArt.js` records which source file fills each slot, so the mapping
-survives a re-copy.
+survives a re-copy. The eight roles are the exception. They come from the
+drawn set in [§13.14](#1314-the-case-study-icons), and whether the rest of it
+replaces these icons is Urvi's call.
 
 Both sets ship as monochrome `fill="black"`, and they render through an `<img>`
 which cannot reach `currentColor`, so **colour is baked in on copy**: icons
@@ -4483,6 +4506,42 @@ Guide's two parts share one mark, because the landing grid is twelve marks
 and the parts are one project. `markFor` is asked for the project's slug
 rather than the part's; its `-<number>` fallback would get there anyway, but
 the project is the honest question.
+
+### 13.14 The case-study icons
+
+49 icons in the marks' hand, drawn to replace the mixed line icons in the case
+studies. Urvi, 2026-12-29: *"the new icon set should match the language of
+this. Thick, bold, slightly abstracted."* It took three rounds, and **v3 is
+locked**: one drawing of each, picked icon by icon, and closed with *"Use all
+A"* on the last four. Change one only when Urvi asks.
+
+**Only the eight roles are on the site.** They are in the sensor library's
+roster (§4.13), which keeps its own copy, so a change to one of those has to
+be made in both places. The other 41 would replace 61 of the old files, and
+`tools/icons/map.json` says which. Urvi chose to leave the site as it is.
+
+**What makes one belong.** One solid mass, a dashed line, few holes, and an
+object you can name. The first two rounds were cleverer and less clear, and
+the ones Urvi sent back were the ones you had to work out. A dash means
+something: what is unseen, not done yet, or moving. Separate shapes sit about
+10 units apart on the 240 grid, because closer than 6.5 they fill in. Judge a
+drawing at 34px, not at 240.
+
+**Every dash is drawn, one short line at a time.** `stroke-dasharray` looks
+different in Figma and in a browser, because Figma refits the pattern between
+each pair of corners. Drawn dashes are the same in both.
+
+| Path | What it is |
+| --- | --- |
+| `tools/icons/kit-v3.mjs` | draws the set into `art/icons/v3`. `kit-v1` and `kit-v2` are the earlier rounds, frozen |
+| `tools/icons/map.json` | each icon's name, where it goes, and the old files it would replace |
+| `tools/figma-icons/` | the Figma plugin. Its README has the steps |
+| `tools/icons/from-figma.mjs` | turns edits saved from Figma back into SVG |
+| `tools/icons/before-after.py` | the sheet of old against new |
+| `art/icons/v3-not-picked/` | the B and C drawings of the last four |
+
+Once edits come back from Figma, the Figma file is the source and the kit is
+history, as happened with the marks (§13.8).
 
 
 ## 14b. The illustrations
