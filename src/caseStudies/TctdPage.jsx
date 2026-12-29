@@ -1,7 +1,8 @@
 // Layout for the "Filling Cabinets to Fingertips" case study. Every word comes
 // from tctd.js; every colour and measurement from the `cs-` block in
 // global.css. See DESIGN.md §11b for the fidelity rule this page follows:
-// the artwork's own palette is kept, and only its serif is swapped for --serif.
+// the artwork's own palette is kept, and its faces are the site's three
+// (DESIGN.md §2.2); §11b's fidelity rule covers colour only.
 
 import { icons } from './icons'
 import { tctd } from './tctd'

@@ -2,7 +2,7 @@
 // hero illustrations. Imported, never referenced by path, so Vite hashes them
 // and applies the base path. See DESIGN.md §8.3 and §9.4.
 //
-// THESE ARE URVI'S OWN LICENSED SETS, not drawings of mine. She supplied them
+// THESE ARE URVI'S OWN LICENSED SETS, not drawings of mine. Urvi supplied them
 // on 2026-09-25 from `Desktop/UU/CLAUDE PROTOTYPE/jehq/ICON SVGS/`:
 //
 //   icons  Streamline Freehand, the same hand-drawn family the Guide case
@@ -11,7 +11,7 @@
 //   art    the ILLUSTRATIONS folder in the same set.
 //
 // An earlier version of this file held icons I drew to match. They were close
-// but not the real thing, and there is no reason to imitate a set she owns.
+// but not the real thing, and there is no reason to imitate a set Urvi owns.
 // If a slot needs a new icon, take it from that folder rather than drawing one.
 //
 // COLOUR IS RECOLOURED ON COPY, not inherited: both sets ship as monochrome

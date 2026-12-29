@@ -19,7 +19,7 @@
 //    something it says so; where it is still running, it says that instead.
 //
 // `metas` is filled from Urvi's own account (2026-09-25). Note the role here
-// is lead product designer only: the PM work she picks up is on the SMARTER
+// is lead product designer only: the PM work Urvi picks up is on the SMARTER
 // product side, which is the other two case studies, not this workstream.
 //
 // Still outstanding: §06 ends with the phase structure unresolved. If it has

@@ -49,6 +49,19 @@ Update this file **in the same commit**. Specifically:
   standing exception is a case study, which keeps its own artwork's palette in a
   block-scoped token set — see [§4.9](#49-case-study--cs) and
   [§11b](#11b-case-studies). Those tokens are never promoted to `:root`.
+- **Never add a fourth face.** The site has exactly three: `--display` for
+  headings, `--body` for body, `--small` for anything at the 12px floor. See
+  [§2.2](#22-type). A block may keep its own *token name* pointing at one of the
+  three; it may not name a family. This replaces the old per-case-study face
+  matching, and it overrides the faces half of
+  [§11b](#11b-case-studies)'s fidelity rule, which still governs colour.
+- **Never set a heading's weight by hand.** Use `var(--display-wght)`. A heading
+  at a weight of its own is how a page starts drifting from the rest.
+- **Never set text below 12px, anywhere but the landing page.** The landing's
+  10.5px labels and 11px foot are measured from Urvi's Figma frame and are the
+  only exception. Any size scaled by a `k` factor must be written
+  `max(12px, calc(…))`, because `k` drops to as low as 0.62 at narrow widths.
+  See [§2.2](#22-type).
 - **Never use `getBoundingClientRect()` to measure anything the particle field
   aligns to.** Use the `offsetTop` chain. See [§9.3](#93-parallax-poisons-getboundingclientrect).
 - **Verify by measurement, not by screenshot.** The preview pane throttles
@@ -78,10 +91,8 @@ vite.config.js          base: '/'
 public/
   404.html              Pages SPA shim (pathSegmentsToKeep = 0)
   CNAME                  www.urvivarma.com — the custom domain
-  fonts/                 Self Modern woff2 files go here (absent by default)
 src/
-  main.jsx              Router basename from BASE_URL, loadSelfModern()
-  fonts.js              Self Modern registration via FontFace API
+  main.jsx              Router basename from BASE_URL
   content.js            ALL hero copy
   projects.js           Project names + slugs
   App.jsx               Routes + ScrollManager
@@ -198,36 +209,116 @@ product's own palette, which is the one this project was given.
 
 ### 2.2 Type
 
+**Three faces, and only three.** Set by Urvi on 2026-12-29. Every block on the
+site points its own type tokens at these, so there is one place to change a
+face and no page can drift away from the others.
+
 | Token | Stack | Used for |
 | --- | --- | --- |
-| `--serif` | `'Self Modern', 'Newsreader', Georgia, 'Times New Roman', serif` | All display type: h1, section titles, work-card titles, project titles |
-| `--sans` | `'Inter', -apple-system, …` | Nav, work cards, section notes |
-| `--sans-copy` | `'Source Sans 3', 'Source Sans Pro', var(--sans)` | Hero left column (eyebrow, sub, pills) and the case studies. Google Fonts renamed Source Sans Pro to **Source Sans 3**; the old name stays in the stack for local installs |
-| `--deva` | `'Mukta', system-ui, sans-serif` | The `UV` wordmark, and the particle glyph source |
+| `--display` | `'Clash Display', 'Figtree', 'Inter', system-ui, sans-serif` | Every heading, on every page, plus the `UV` wordmark and the landing's name |
+| `--body` | `'Satoshi', 'Figtree', 'Inter', system-ui, sans-serif` | Every body column and every card title |
+| `--small` | `'Figtree', 'Inter', system-ui, sans-serif` | Pills, badges, nav links, card categories, captions: everything at or near the 12px floor |
+| `--display-wght` | `500` | The weight `--display` is drawn at. A token so a heading cannot be 500 here and 600 there |
+| `--sans` | `'Inter', -apple-system, …` | Fallback only. Nothing sets it directly |
 
-`--cs-serif` (`'Roboto Serif'`) and `--cs-slab` (`'Roboto Slab'`) are declared
-on `.cs`, not here. The case study uses **the artwork's own faces**, which are
-not the site's — see [§4.9](#49-case-study--cs) and [§11b](#11b-case-studies).
-`--serif` is not used anywhere inside `.cs`.
+**Weight is part of the display token's contract.** Clash Display is drawn at
+**500, Medium**, and all 45 heading rules set `font-weight: var(--display-wght)`
+rather than inheriting whatever their old face used. Those were 400 on the
+serifs and 600 or 700 on the slabs, so this is a real change in colour on the
+case studies, not just a change of shape. Both Fontshare faces are loaded as
+**variable** cuts, which is what makes 500 a real instance of the font rather
+than a weight the browser fakes.
 
-**Self Modern** (Velvetyne / Lucas Le Bihan, SIL OFL) is not on Google Fonts —
-verified, the API returns HTTP 400. It is self-hosted and **currently absent**;
-Newsreader stands in. Newsreader was chosen by rendering eight candidates against
-the client's specimen: it matches the vertical stress, moderate contrast and fine
-flat unbracketed serifs. Rejected: Literata and Source Serif (too slabby),
-Playfair and Prata (contrast too high), DM Serif Display (thicks too heavy).
+Figtree is the first fallback inside `--display` and `--body` on purpose: it is
+the one face of the three served from Google, so if Fontshare is slow or
+blocked the page falls back to something with similar proportions instead of to
+Times.
 
-To activate Self Modern: drop `SelfModern-Regular.woff2` and
-`SelfModern-Italic.woff2` into `public/fonts/`. Nothing else changes.
+#### What each block points at
 
-**Google Fonts loaded** (`index.html`), keep this list minimal:
-`Newsreader` (ital 0/1, opsz 6–72, wght 400) · `Inter` (400/500/600) ·
-`Roboto Serif` (ital 0/1, wght 400/500/600/700) · `Roboto Slab` (400/500/600/700) ·
-`Source Sans 3` (ital 0/1, wght 400/500/600) · `Mukta` (400/600/800).
+The per-block tokens still exist, because the sizes and tracking around them
+are still the artwork's and are read against these names. Only what they
+resolve to changed.
 
-Roboto Serif is the case study's serif and the only reason its bold weights are
-loaded. Newsreader is 400-only: nothing on the site sets it bold, and the
-case study no longer borrows it.
+| Block | Token | Was | Now |
+| --- | --- | --- | --- |
+| `.cs` | `--cs-display` | Roboto Serif / Roboto Slab | `var(--display)` |
+| `.g` | `--g-display` | Roboto Slab | `var(--display)` |
+| `.sm` | `--sm-display` | Roboto Serif | `var(--display)` |
+| `.sm` | `--sm-small` | Roboto Slab | `var(--small)` |
+| `.n` | `--n-display` | Bodoni Moda | `var(--display)` |
+| `.n` | `--n-body` | Figtree | `var(--body)` |
+
+This **overrides the faces half of [§11b](#11b-case-studies)'s fidelity rule**.
+That rule still holds for colour: every case study keeps its export's own
+palette as block-scoped tokens.
+
+#### Five faces left, and the files with them
+
+`--serif` (Self Modern over Newsreader), `--sans-copy` (Source Sans 3),
+`--deva` (Mukta), `--cs-serif`, `--cs-slab`, `--g-slab`, `--sm-serif`,
+`--sm-slab` are all **gone**, not aliased. A grep for any of them should return
+nothing but history in comments.
+
+Two things went with them:
+
+- **`src/fonts.js` is deleted**, and its call in `main.jsx` with it. It
+  registered Self Modern as a `FontFace` so the URL would pick up Vite's base
+  path, because Vite does not rewrite absolute public-asset URLs in CSS
+  ([§9.4](#94-vite-does-not-rewrite-absolute-public-asset-urls-in-css)). The
+  woff2 files were never added, so for its whole life it issued two failing
+  requests on every page load and fell back to Newsreader.
+- **`public/fonts/` is deleted.** It held only a README about those two absent
+  files.
+
+Nothing is self-hosted now, so no `@font-face` on this site can 404 under a
+base path. §9.4 still applies to every other public asset.
+
+**Webfonts loaded** (`index.html`), keep this list minimal:
+
+| Source | Families |
+| --- | --- |
+| Fontshare | `clash-display@variable` · `satoshi@variable`, one `<link>` each |
+| Google | `Figtree` 400..700 · `Inter` 400..600 · `Space Grotesk` 400..600 |
+
+Six Google families came out on 2026-12-29: Newsreader, Bodoni Moda, Roboto
+Serif, Roboto Slab, Source Sans 3 and Mukta. A family left in that URL is not
+free; it is CSS on first paint on every page whether or not anything sets it.
+
+Figtree is requested as a **range** (`400..700`) rather than as a list of
+static cuts, because `.sm .sm-label` and `.sm-keygroup__head` set 700. Asked
+for as `400;500;600`, those two labels rendered a synthesised bold.
+
+Space Grotesk is only used by the parked `/lab` pages. It stays until those
+pages are deleted or kept for good; Google only ships the woff2 for a family
+whose glyphs a page actually paints, so an unused family in the list costs one
+line of CSS and no font file.
+
+#### The 12px floor
+
+**No text on the site is smaller than 12px, except on the landing page.** Urvi,
+2026-12-29. The landing is exempt because its label and category sizes (10.5px)
+and its foot (11px) are measured from the Figma frame.
+
+The floor is applied **at the source of each size, not by a sweep over the
+output**. Every case-study size is the artwork's point size times a `k` factor,
+and `k` drops at narrow widths, so a size that clears 12 at 1440 does not at
+375:
+
+| Block | `k` at ≥1100 | at the first step | at the narrowest |
+| --- | --- | --- | --- |
+| `.cs` | 0.787 | 0.700 | 0.656 |
+| `.g` | 0.7877 | 0.660 | 0.620 |
+| `.sm` | 0.787 | 0.700 | 0.656 |
+
+So all **155** k-scaled font sizes are written `max(12px, calc(Npx * var(--k)))`.
+The `max()` does nothing where the product already clears 12 and is decisive at
+the narrow steps. Writing it this way means the floor survives a change to `k`;
+a one-time pass over the computed values would not.
+
+Raised off the floor by hand, outside the k-scaled set: `.nav-links a`,
+`.eyebrow`, `.pills li`, `.project__back`, `.cursor__label`, `.wcard__soon`,
+`.wcard__cat`, `.wcard__sub` (all 10 or 11px) and `.n-swatch__hex`.
 
 ### 2.3 Spacing and rhythm
 
@@ -303,7 +394,7 @@ Flex row, `z-index: 3`, `justify-content: space-between`, gap `16px`.
 
 | Element | Property | Value |
 | --- | --- | --- |
-| `.mark` | family / weight / size | `--deva` / `800` / `21px` |
+| `.mark` | family / weight / size | `--display` / `--display-wght` / `21px` |
 | | letter-spacing | `0.12em` |
 | | line-height | `1` |
 | | colour | `--blue` |
@@ -338,7 +429,7 @@ Wordmark is `UV`. There is no language toggle — it was removed deliberately.
 | | colour | `--accent` |
 | | margin | `0 0 14px` |
 | `.eyebrow em` | separator | a **rule**, not a middot: `2px × 13px`, `--accent`, `margin: 0 12px`. Rendered as an empty `<em>`. Height is fixed px on purpose — an `em`-based height collapses to 0 if `font-size` is zeroed |
-| `.copy h1` | family / weight | `--serif` / `400` |
+| `.copy h1` | family / weight | `--display` / `--display-wght` |
 | | size | `clamp(36px, 4.4vw, 68px)` |
 | | line-height | `1.14` |
 | | letter-spacing | `0.005em` |
@@ -385,7 +476,7 @@ is fitted to.
 | padding | `clamp(80px, 14vh, 160px) clamp(20px, 3.4vw, 46px)` |
 | border-top | **none** — sections are separated by whitespace only |
 | layout | flex column, `justify-content: center` |
-| `.section__title` | `--serif` `400`, `clamp(34px, 5vw, 68px)`, lh `1`, tracking `-0.012em`, **`--accent`** |
+| `.section__title` | `--display` `500`, `clamp(34px, 5vw, 68px)`, lh `1`, tracking `-0.012em`, **`--accent`** |
 | | a `::after` hairline (`flex: 1`, `--rule`) runs from the text to the container edge — that rule is what makes it read as a heading rather than loose display type |
 | `.section__note` | `clamp(15px, 1.25vw, 19px)`, lh `1.55`, `--muted`, `46ch`, margin-top `18px` |
 
@@ -505,7 +596,7 @@ tall ones. By height they all read at one size.
 **It kept that size through every change to the card, until it was asked not
 to.** Urvi asked first for four in a row with the icons unchanged, then
 (2026-12-28) for the cards to be squarer. Each time the share moved to put the
-mark back at the 256px it was. Then on 2026-12-29 she asked for the icons
+mark back at the 256px it was. Then on 2026-12-29 Urvi asked for the icons
 themselves "a bit smaller, by 20%", which is the one step in the table that
 is not holding anything:
 
@@ -702,7 +793,7 @@ shows the first's measurements.
 | `.project__back` | size / weight | `11px` / `600`, `0.16em`, `uppercase` |
 | | opacity | `0.6` → `1` on hover, colour → `--accent` |
 | | margin-bottom | `clamp(22px, 4vh, 44px)` |
-| `.project__title` | `--serif` `400`, `clamp(38px, 5.6vw, 84px)`, lh `1.06`, tracking `-0.012em`, `20ch` |
+| `.project__title` | `--display` `500`, `clamp(38px, 5.6vw, 84px)`, lh `1.06`, tracking `-0.012em`, `20ch` |
 | `.project__note` | `--muted`, margin-top `18px` |
 
 An unknown slug renders `Not found` plus the slug — it must never render blank.
@@ -736,8 +827,7 @@ else.
 | --- | --- | --- |
 | `.cs` | max-width | `1180px`, centred |
 | | `--cs-k` | `0.787` — **the whole page's type scale** |
-| | `--cs-serif` | `'Roboto Serif'` — **the artwork's own serif**, not the site's `--serif` |
-| | `--cs-slab` | `'Roboto Slab'`, for `.cs-num` only |
+| | `--cs-display` | `var(--display)`. Was `--cs-serif` (`'Roboto Serif'`) and `--cs-slab` (`'Roboto Slab'`), the artwork's own faces, until 2026-12-29 ([§2.2](#22-type)) |
 | | `--cs-dash` | `2px dashed var(--cs-coral)` |
 | | `--cs-radius` | `9px` |
 | | `--cs-shadow` | `0 0 6px rgba(0, 0, 0, 0.09)` — the export's blur, **not** its alpha; see below |
@@ -759,13 +849,18 @@ faces and their metrics, so these are transcribed rather than matched by eye:
 
 | | Face | Weight | Size / line-height | Tracking | Colour |
 | --- | --- | --- | --- | --- | --- |
-| body, notes, labels | Source Sans | 400 (700 when emphasised) | `24 / 30` | `0.05em` | `--cs-dark`, `--cs-coral` for a note |
-| card title | Roboto Serif | 600 | `28 / 25` | none | `--cs-dark` |
+| body, notes, labels | Source Sans, now `--body` | 400 (700 when emphasised) | `24 / 30` | `0.05em` | `--cs-dark`, `--cs-coral` for a note |
+| card title | Roboto Serif, now `--cs-display` | 600, now `--display-wght` | `28 / 25` | none | `--cs-dark` |
+
+The **Face** and **Weight** columns name what the Figma export sets, which is
+where the sizes and tracking beside them come from. The faces and weights
+themselves are the site's since 2026-12-29 ([§2.2](#22-type)); everything else
+in the table is still the artwork's and still holds.
 
 Two of those are set on `.cs` itself and inherit: **line-height `1.25`** and
 **letter-spacing `0.05em`**. Without them the block read looser and tighter-
 tracked than the artwork at every size — it was the single biggest reason the
-page looked wrong. The serif is set solid, so every serif element resets the
+page looked wrong. The headings are set solid, so every heading resets the
 tracking back to `normal` in one grouped rule.
 
 **Gutters are per row, not global.** The artwork does not use one gutter: the
@@ -902,18 +997,20 @@ three things it genuinely does differently.
 | | `--g-dash` | `2px dashed var(--g-green)` |
 | | `--g-radius` | `calc(14px * var(--g-k))` |
 | | body | Source Sans `24/1.34` |
-| `--g-slab` | | `'Roboto Slab'`, **every** heading on both pages |
+| `--g-display` | | `var(--display)`, **every** heading on both pages. Was `'Roboto Slab'` until 2026-12-29 |
 
 **`--g-k` is the one number that resizes the page**, exactly as `--cs-k` does
 for TCTD. The Guide frame carries **1498pt of content** against this page's
 1180px, which is where `0.7877` comes from; change the max-width and this must
 change with it. The responsive steps hold `0.66` and `0.62`.
 
-**The faces are the export's own, identified from the render, not guessed.**
-Every heading is **Roboto Slab Bold** — the blunt slab serifs, the spurred `G`
-and the flat-terminal `a` are unmistakable at 300dpi — and everything else is
-Source Sans, the face `--sans-copy` already loads. Neither page touches
-`--serif`, so neither depends on Self Modern.
+**The faces were the export's own, identified from the render, not guessed.**
+Every heading was **Roboto Slab Bold** — the blunt slab serifs, the spurred `G`
+and the flat-terminal `a` are unmistakable at 300dpi — over Source Sans for
+everything else. Both were replaced by the site's three faces on 2026-12-29
+([§2.2](#22-type)): headings take `--g-display`, body takes `--body`. The
+identification is kept because it is what the point sizes below were read
+against.
 
 **The band is behind the frame, not inside it.** This is where `.g` differs
 from `.cs`. In the Guide artwork the tint strip is a rectangle *under* the
@@ -972,7 +1069,7 @@ so the page is one column with the pictures running the full measure.
 | `--n-green` / `--n-blue` | `#43a363` / `#355592` | The gallery's own logo colours |
 | `--n-yellow` / `--n-teal` | `#f5bd33` / `#58c3c3` | Mumbai, and the calm of the gallery |
 | `--n-orange` / `--n-rose` | `#ff6a35` / `#f45b6a` | The accents |
-| `--n-display` | `'Bodoni Moda'` | Standing in for Quiche Display — see [§11d](#11d-the-ngma-case-study) |
+| `--n-display` | `var(--display)` | Was Bodoni Moda, standing in for the export's Quiche Display — see [§11d](#11d-the-ngma-case-study) |
 | `--n-body` | `'Figtree'` | Standing in for Articulat CF — same section |
 | `--n-gap` | `clamp(56px, 8vw, 128px)` | The rhythm between sections |
 
@@ -1118,9 +1215,9 @@ three pages follow `.cs` to the pixel at the section head:
 
 | | Value | Matches |
 | --- | --- | --- |
-| label | Roboto Slab `700`, `20pt * k`, lh `1.4`, the block's `0.05em` | `.cs-num` |
+| label | `--sm-small` `700`, `20pt * k`, lh `1.4`, the block's `0.05em` (was Roboto Slab) | `.cs-num` |
 | label → title | `14px` | `.cs-num` margin-bottom |
-| title | Roboto Serif **bold** italic, `28pt * k`, lh `1.25` | `.cs-h2` |
+| title | `--sm-display` italic, `28pt * k`, lh `1.25` (was Roboto Serif bold) | `.cs-h2` |
 | title → lede | `28px` | `.cs-body` margin-top |
 | lede → content | `--sm-block` | `.cs-lead` margin-bottom |
 | block → block | `--sm-block` | `.cs-sec`'s internal rhythm |
@@ -1201,7 +1298,7 @@ every element computing to `rgb(220, 107, 1)` should be `.sm-h1`, `.sm-label`,
 `.sm-title`, or a `__title` / step numeral. Nothing else.
 
 **The type is specified, not chosen.** Urvi annotated a render on 2026-09-25
-and these are her sizes; they are not the site's and not TCTD's:
+and these are Urvi's sizes; they are not the site's and not TCTD's:
 
 | Role | Face | Size |
 | --- | --- | --- |
@@ -1210,7 +1307,10 @@ and these are her sizes; they are not the site's and not TCTD's:
 | every card title | Roboto Serif SemiBold | 28 |
 | all running text | Source Sans | 24 |
 
-All four are `calc(<pt> * var(--sm-k))`, so the page retunes from one number.
+These are **the export's** faces, which is how the point sizes were read. The
+page renders them in the site's three ([§2.2](#22-type)). All four sizes are
+`max(12px, calc(<pt> * var(--sm-k)))`, so the page retunes from one number and
+still cannot fall through the 12px floor.
 
 **The dashed frame is drawn, not bordered.** `border-style: dashed` lets the
 browser pick the dash length, and Urvi's stroke is exact: **dash 10, gap 10,
@@ -1318,7 +1418,7 @@ Urvi's ask that it stay identical to how it was. The rule is
 column and would paint a white stripe down a grey page.
 
 The site's own page, not a case study, so it takes the **site** palette and
-faces: `--accent` for the headings, `--ink` for the prose, `--serif` for
+faces: `--accent` for the headings, `--ink` for the prose, `--display` for
 display. The Figma export sets its headings in its own crimson; adopting that
 would have put a second colour in the palette for one page, which §0.3 forbids
 without a reason. (`--accent` is black as of 2026-12-29, so the headings are
@@ -1332,10 +1432,10 @@ photographs, so it is one picture rather than a grid this page could rebuild.
 
 | Element | Property | Value |
 | --- | --- | --- |
-| `.about` | box | `1180px`, centred, `--sans-copy`, `clamp(15px, 1.15vw, 17px)` / `1.62` |
-| `.about__title` | type | `--serif` `400`, `clamp(34px, 5vw, 60px)` |
+| `.about` | box | `1180px`, centred, `--body`, `clamp(15px, 1.15vw, 17px)` / `1.62` |
+| `.about__title` | type | `--display` `500`, `clamp(34px, 5vw, 60px)` |
 | `.about__row` | grid | `1fr / 1.02fr`, `gap: clamp(28px, 5vw, 84px)`, centred; one column below `820px` |
-| `.about__heading` | type | `--serif` `400`, `clamp(24px, 2.6vw, 36px)`, `--accent` |
+| `.about__heading` | type | `--display` `500`, `clamp(24px, 2.6vw, 36px)`, `--accent` |
 | `.about__collage` | | full width, auto height |
 
 The collage alternates sides with `order: -1` rather than a second grid
@@ -1454,6 +1554,15 @@ Renders `lines` (currently `['URVI', 'VARMA']`) in **Mukta 800** into an
 offscreen canvas, samples the glyph pixels on a grid, and turns each hit into a
 particle. Particles spring toward their home pixel, are repelled by the pointer,
 and twinkle continuously.
+
+> **Mukta is no longer loaded.** `ParticleName` is not mounted on any route
+> (`Hero.jsx` is parked, see [§4.1](#41-hero--hero)), and Mukta came out of
+> `index.html` with the other five retired families on 2026-12-29
+> ([§2.2](#22-type)). The glyph sampling would silently fall back to
+> `system-ui` and the particle field would take a different shape. **To revive
+> this, put `Mukta:wght@800` back in the Google request first.** The
+> `document.fonts.load('800 100px Mukta', …)` await in the component will
+> resolve either way, so nothing throws; it just samples the wrong letters.
 
 ### 5.2 Colour
 
@@ -1670,14 +1779,18 @@ detail page.
 ### 7.2 The base path contract
 
 Served from the **custom domain root**, so there is no path prefix.
-**Four places must agree** — change them together or the site breaks:
+**Three places must agree** — change them together or the site breaks:
 
 | Where | Value |
 | --- | --- |
 | `vite.config.js` | `base: '/'` |
 | `src/main.jsx` | router `basename`, derived from `import.meta.env.BASE_URL` |
 | `public/404.html` | `pathSegmentsToKeep = 0` |
-| `src/fonts.js` | font URL built from `BASE_URL` |
+
+It was **four** until 2026-12-29. `src/fonts.js` built a font URL from
+`BASE_URL`; it is deleted, along with the self-hosted face it loaded, so no
+webfont on this site is served from our own origin any more
+([§2.2](#22-type)).
 
 Live at **https://www.urvivarma.com**
 
@@ -1687,7 +1800,7 @@ domain in the repo's Pages settings on the next deploy**, which is the usual
 way a working custom domain silently reverts.
 
 This was `/designportfolio/` while the site lived on the project repo's Pages
-URL. To go back, reverse the four rows above and remove `public/CNAME`.
+URL. To go back, reverse the three rows above and remove `public/CNAME`.
 
 ### 7.3 The SPA shim
 
@@ -2330,7 +2443,7 @@ escapes.
 - [ ] `npm run build` clean
 - [ ] `npm run preview`, then load the **base path**, not `/`
 - [ ] A deep link renders and the query string is cleaned
-- [ ] No request 404s except the known absent Self Modern files
+- [ ] No request 404s. There is no longer a known-absent font, so any 404 is real
 - [ ] Every nav/CTA href carries the base prefix
 
 ---
@@ -2341,8 +2454,11 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **Three faces, and only three.** Urvi set the type system on 2026-12-29: Clash Display Medium for every heading, Satoshi for every body, Figtree for anything at the 12px floor. It replaced seven faces, each matched per page to its own Figma export under §11b's fidelity rule, which now governs colour only. `--display`, `--body`, `--small` and `--display-wght` live at `:root`, and every block token (`--cs-display`, `--g-display`, `--sm-display`, `--sm-small`, `--n-display`, `--n-body`) points at them, so there is one place to change a face. `--serif`, `--sans-copy`, `--cs-serif`, `--cs-slab`, `--g-slab`, `--sm-serif`, `--sm-slab` and `--deva` are gone rather than aliased; no rule names a family any more. All 45 heading rules take `var(--display-wght)` instead of the 400, 600 and 700 their old faces used, which is a real change in colour on the case studies. Verified on all 17 routes: three families render and nothing else, with Clash 500, Satoshi 400/600 and Figtree 500/700 all confirmed loaded rather than synthesised (§0.3, §2.2, §4.9, §4.10, §4.13, §11b, `index.html`, global.css throughout) |
+| _pending_ | **Nothing under 12px, except the landing.** Urvi, 2026-12-29. The floor is applied at each size's source: all **155** k-scaled case-study sizes are now `max(12px, calc(Npx * var(--k)))`, not swept once over the computed output, because `k` falls to 0.656 on `.cs` and `.sm` and 0.620 on `.g` at narrow widths, which is exactly where a one-time pass would have missed. A stylesheet audit found 14 offenders; the rendered pages held far more, because sizes inherit down `em` chains the CSS does not show. Nine non-scaled rules were raised by hand from 10 and 11px. Re-measured at 375 wide with `k` at its lowest: zero elements under 12px, zero overflow, zero clipped boxes on `.cs`, `.g` and `.sm`. The landing keeps its 10.5px labels and 11px foot, which come off Urvi's frame; all 26 remaining sub-12px nodes were confirmed to sit inside `.marks` (§0.3, §2.2, global.css throughout) |
+| _pending_ | **Six webfonts and a dead loader came out.** Newsreader, Bodoni Moda, Roboto Serif, Roboto Slab, Source Sans 3 and Mukta all left `index.html`. `src/fonts.js` is deleted with its call in `main.jsx`: it registered Self Modern through the FontFace API so the URL would pick up Vite's base path, but the woff2 files were never added, so for its whole life it issued two failing requests per page load and fell back to Newsreader. `public/fonts/` went with it. **The base-path contract is three places now, not four** (§7.2), and CLAUDE.md's rule 1 is updated to match. Figtree is requested as a range, `400..700`, because `.sm .sm-label` and `.sm-keygroup__head` set 700 and the old `400;500;600` list rendered them synthesised. The `UV` wordmark moved from Mukta 800 to the display face, so the nav mark and the landing's name are now the same letters drawn the same way, and the nav links moved from Satoshi to Figtree with the rest of the 12px chrome; gaps re-measured equal at 170 x 4. `ParticleName` still wants Mukta and is not mounted anywhere: §5.1 carries the warning for anyone reviving it (§2.2, §5.1, §7.2, `index.html`, `src/main.jsx`, `CLAUDE.md`) |
 | _pending_ | **The hover scribble is gone and the hover is a colour change again.** Six passes built it: five hatch patterns trying to make the finished state look scratchy, then a masked marker stroke that drew the colour on over 900ms. The last one was right in principle, passed a per-mark coverage check in headless Chrome, and came out anyway on 2026-12-28 because it did not run on Urvi's machine. `src/scrawl.js`, `tools/scrawl/`, the `scrawl:check` script, `src/scribble.js` and `ScribbleDefs.jsx` are all deleted; `Mark.jsx` is one copy of the symbol with `color` on the wrapper. §13.12 keeps the two numbers that govern a scribble if one is ever wanted back, because neither is guessable (§13.12, §4.5, `src/components/Mark.jsx`, `src/App.jsx`, `package.json`, global.css THE MARKS + THE WORK CARDS) |
-| _pending_ | **The landing grid is denser**, measured off Urvi's Figma frame `Landing · 1903` rather than estimated: marks 158 to 166, the row gap 74 to 60, the intro column 480 to 409 so the grid and the name start at 513 instead of 584, and the whole vertical rhythm re-solved. `.marks__rows` loses its `auto` margins, which were centring the block and made every gap depend on every other; the gaps are explicit now and the foot is pinned to the bottom with `margin-top: auto`. Against her frame: row 1 ink top 99 against 100, row 2 bottom 491 against 492, grid left 513 against 511, name cap 572 against 573, intro right 473 against 470. The role line also had to change: it is one string with pipes left to wrap, and it only ever landed on three lines because the column happened to be 480 wide, so at 409 it broke as "... | Design / Strategist". `Marks.jsx` now splits it on ` | ` and sets one title per line, which is how her frame has it; the pipes stay in `content.js` as the separator they are (§13.8, `src/components/Marks.jsx`, `src/content.js`, global.css THE MARKS) |
+| _pending_ | **The landing grid is denser**, measured off Urvi's Figma frame `Landing · 1903` rather than estimated: marks 158 to 166, the row gap 74 to 60, the intro column 480 to 409 so the grid and the name start at 513 instead of 584, and the whole vertical rhythm re-solved. `.marks__rows` loses its `auto` margins, which were centring the block and made every gap depend on every other; the gaps are explicit now and the foot is pinned to the bottom with `margin-top: auto`. Against the frame: row 1 ink top 99 against 100, row 2 bottom 491 against 492, grid left 513 against 511, name cap 572 against 573, intro right 473 against 470. The role line also had to change: it is one string with pipes left to wrap, and it only ever landed on three lines because the column happened to be 480 wide, so at 409 it broke as "... | Design / Strategist". `Marks.jsx` now splits it on ` | ` and sets one title per line, which is how the frame has it; the pipes stay in `content.js` as the separator they are (§13.8, `src/components/Marks.jsx`, `src/content.js`, global.css THE MARKS) |
 | _pending_ | **The work cards take the reference's layout and the marks as covers, four to a row.** A grid of square covers, each carrying its project's mark sized off the cover's *height* so the wide and tall marks read at one size, with the title left and the category right beneath, all in the landing page's Satoshi. The old `.work-card` panel, its eyebrow, tag row, outcome sentence and metrics `<dl>` are gone, and `CardThumb.jsx` with them; `Mark.jsx` holds the shared renderer and a `markFor(slug)` lookup whose trailing-digit fallback gives both Guide parts the same cover. The right-hand slot carries the category rather than a year because no project in `projects.js` has one. The share follows the cover so the mark holds its size through both changes Urvi asked for: 46% at three up and `7 / 9`, 62% at four up, 80% once the cover went square on 2026-12-28, each putting the mark back at 256px at 1440. The width cap went from 82% to 90% at the same time — at 82% five of thirteen marks letterboxed to 249 instead. A lone card in the last row is centred at one column's width, per Urvi's 2026-09-26 rule; the selector has to target the `<li>`, which is the grid item (§4.5, §8.2, `src/components/WorkGrid.jsx`, `src/components/Mark.jsx`, global.css THE WORK CARDS) |
 | _pending_ | **The About page was rebuilt and then put back.** The rebuild followed the Two26 Studio page Urvi sent: pictures left and words right, a thick ribbon drawing itself on scroll, the four flattened collages cut into 21 photographs by `tools/about/cut-photos.mjs` and each set in a drawn frame from `src/photoFrames.js`, four belief panels stacking on `position: sticky`, a methods cloud from `projects.js` tags. Then a shorter version of the original with the photographs re-laid from a position manifest and given thin coloured borders. Urvi asked on 2026-12-29 to "reset the about page to as it was before, just keep the changed nav bar", so `About.jsx`, `about.js` and the `.about` CSS block are restored from `767915f` and the page is four rows of prose beside four collage images again. What stays changed: the nav is the site nav, the headings are black rather than purple because `--accent` is, and three em dashes are gone. `photoFrames.js`, the cut photographs and the cutting tool are kept and unused; `src/aboutPhotos.json` is deleted (§4.12, `src/pages/About.jsx`, `src/about.js`, global.css ABOUT) |
 | _pending_ | **The landing page's spare height goes above the grid, not under the name.** On a viewport taller than the 894 the frame was drawn at, the slack used to fall into the gap the foot's `margin-top: auto` opened, which left the name floating over a band of nothing; Urvi drew a red line through it. `.marks__rows` takes the auto now and the foot's gap is fixed at 60. At 1049 tall: 155px of slack above the grid, the name still 60 off the foot (§13.8, global.css THE MARKS) |
@@ -2352,12 +2468,12 @@ Newest first. One line per meaningful change, with the commit.
 | _pending_ | **Guide is one project with two tabs, Part 2 open first.** It was two cards. `parts` in `projects.js` is what declares it, `resolveProject()` maps either part's slug to the project so `/work/search-experience-for-guide-2` still opens Part 2, and `Project.jsx` renders a real tablist with arrow-key support. The panel is keyed on the part's slug, so switching remounts the case study instead of reconciling one into the other: the two pages have different section counts and their own scroll-linked art. The card's own words had to be rewritten to cover both parts rather than the first (§4.5, §8.2, `src/projects.js`, `src/pages/Project.jsx`, global.css PART TABS) |
 | _pending_ | **No purple anywhere, and the whole page is `#f5f5f5`.** `--accent` was `#8a4a7a`, a muted orchid plum from the build before the landing was redrawn, standing on section rules, About headings, focus rings and the cursor follower; it is `#000000` now, the ink the name is set in, on Urvi's ask. The nav pill's `#5a3eff` hover becomes `--m-hot-violet`, a colour the page already owns. `--bg` goes from `#ffffff` to `#f5f5f5`, so the whole site is the landing's ground rather than only the landing. **Four treatments were tried on the work cards** to keep them reading as cards against it, and the last one is a hairline: a solid black outline, then 1.5px at 15% of the ink, then a two-layer hover shadow at 10% and 22% ("it's SO aggressive"), then the same at 4% and 9%, then none. What is there now is a 1px rule at 8% above each card's name and nothing around the cover at all. The ground is the lesson: on `#f5f5f5` there is no white for a shadow to fall on, so any shadow dark enough to see is heavier than the page wants. The cover keeps `background: var(--m-paper)` even though it matches the page, because that token is what the knockouts inside a mark read (§2.1, §4.5, §4.8, global.css :root + THE WORK CARDS) |
 | _pending_ | **The work-card marks drop a fifth**, 80% of the cover's height to 64%, 257px to 204 at 1440, with the width cap moving 90 to 72 so it does not start binding on the wide marks. The share table in §4.5 has all four steps. **The "View" badge is narrowed to the symbol**: `data-cursor="view"` moves off `.wcard__cover` onto the mark's `<svg>`, so the cursor swells over the artwork and not over the card's empty ground. The whole cover is still the link, so nothing got harder to click (§4.5, §4.8, `src/components/WorkGrid.jsx`, `src/components/Mark.jsx`, global.css THE WORK CARDS) |
-| _pending_ | **The twelve marks are rebuilt from Urvi's Figma export**, which replaces `kit-v3.mjs` as the source of the artwork. She reworked all of them by hand on 2026-12-28; `tools/symbols/from-figma.mjs` (`npm run symbols:build`) reads `art/symbols/landing-marks-v4.svg` and writes both `src/symbols.js` and `src/symbolInk.js`. Path data is emitted exactly as Figma wrote it, in the export's own coordinates, so nothing is rounded and the hand-set stroke widths survive; only the paint is rewritten, and each rewrite is load-bearing: black becomes `currentColor` so a mark can take its hover colour, Figma's white knockouts become `var(--m-paper)` so they stay holes rather than pale blobs, and stroked paths get an explicit `fill="none"` or they flood solid inside our wrapper. kit-v3.mjs stays for the history and must not be run (§13.8, §13.10, `tools/symbols/from-figma.mjs`, `src/symbols.js`, `src/symbolInk.js`, `package.json`) |
+| _pending_ | **The twelve marks are rebuilt from Urvi's Figma export**, which replaces `kit-v3.mjs` as the source of the artwork. Urvi reworked all of them by hand on 2026-12-28; `tools/symbols/from-figma.mjs` (`npm run symbols:build`) reads `art/symbols/landing-marks-v4.svg` and writes both `src/symbols.js` and `src/symbolInk.js`. Path data is emitted exactly as Figma wrote it, in the export's own coordinates, so nothing is rounded and the hand-set stroke widths survive; only the paint is rewritten, and each rewrite is load-bearing: black becomes `currentColor` so a mark can take its hover colour, Figma's white knockouts become `var(--m-paper)` so they stay holes rather than pale blobs, and stroked paths get an explicit `fill="none"` or they flood solid inside our wrapper. kit-v3.mjs stays for the history and must not be run (§13.8, §13.10, `tools/symbols/from-figma.mjs`, `src/symbols.js`, `src/symbolInk.js`, `package.json`) |
 | _pending_ | **Every mark gets its own hover colour**, after a reference Urvi recorded. Five saturated tokens, `--m-hot-violet` `#4830ff`, `--m-hot-green` `#00a860`, `--m-hot-orange` `#f07818`, `--m-hot-pink` `#f04890` and `--m-hot-amber` `#ffa800`, assigned per mark by name in `content.marks.items` and resolved by a modifier class, so no colour is written in the component and none lands next to itself across or down. Measured off the recording: colour is the only thing that changes, the change is immediate, and the mark returns to black when the cursor leaves. Five rather than seven because the reference's pale yellow and pale blue would disappear against the ground (§2.1, §13.8, `src/content.js`, `src/components/Marks.jsx`, global.css THE MARKS) |
 | _pending_ | **The landing ground is `#f5f5f5`**, set by Urvi over the `#f2f2f2` the Figma frame was drawn at. It carries the nav strip, the marks block and the knockouts inside a mark, which read the same token (§2.1, §13.8, global.css THE MARKS + NAV — SPREAD VARIANT) |
 | _pending_ | **The hover names the discipline as well as the project.** The label's second line is the project's `category` from `projects.js`, one of Product Design, UX Research or Visual Design, read by slug rather than repeated in `content.js` so the two cannot disagree. Below 1100 the label stops being an overlay and takes its own space in the cell, because the extra line made the out-of-flow version sit 22px into the foot at 390: the flex autos that centre the grid cannot see an absolutely positioned label, so the room was never reserved (§13.8, `src/components/Marks.jsx`, global.css THE MARKS) |
 | _pending_ | **The site notice came down and went back up in black.** `content.banner` was set to `null` on 2026-12-28 and restored on 2026-12-29, now filled with `--m-ink` rather than the purple `--accent` it carried before. The mechanism that made it safe to take down is the part worth keeping: `--banner-h` collapses to zero on its own through `:root:not(:has(.banner))`, so the height follows the element and no `calc(100svh - var(--banner-h))` reserves space for a bar that is not there. Verified with the bar back up at 1440 x 900: the bar is 44px, the token is 44px, the landing is 856 and ends at exactly 900, and the magnet still stops at the work section's top (§4.14, §13.8, `src/content.js`, global.css site notice) |
-| _pending_ | **The landing page is rebuilt to Urvi's Figma frame**, which supersedes the reference site as the spec. She redrew the page and sent the frame's SVG export, 1900 x 894, and the export is now what every number is measured against: `#f2f2f2` from y 44 to the bottom edge with no white band under the foot, the copy bottom-aligned with the name instead of set above the grid, no hairlines either side of the name, a 480 intro column, and the grid and the name both spanning x 584 to 1836. The hairlines are gone because the frame has none. §13.8 rewritten; "Not done yet" becomes §13.11 (§13.8, §13.10, `src/components/Marks.jsx`, `src/content.js` `marks`, `src/pages/Home.jsx`, global.css THE MARKS + NAV — SPREAD VARIANT) |
+| _pending_ | **The landing page is rebuilt to Urvi's Figma frame**, which supersedes the reference site as the spec. Urvi redrew the page and sent the frame's SVG export, 1900 x 894, and the export is now what every number is measured against: `#f2f2f2` from y 44 to the bottom edge with no white band under the foot, the copy bottom-aligned with the name instead of set above the grid, no hairlines either side of the name, a 480 intro column, and the grid and the name both spanning x 584 to 1836. The hairlines are gone because the frame has none. §13.8 rewritten; "Not done yet" becomes §13.11 (§13.8, §13.10, `src/components/Marks.jsx`, `src/content.js` `marks`, `src/pages/Home.jsx`, global.css THE MARKS + NAV — SPREAD VARIANT) |
 | _pending_ | **The faces were identified from the export, not chosen**: Clash Display at weight 550 for the name and Satoshi at 400 and 700 for the copy, both free from Fontshare. Figma outlines all type on export, so they were recovered by fingerprinting size-independent ratios (`U`/cap, name/cap, x/cap) against candidates rendered in a browser; Clash reproduces the export's ink width to 0.1% and Satoshi its body width to 0.46%, where the previous Figtree is 4.4% out. Weight 550 needs the variable cut. Two `<link>`s, one per family, because the Fontshare CSS API silently drops every `f[]` after the first (§13.10, §13.8, `index.html`) |
 | _pending_ | **Every mark is normalised to one ink height, not one box.** The twelve share a 240 grid but fill it from 179 to 222 across, so at a single cell size they rendered at visibly different weights. `tools/symbols/from-figma.mjs` (`npm run symbols:build`) measures each mark's drawn extent and writes `src/symbolInk.js`, which `Marks.jsx` uses as the symbol's viewBox; the rows then lay out `space-between` on the ink, which is what puts column 1 and column 6 on the measure's edges. The measurement has to add half the stroke width itself: `getBBox()` is fill geometry and Chrome's `getBoundingClientRect()` leaves stroke out on SVG elements (§13.8, §13.10, `src/symbolInk.js`, `src/components/Marks.jsx`, `package.json`) |
 | _pending_ | **A magnetic scroll from the landing into the work**, as Urvi asked. CSS only, no script, with snap points on `.landing` and the top of `#work`. `.landing` needs `scroll-margin-top: var(--banner-h)` or the snap pulls the banner off screen. Off entirely under `prefers-reduced-motion`. Breaks if a footer is ever put after `#work` outside it. **Superseded the same week**: the first version used `mandatory` with `#work` itself as the snap area and did nothing past the first screen; see the row above (§13.8, `src/pages/Home.jsx`, global.css THE MARKS) |
@@ -2493,23 +2609,31 @@ recoloured from CSS. That is the point — see the fidelity rule below.
 
 ### Fidelity rule
 
-**Keep the Figma's own colours and its own faces.** The artwork's palette lives
-in `.cs` as block-scoped tokens ([§4.9](#49-case-study--cs)) and is the one
-documented exception to the palette rule in
-[§0.3](#03-rules-that-are-not-negotiable).
+**Keep the Figma's own colours. Keep its measurements. Do not keep its faces.**
 
-The serif was originally swapped for the site's `--serif`, on the assumption
-that the export's face was unavailable. It is not: a later CSS export from the
-same Figma file names it as **Roboto Serif**, which is on Google Fonts, so the
-case study now sets the real thing. That export also supplied the metrics in
-[§4.9](#49-case-study--cs) — 24/30 Source Sans at `0.05em`, 28/25 Roboto Serif
-at 600 — which are transcribed rather than guessed. **Nothing in the case study
-depends on Self Modern any more.**
+The rule covered faces too until 2026-12-29, when Urvi set one type system
+across the whole site ([§2.2](#22-type)). Three halves of it still stand:
+
+| | Still the export's? |
+| --- | --- |
+| Colour | **Yes.** The artwork's palette lives in `.cs` as block-scoped tokens ([§4.9](#49-case-study--cs)) and is the one documented exception to the palette rule in [§0.3](#03-rules-that-are-not-negotiable) |
+| Sizes, line-heights, tracking, measures | **Yes.** All of them, as point values times `k` |
+| Faces and weights | **No.** Headings are `--display` at 500, body is `--body`, site-wide |
+
+The history is worth keeping, because it is what the sizes were read against.
+The serif was first swapped for the site's old `--serif`, on the assumption that
+the export's face was unavailable. It was not: a later CSS export from the same
+Figma file names it as **Roboto Serif**, which is on Google Fonts, so the case
+study was set in the real thing. That export also supplied the metrics in
+[§4.9](#49-case-study--cs), 24/30 Source Sans at `0.05em` and 28/25 Roboto
+Serif at 600, which are transcribed rather than guessed. Those numbers are
+still what the page renders; only the faces carrying them changed.
 
 When a new case study arrives, ask for its CSS export before matching type by
 eye. Figma's "Copy as CSS" gives family, weight, size, line-height, tracking
 and colour per layer, and reading it took an afternoon of eyeballing off this
-page.
+page. Transcribe the sizes and colours. Ignore the families: they resolve to
+the site's three.
 
 One deliberate departure from the export, a substitution rather than a
 redesign:
@@ -2785,7 +2909,7 @@ means in practice, taken off `guide1.js`:
   review", not "a dropdown was built and rejected". The Guide uses "we" because
   it was a team; these use "I" for design decisions and name the team where the
   record shows one.
-- **Never at Urvi's own expense.** This is her instruction (2026-09-26), on a
+- **Never at Urvi's own expense.** This is Urvi's instruction (2026-09-26), on a
   pull quote calling a Grade A SUS score "the least useful number I got that
   day": *"dont be negative and say least useful, you're forcing it. remove such
   connotations from everywhere in all three case studies."* Self-deprecation
@@ -2795,7 +2919,7 @@ means in practice, taken off `guide1.js`:
   "Three tasks at 100%, and one the testing sent back" rather than "one that
   nobody completed". The **findings stay exactly as measured**, including the
   0% on Contribute: honesty about a result is not negativity, and the rule is
-  about how her own judgement is framed, not about softening data. Watch for
+  about how Urvi's own judgement is framed, not about softening data. Watch for
   the tell, which is a clause added only to undercut the sentence before it
   ("which sounds like an excuse and is not", "the least comfortable part of the
   whole thing").
@@ -2829,7 +2953,7 @@ means in practice, taken off `guide1.js`:
   - **The aside about my own process.** "That rule had a cost I had not
     expected", "I liked it for about a day", "drawn as a loop because that is
     honestly what it is". The reader is here for the work.
-  - **The dramatic stake.** "Get it wrong and she finds out eighteen months
+  - **The dramatic stake.** "Get it wrong and the team finds out eighteen months
     later, in the data." State the consequence plainly or leave it out.
 
   Warmth is still allowed and context still comes before decisions. What is not
@@ -2864,7 +2988,7 @@ measure the *build* (90 sensors, nine diagrams, a 48px row) and say so.
 `TODO (Urvi)` note at the top of the data file rather than a plausible guess.
 The role, team and duration were carried that way until Urvi supplied them on
 2026-09-25 (lead product designer, plus some PM work on the SMARTER product
-side, a team of seven, four months each). Those values come from her and are
+side, a team of seven, four months each). Those values come from Urvi and are
 not derivable from this repo, so do not reconcile them against anything in it.
 What is still open is the absence of user testing, which is why no work card
 carries `metrics`.
@@ -2883,7 +3007,7 @@ times is the tell that a writer is find-and-replacing rather than
 remembering. Urvi's notes, 2026-09-25.
 
 It generalises: no word on any of these pages should name the source material a
-writer read instead of the thing she actually did.
+writer read instead of the work actually done.
 
 **No names.** That work involved a real disagreement with real colleagues, and
 the resolution of it is on the page. Everyone is referred to by role, and dates
@@ -2902,7 +3026,7 @@ icons are Streamline Freehand, the same hand-drawn family the Guide case
 studies use, and the illustrations are that set's own ILLUSTRATIONS folder.
 
 An earlier version of this block held icons I drew to match. They were close
-but not the real thing, and there is no reason to imitate a set she owns. **If
+but not the real thing, and there is no reason to imitate a set Urvi owns. **If
 a slot needs a new icon, take it from that folder rather than drawing one.**
 `smarterArt.js` records which source file fills each slot, so the mapping
 survives a re-copy.
@@ -3172,8 +3296,8 @@ Things that each cost a pass, and will again if undone:
 - **The resting hand is a different hand.** The open palm is drawn fingers-up
   and is only correct once the forearm is above horizontal, so `pose.fore > 0.5`
   switches to a curled one.
-- **Her face needs brows and light in the eyes.** With neither, and a five
-  pixel mouth, she read as sad. The eyes are three by four with a catchlight
+- **The figure's face needs brows and light in the eyes.** With neither, and a
+  five pixel mouth, it read as sad. The eyes are three by four with a catchlight
   and a lit lower lid, the brows arch up, the smile is seven pixels with the
   corners clear of the middle, and the cheeks sit below the eyes rather than
   beside them.
@@ -3182,8 +3306,8 @@ Things that each cost a pass, and will again if undone:
   through the middle of the sweep and at a stop at each end. Evenly spaced
   frames are what make an animation look mechanical.
 - **The arm is drawn in front of the torso, not behind it.** It used to sit at
-  step 2, before the body, so at rest it disappeared behind her back and only
-  the hand showed by the lap.
+  step 2, before the body, so at rest it disappeared behind the figure's back
+  and only the hand showed by the lap.
 - Letting go runs the raise backwards rather than cutting, so the arm comes
   down instead of vanishing. `prefers-reduced-motion` holds a single raised
   frame and never steps.
@@ -3675,8 +3799,8 @@ moved.
 | Ground | `#f5f5f5`, the full height | `.landing` + `.marks` + `.nav--spread` |
 | Nav strip | y 44..94, logo at x 46, pill 70 x 28 r14 at x 1784 | `--m-pad` on `.nav--inset` is 46; pill is `6.8px 15.3px` at r14. **Equidistant, and on every page**: see below |
 | Page margin | 64 | `--m-pad` on `.marks` |
-| Intro column | **409** wide (was 480), gutter 40 | `--m-intro`, `--m-introgap`; ink reaches 470 against her 470 |
-| Measure | **1326** (x 513..1839), was 1252 | `--m-measure`, derived; her grid starts at 511 |
+| Intro column | **409** wide (was 480), gutter 40 | `--m-intro`, `--m-introgap`; ink reaches 470 against the frame's 470 |
+| Measure | **1326** (x 513..1839), was 1252 | `--m-measure`, derived; the frame's grid starts at 511 |
 | Symbol | ink **166** tall (was 158), each normalised | `--m-sym`, per-symbol viewBox |
 | Row gap | **60** (was 74) | `.marks__rows` gap |
 | Row 1 ink | y 100..267 | 99..265 |
@@ -3783,7 +3907,7 @@ and it means no symbol path has to be resolved against `BASE_URL`, which
 **The Figma file is the source of the artwork now, not the kit.**
 `tools/symbols/kit-v3.mjs` drew the marks from a primitive vocabulary and was
 the source until 2026-12-28, when Urvi reworked all twelve by hand in Figma.
-`tools/symbols/from-figma.mjs` (`npm run symbols:build`) reads her export at
+`tools/symbols/from-figma.mjs` (`npm run symbols:build`) reads the export at
 `art/symbols/landing-marks-v4.svg` and writes **both** `src/symbols.js` and
 `src/symbolInk.js`. kit-v3.mjs is kept for the history in
 [§13.6](#136-v1-to-v2-to-v3); **do not run it**, it would overwrite the new

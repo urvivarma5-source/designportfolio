@@ -29,7 +29,7 @@ export const markFor = (slug) => BY_SLUG.get(slug) ?? BY_SLUG.get(slug.replace(/
  * ONE COPY, ONE COLOUR. The hover changes `color` on the wrapper and the
  * markup inherits it; there is no second copy and no mask. A scribble that
  * drew the colour on over 900ms was built here and taken out again on
- * 2026-12-28, after Urvi found it did not run for her. DESIGN.md §13.12 has
+ * 2026-12-28, after Urvi found it did not run on their machine. DESIGN.md §13.12 has
  * what it was and what it cost, if it is ever wanted back.
  */
 export default function Mark({ sym, className, label, ...rest }) {

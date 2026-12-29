@@ -1,6 +1,6 @@
 // THE FRAMES THE ABOUT PHOTOGRAPHS SIT IN. See DESIGN.md §4.12.
 //
-// Urvi sent a drawing (2026-12-28) of what she wanted: a thick black ring
+// Urvi sent a drawing (2026-12-28) of what was wanted: a thick black ring
 // with two leaves under it and a grey circle inside, grey being the
 // photograph and black the outline. "Not that shape exactly but other
 // simplistic ones." So each frame here is an ornament drawn in one of the
@@ -8,7 +8,7 @@
 // the middle of it.
 //
 // THIS REPLACED src/motifs.js, which clipped each photograph directly to a
-// flower. That had two problems her drawing solves. A deep-lobed rosette cuts
+// flower. That had two problems the drawing solves. A deep-lobed rosette cuts
 // across whatever is in the picture, and on a portrait it took the subject's
 // head off; and the shape was the same colour as the photograph, so it read
 // as a crop rather than as an object on the page. An ornament around a plain
@@ -73,7 +73,7 @@ const petal = (deg, inner, outer, width) => {
 }
 
 export const FRAMES = {
-  // Her drawing: a ring over two leaves.
+  // The drawing: a ring over two leaves.
   lotus: {
     photo: { x: 0.235, y: 0.045, w: 0.53, h: 0.53, clip: 'circle(50%)' },
     parts: [

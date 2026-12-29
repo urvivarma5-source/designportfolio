@@ -36,8 +36,9 @@ library, no state manager.
 
 1. **Never hardcode the base path.** It is `/` today, because the site is on
    the custom domain `www.urvivarma.com`, but it was `/designportfolio/` and
-   could be again. Derive paths from `import.meta.env.BASE_URL`. Four files
-   must agree — see `DESIGN.md` §7.2.
+   could be again. Derive paths from `import.meta.env.BASE_URL`. Three files
+   must agree — see `DESIGN.md` §7.2. (It was four until `src/fonts.js` was
+   deleted on 2026-12-29.)
 2. **Never reference a public asset by absolute path in CSS.** Vite does not
    rewrite `url(/fonts/x.woff2)`, so it 404s under the base path. See §9.4.
 3. **Never measure with `getBoundingClientRect()` anything the particle field
@@ -47,6 +48,12 @@ library, no state manager.
    stalled ticker cannot leave the page blank. See §9.1.
 5. **Never add a colour outside the palette** in §2.1 without adding it as a
    token there first, with a stated role.
+5b. **Never add a fourth typeface, and never set text below 12px off the
+   landing page.** The site has three faces: `--display` (Clash Display,
+   headings, always at `var(--display-wght)`), `--body` (Satoshi) and `--small`
+   (Figtree). No rule may name a family. Any size multiplied by a `k` factor
+   must be written `max(12px, calc(...))`, because `k` drops to 0.62 at narrow
+   widths. See §2.2.
 6. **No dark mode.** The sparkle palette is tuned for a white ground. This is a
    deliberate single-look design.
 7. **When adding a key to `content.js`, save that file before the component that

@@ -82,7 +82,7 @@ export default function Marks() {
           Urvi's frame sets it. It used to be one string left to wrap, and
           that only landed on three lines because the column happened to be
           480 wide; the moment the column narrowed to 409 for the denser
-          grid she asked for (2026-12-28) it broke mid-title as "... |
+          grid Urvi asked for (2026-12-28) it broke mid-title as "... |
           Design / Strategist". The pipes stay in content.js as the
           separator they are, and are not drawn. */}
       <div className="marks__lower">

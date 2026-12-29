@@ -1,7 +1,14 @@
-/* Self Modern is registered from src/fonts.js so its URL picks up Vite's
-   base path — absolute public-asset URLs in CSS are not rewritten by Vite,
-   so an @font-face here would 404 under /designportfolio/. Newsreader stands
-   in until the files are present. */
+/* ONE TYPE SYSTEM, THREE FACES. See the token block below for what they are
+   and what each is for.
+
+   Every face is a webfont loaded from a CDN: Clash Display and Satoshi from
+   Fontshare, Figtree from Google. Nothing is self-hosted, so no @font-face
+   here can 404 under a base path. That matters because Vite does not rewrite
+   absolute public-asset URLs in CSS, which is the trap in §9.4.
+
+   Self Modern used to be the display face, self-hosted and registered from
+   src/fonts.js to dodge exactly that trap. Its files were never added, so it
+   fell back to Newsreader for its whole life. Both are gone; so is fonts.js. */
 
 :root {
   --blue: #001d57;
@@ -60,13 +67,37 @@
      is still the page's own ink, not a new grey */
   --card-ground: rgba(0, 29, 87, 0.035);
 
-  --serif: 'Self Modern', 'Newsreader', Georgia, 'Times New Roman', serif;
+  /* =======================================================================
+     THREE FACES, AND ONLY THREE. Set by Urvi on 2026-12-29: Clash Display
+     for every heading, Satoshi for every body, Figtree for the small
+     things. Every block on the site points its own type tokens at these,
+     so there is one place to change a face and no page can drift.
+
+     It replaces seven faces. The case studies ran on Roboto Serif and
+     Roboto Slab, SMARTER on the same pair, NGMA on Bodoni Moda, the site
+     chrome on Self Modern and Source Sans 3, with Inter underneath all of
+     it. Each was matched to its own Figma export under §11b's fidelity
+     rule, which is now overridden for faces; it still holds for colour.
+
+     WEIGHT IS PART OF THE TOKEN'S CONTRACT. --display is drawn at 500,
+     Medium, and headings set `font-weight: 500` rather than inheriting
+     whatever their old face used (400 on the serifs, 600 and 700 on the
+     slabs). Clash Display is a variable font, so 500 is a real instance,
+     not a synthesised one.
+
+     Figtree is the fallback inside --display and --body for a reason: it
+     is the one face of the three served from Google Fonts, so if Fontshare
+     is slow or blocked the page falls back to something with similar
+     proportions rather than to Times.
+     ======================================================================= */
+  --display: 'Clash Display', 'Figtree', 'Inter', system-ui, sans-serif;
+  --body: 'Satoshi', 'Figtree', 'Inter', system-ui, sans-serif;
+  --small: 'Figtree', 'Inter', system-ui, sans-serif;
+  /* The weight --display is drawn at. A token so a heading cannot be set
+     to one weight here and another there. */
+  --display-wght: 500;
+
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-  /* Source Sans, for the hero's left column and the case studies. Google Fonts
-     renamed Source Sans Pro to Source Sans 3; the old name is kept in the stack
-     for anyone who has it installed locally. */
-  --sans-copy: 'Source Sans 3', 'Source Sans Pro', var(--sans);
-  --deva: 'Mukta', system-ui, sans-serif;
   /* The pixel room's hover labels. A bitmap face was tried here and doubled
      down on the novelty: it made the label read as game UI rather than as a
      designer's portfolio. See DESIGN.md §12.7. */
@@ -85,7 +116,7 @@
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -107,7 +138,7 @@ body {
   min-height: var(--banner-h);
   padding: 10px clamp(20px, 3.4vw, 46px);
   /* BLACK, on Urvi's ask (2026-12-29). `--m-ink` rather than `--accent`,
-     which happens to be the same value today: the bar is black because she
+     which happens to be the same value today: the bar is black because Urvi
      asked for a black bar, not because it follows whatever the accent
      becomes next. */
   background: var(--m-ink);
@@ -128,7 +159,7 @@ body {
 
 .banner__text {
   margin: 0;
-  font-family: var(--sans);
+  font-family: var(--small);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.45;
@@ -204,9 +235,13 @@ body {
   gap: 16px;
 }
 
+/* The "UV" wordmark. It was Mukta 800 — a Devanagari-first family carried
+   for two Latin letters, which made a fourth face on a three-face site. It is
+   the display face now, at the display weight, so the nav mark and the
+   landing's big name are the same letters drawn the same way. */
 .mark {
-  font-family: var(--deva);
-  font-weight: 800;
+  font-family: var(--display);
+  font-weight: var(--display-wght);
   font-size: 21px;
   line-height: 1;
   letter-spacing: 0.12em;
@@ -228,7 +263,8 @@ body {
 }
 
 .nav-links a {
-  font-size: 11px;
+  font-family: var(--small);
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -275,8 +311,8 @@ body {
 }
 
 .eyebrow {
-  font-family: var(--sans-copy);
-  font-size: 11px;
+  font-family: var(--small);
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -296,8 +332,8 @@ body {
 }
 
 .copy h1 {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--display);
+  font-weight: var(--display-wght);
   color: var(--blue);
   font-size: calc(clamp(36px, 4.4vw, 68px) * var(--copy-scale, 1));
   line-height: 1.14;
@@ -315,7 +351,7 @@ body {
 }
 
 .sub {
-  font-family: var(--sans-copy);
+  font-family: var(--body);
   font-size: calc(clamp(13px, 0.88vw, 15px) * var(--copy-scale, 1));
   line-height: 1.6;
   color: var(--muted);
@@ -340,12 +376,12 @@ body {
 }
 
 .pills li {
-  font-family: var(--sans-copy);
+  font-family: var(--small);
   /* 1px dashed accent, rx 3.5 — deliberately NOT the card frame */
   border: 1px dashed var(--accent);
   border-radius: 3.5px;
   padding: 6px 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.01em;
   color: var(--blue);
@@ -372,8 +408,8 @@ body {
 }
 
 .section__title {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--display);
+  font-weight: var(--display-wght);
   font-size: clamp(26px, 3.2vw, 44px);
   line-height: 1.05;
   letter-spacing: -0.012em;
@@ -525,9 +561,9 @@ body {
 
 .ptabs__label {
   display: block;
-  font-family: 'Clash Display', 'Figtree', var(--sans);
+  font-family: var(--display);
   font-size: clamp(17px, 1.6vw, 22px);
-  font-weight: 600;
+  font-weight: var(--display-wght);
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
@@ -535,7 +571,7 @@ body {
 .ptabs__sub {
   display: block;
   margin-top: 3px;
-  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-family: var(--small);
   font-size: clamp(12px, 1vw, 13.5px);
   font-weight: 400;
   line-height: 1.35;
@@ -578,7 +614,8 @@ body {
 .project__back {
   display: inline-block;
   margin-bottom: clamp(22px, 4vh, 44px);
-  font-size: 11px;
+  font-family: var(--small);
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -594,8 +631,8 @@ body {
 }
 
 .project__title {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--display);
+  font-weight: var(--display-wght);
   font-size: clamp(38px, 5.6vw, 84px);
   line-height: 1.06;
   letter-spacing: -0.012em;
@@ -628,8 +665,8 @@ body {
 }
 
 .cursor__label {
-  font-family: var(--sans);
-  font-size: 10px;
+  font-family: var(--small);
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -675,7 +712,7 @@ body {
 
 /* The tabs sit directly over the cards, so they take the same face. */
 .work-tab {
-  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-family: var(--small);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -774,7 +811,7 @@ body {
   align-items: center;
   justify-content: center;
   /* SQUARE, on Urvi's ask (2026-12-28). It was 7 / 9, the reference's
-     portrait cover; she asked for the cards to be more square. */
+     portrait cover; Urvi asked for the cards to be more square. */
   aspect-ratio: 1 / 1;
   /* NOTHING IS DRAWN AROUND THE COVER AT ALL. It is the same grey as the
      page, so the grid is marks on the ground, and the only line on a card
@@ -864,14 +901,14 @@ body {
 /* On the cover rather than in the meta, so the title line is identical on
    every card whether or not the study is written. */
 .wcard__soon {
-  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-family: var(--small);
   position: absolute;
   left: 12px;
   bottom: 12px;
   padding: 5px 10px;
   border-radius: 999px;
   background: rgba(0, 29, 87, 0.07);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--muted);
 }
@@ -913,7 +950,7 @@ body {
    stays on the headings and the name; nothing here is a heading. */
 .wcard__title {
   margin: 0;
-  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-family: var(--body);
   font-size: clamp(13px, 0.95vw, 15px);
   font-weight: 600;
   line-height: 1.3;
@@ -940,8 +977,8 @@ body {
    a short fixed thing the title flows around. */
 .wcard__cat {
   flex: none;
-  font-family: 'Satoshi', 'Figtree', var(--sans);
-  font-size: clamp(11px, 0.78vw, 12.5px);
+  font-family: var(--small);
+  font-size: clamp(12px, 0.78vw, 12.5px);
   font-weight: 500;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -950,8 +987,8 @@ body {
 
 .wcard__sub {
   margin: 3px 0 0;
-  font-family: 'Satoshi', 'Figtree', var(--sans);
-  font-size: clamp(11px, 0.78vw, 12.5px);
+  font-family: var(--small);
+  font-size: clamp(12px, 0.78vw, 12.5px);
   line-height: 1.35;
   color: var(--muted);
 }
@@ -1102,7 +1139,8 @@ body {
    This block is deliberately walled off from the rest of the site. DESIGN.md
    §11b's fidelity rule keeps the Figma artwork's own palette, so the tokens
    below are local to `.cs` and are the ONLY place those colours appear. The
-   one substitution is the serif: the artwork's is replaced by --serif.
+   one substitution is the type: the artwork's faces are replaced by the
+   site's three (DESIGN.md §2.2). Its colours and its sizes are kept.
 
    Sizes are the artwork's point sizes scaled by --cs-k (the case-study frame
    is 1539pt of content; this page is 1180px), so the whole page can be
@@ -1119,12 +1157,15 @@ body {
   --cs-track: #d8dbd7;
   --cs-line: #e8eae9;
 
-  /* The artwork's own two faces. The serif is Roboto Serif, not the site's
-     --serif: the Figma export names it, and it is on Google Fonts, so the case
-     study uses the real thing rather than a stand-in. Nothing here depends on
-     Self Modern. See DESIGN.md §11b. */
-  --cs-serif: 'Roboto Serif', Georgia, 'Times New Roman', serif;
-  --cs-slab: 'Roboto Slab', 'Roboto Serif', Georgia, serif;
+  /* These were the artwork's own two faces, Roboto Serif and Roboto Slab,
+     named by the Figma export and set as the real thing under §11b's
+     fidelity rule. That rule now covers COLOUR ONLY: Urvi set one type
+     system across the whole site on 2026-12-29, so every page's headings
+     are Clash Display and every body is Satoshi. The block tokens stay,
+     because the rest of this block's sizes and tracking are still the
+     export's and still read against these names. */
+  --cs-display: var(--display);
+  --cs-body: var(--body);
 
   /* The artwork's frame is 1500pt of content; this page is 1180px wide, so
      1180/1500 converts one to the other. Every size below is the artwork's own
@@ -1145,12 +1186,12 @@ body {
 
   max-width: 1180px;
   margin: clamp(30px, 5vh, 64px) auto 0;
-  font-family: var(--sans-copy);
+  font-family: var(--body);
   /* The artwork's body setting: Source Sans 24/30 with 0.05em tracking. The
      line-height is a ratio so it scales with --cs-k; the tracking is relative
      already. Both are the export's own values — the block read noticeably
      looser and tighter-tracked than the artwork without them. */
-  font-size: calc(24px * var(--cs-k));
+  font-size: max(12px, calc(24px * var(--cs-k)));
   line-height: 1.25;
   letter-spacing: 0.05em;
   color: var(--cs-green);
@@ -1218,8 +1259,10 @@ body {
   box-shadow: var(--cs-shadow);
 }
 
-/* The 0.05em tracking on .cs is the artwork's Source Sans setting; its serif
-   is set solid. Every serif element in the block therefore resets it. */
+/* The 0.05em tracking on .cs is the artwork's body setting; its headings are
+   set solid. Every heading in the block therefore resets it. The list is long
+   because the tracking is on the block root, so anything that is not body
+   copy has to opt out. */
 .cs-h1,
 .cs-h2,
 .cs-caps,
@@ -1244,27 +1287,27 @@ body {
 
 /* ---------- shared type ---------- */
 .cs-h1 {
-  font-family: var(--cs-serif);
-  font-weight: 700;
-  font-size: calc(48px * var(--cs-k));
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(48px * var(--cs-k)));
   line-height: 1.12;
   letter-spacing: -0.005em;
   color: var(--cs-green);
 }
 
 .cs-h2 {
-  font-family: var(--cs-serif);
-  font-weight: 700;
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
   font-style: italic;
-  font-size: calc(28px * var(--cs-k));
+  font-size: max(12px, calc(28px * var(--cs-k)));
   line-height: 1.25;
   color: var(--cs-dark);
 }
 
 .cs-num {
-  font-family: var(--cs-slab);
-  font-weight: 700;
-  font-size: calc(20px * var(--cs-k));
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(20px * var(--cs-k)));
   line-height: 1.4;
   color: var(--cs-coral);
   /* 14px, not 6px: the artwork puts 18px of clear space between the label's
@@ -1296,9 +1339,9 @@ body {
 }
 
 .cs-caps {
-  font-family: var(--cs-serif);
-  font-weight: 700;
-  font-size: calc(24px * var(--cs-k));
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(24px * var(--cs-k)));
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--cs-dark);
@@ -1322,8 +1365,8 @@ body {
   border-radius: 50%;
   background: var(--cs-coral);
   color: #fff;
-  font-size: calc(20px * var(--cs-k));
-  font-weight: 600;
+  font-size: max(12px, calc(20px * var(--cs-k)));
+  font-weight: var(--display-wght);
   line-height: 1;
   letter-spacing: normal;
 }
@@ -1358,11 +1401,11 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: calc(24px * var(--cs-k));
-  font-family: var(--cs-serif);
-  font-weight: 700;
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
   /* 24pt, not the artwork's 28pt. These cards are narrower than the export's,
      so at 28pt the title crowded the card and dwarfed the panels inside it. */
-  font-size: calc(24px * var(--cs-k));
+  font-size: max(12px, calc(24px * var(--cs-k)));
   line-height: 1.2;
   color: var(--cs-dark);
   margin-bottom: 16px;
@@ -1422,7 +1465,7 @@ body {
 
 .cs-hero__sub {
   margin-top: 22px;
-  font-size: calc(32px * var(--cs-k));
+  font-size: max(12px, calc(32px * var(--cs-k)));
   line-height: 1.42;
   color: var(--cs-dark);
 }
@@ -1460,9 +1503,9 @@ body {
 }
 
 .cs-stat__value {
-  font-family: var(--cs-serif);
-  font-weight: 700;
-  font-size: calc(42px * var(--cs-k));
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(42px * var(--cs-k)));
   line-height: 1;
   color: var(--cs-dark);
 }
@@ -1502,9 +1545,9 @@ body {
 }
 
 .cs-meta__title {
-  font-family: var(--cs-serif);
-  font-weight: 700;
-  font-size: calc(28px * var(--cs-k));
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(28px * var(--cs-k)));
   color: var(--cs-dark);
 }
 
@@ -1541,12 +1584,12 @@ body {
 }
 
 .cs-prob__title {
-  font-family: var(--cs-serif);
+  font-family: var(--cs-display);
   /* 28pt at 600, from the export. Its 25pt leading is a single-line setting —
      the artwork's 464pt cards never wrap a title. Ours can at small widths, so
      the leading is opened just enough that two lines cannot collide. */
-  font-weight: 600;
-  font-size: calc(28px * var(--cs-k));
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(28px * var(--cs-k)));
   line-height: 1.1;
   color: var(--cs-dark);
 }
@@ -1587,9 +1630,9 @@ body {
 }
 
 .cs-dept__title {
-  font-family: var(--cs-serif);
-  font-weight: 700;
-  font-size: calc(28px * var(--cs-k));
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(28px * var(--cs-k)));
   color: var(--cs-dark);
   text-align: center;
 }
@@ -1619,7 +1662,7 @@ body {
   padding: 5px 12px;
   border: 1px solid #cfd9dc;
   border-radius: 5px;
-  font-size: calc(24px * var(--cs-k));
+  font-size: max(12px, calc(24px * var(--cs-k)));
   color: var(--cs-dark);
   white-space: nowrap;
 }
@@ -1637,7 +1680,7 @@ body {
 .cs-issues li {
   position: relative;
   padding-left: 22px;
-  font-size: calc(22px * var(--cs-k));
+  font-size: max(12px, calc(22px * var(--cs-k)));
   color: var(--cs-dark);
 }
 
@@ -1661,26 +1704,39 @@ body {
 }
 
 .cs-quote {
-  font-family: var(--cs-serif);
-  font-weight: 700;
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
   font-style: italic;
-  font-size: calc(28px * var(--cs-k));
+  font-size: max(12px, calc(28px * var(--cs-k)));
   line-height: 1.35;
   color: var(--cs-dark);
 }
 
 .cs-pull__lead {
-  font-family: var(--cs-serif);
-  font-weight: 700;
-  font-size: calc(28px * var(--cs-k));
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(28px * var(--cs-k)));
   line-height: 1.35;
   color: var(--cs-dark);
   margin-top: 10px;
 }
 
+/* The one display element that is NOT at --display-wght, on purpose: it is
+   the lighter twin of .cs-quote and at 500 it would be the same thing. 400 is
+   a real instance of the variable font, not a synthesised light. */
 .cs-quote--light {
   font-weight: 400;
   margin-top: 18px;
+}
+
+/* A <b> or <strong> inside a heading inherits the display face and would take
+   the browser's own bold, which is the one way a heading can leave
+   --display-wght without any rule saying so. The heading is already the
+   emphasis, so the nested tag carries no extra weight. */
+:is(h1, h2, h3, h4, .cs-h1, .cs-h2, .g-h1, .sm-h1, .n-h1, .cs-quote,
+    .about__title, .about__heading, .section__title, .project__title)
+  :is(b, strong) {
+  font-weight: inherit;
 }
 
 /* ---------- 02 research approach ---------- */
@@ -1713,21 +1769,21 @@ body {
 }
 
 .cs-week__label {
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
   font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--cs-dark);
 }
 
 .cs-week__title {
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
   font-weight: 600;
   color: var(--cs-dark);
   margin-top: 4px;
 }
 
 .cs-week__count {
-  font-size: calc(48px * var(--cs-k));
+  font-size: max(12px, calc(48px * var(--cs-k)));
   font-weight: 700;
   line-height: 1;
   color: var(--cs-dark);
@@ -1735,7 +1791,7 @@ body {
 }
 
 .cs-week__unit {
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
   font-weight: 600;
   color: var(--cs-dark);
   margin-top: 6px;
@@ -1756,13 +1812,13 @@ body {
 }
 
 .cs-method__title {
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
   font-weight: 700;
   color: var(--cs-dark);
 }
 
 .cs-method__text {
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
   color: var(--cs-dark);
   margin-top: 1.4em;
 }
@@ -1791,13 +1847,13 @@ body {
   border-radius: 50%;
   background: var(--cs-teal);
   color: #fff;
-  font-size: calc(28px * var(--cs-k));
+  font-size: max(12px, calc(28px * var(--cs-k)));
   font-weight: 600;
   line-height: 1;
 }
 
 .cs-step__stage {
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--cs-dark);
@@ -1810,13 +1866,13 @@ body {
 }
 
 .cs-step__artifact {
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
   font-weight: 700;
   color: var(--cs-coral);
 }
 
 .cs-step__text {
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
   color: var(--cs-dark);
   margin-top: 1.2em;
 }
@@ -1840,7 +1896,7 @@ body {
 }
 
 .cs-time__label {
-  font-size: calc(24px * var(--cs-k));
+  font-size: max(12px, calc(24px * var(--cs-k)));
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--cs-green);
@@ -1870,7 +1926,7 @@ body {
 
 .cs-time__value {
   position: relative;
-  font-size: calc(24px * var(--cs-k));
+  font-size: max(12px, calc(24px * var(--cs-k)));
   font-weight: 700;
   color: var(--cs-dark);
   /* "2-3 min" is one token to the reader; the narrow single-column layout
@@ -1880,7 +1936,7 @@ body {
 
 .cs-time__note {
   position: relative;
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
   color: var(--cs-dark);
 }
 
@@ -1915,12 +1971,12 @@ body {
 }
 
 .cs-translate__title {
-  font-size: calc(24px * var(--cs-k));
+  font-size: max(12px, calc(24px * var(--cs-k)));
   font-weight: 700;
 }
 
 .cs-translate__box .cs-translate__note {
-  font-size: calc(24px * var(--cs-k));
+  font-size: max(12px, calc(24px * var(--cs-k)));
   color: rgba(255, 255, 255, 0.92);
 }
 
@@ -1935,13 +1991,13 @@ body {
 }
 
 .cs-translate__linkTitle {
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
   font-weight: 700;
   letter-spacing: 0.06em;
 }
 
 .cs-translate__note {
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
 }
 
 /* ---------- 07 core design principles ---------- */
@@ -1962,14 +2018,14 @@ body {
 }
 
 .cs-panel__label {
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
   font-weight: 700;
   color: var(--cs-dark);
   margin-bottom: 0.9em;
 }
 
 .cs-panel__text {
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
   color: var(--cs-dark);
 }
 
@@ -1988,14 +2044,14 @@ body {
 }
 
 .cs-trans__title {
-  font-family: var(--cs-serif);
-  font-weight: 700;
-  font-size: calc(18px * var(--cs-k));
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(18px * var(--cs-k)));
   color: var(--cs-dark);
 }
 
 .cs-trans__note {
-  font-size: calc(16px * var(--cs-k));
+  font-size: max(12px, calc(16px * var(--cs-k)));
   color: var(--cs-dark);
   margin-top: 2px;
 }
@@ -2008,7 +2064,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  font-size: calc(16px * var(--cs-k));
+  font-size: max(12px, calc(16px * var(--cs-k)));
 }
 
 .cs-mock--paper {
@@ -2027,13 +2083,13 @@ body {
 }
 
 .cs-mock__big {
-  font-size: calc(24px * var(--cs-k));
+  font-size: max(12px, calc(24px * var(--cs-k)));
   font-weight: 700;
   color: var(--cs-dark);
 }
 
 .cs-mock__big--sm {
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
 }
 
 .cs-mock__warn {
@@ -2043,7 +2099,7 @@ body {
 
 .cs-mock__warn--strong {
   font-weight: 700;
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
 }
 
 /* status tracking */
@@ -2138,7 +2194,7 @@ body {
 
 .cs-legend b {
   background: none;
-  font-size: calc(20px * var(--cs-k));
+  font-size: max(12px, calc(20px * var(--cs-k)));
 }
 
 /* appointment scheduling */
@@ -2150,7 +2206,7 @@ body {
 }
 
 .cs-slots th {
-  font-size: calc(16px * var(--cs-k));
+  font-size: max(12px, calc(16px * var(--cs-k)));
   font-weight: 700;
   letter-spacing: 0.06em;
   text-align: left;
@@ -2160,7 +2216,7 @@ body {
 .cs-slots td {
   background: #d1fae5;
   color: #166534;
-  font-size: calc(12px * var(--cs-k));
+  font-size: max(12px, calc(12px * var(--cs-k)));
   padding: 4px 8px;
   text-align: left;
 }
@@ -2207,7 +2263,7 @@ body {
 }
 
 .cs-record__synced {
-  font-size: calc(14px * var(--cs-k));
+  font-size: max(12px, calc(14px * var(--cs-k)));
   padding: 3px 8px;
   border-radius: 10px;
   background: #d1fae5;
@@ -2248,7 +2304,7 @@ body {
 .cs-tag {
   padding: 5px 10px;
   border-radius: 5px;
-  font-size: calc(24px * var(--cs-k));
+  font-size: max(12px, calc(24px * var(--cs-k)));
 }
 
 .cs-tag[data-tone='blue'],
@@ -2269,7 +2325,7 @@ body {
 }
 
 .cs-unified__head {
-  font-size: calc(18px * var(--cs-k));
+  font-size: max(12px, calc(18px * var(--cs-k)));
   padding: 5px 8px;
   border-radius: 4px;
   background: #d1fae5;
@@ -2286,12 +2342,12 @@ body {
 .cs-unified__cols > div {
   padding: 6px;
   border-radius: 4px;
-  font-size: calc(14px * var(--cs-k));
+  font-size: max(12px, calc(14px * var(--cs-k)));
 }
 
 .cs-unified__name {
   font-weight: 700;
-  font-size: calc(18px * var(--cs-k));
+  font-size: max(12px, calc(18px * var(--cs-k)));
 }
 
 /* queue management */
@@ -2303,7 +2359,7 @@ body {
 .cs-queue__now {
   display: flex;
   align-items: center;
-  font-size: calc(14px * var(--cs-k));
+  font-size: max(12px, calc(14px * var(--cs-k)));
   gap: 6px;
   padding: 4px 8px;
   border-radius: 4px;
@@ -2324,7 +2380,9 @@ body {
   border-radius: 3px;
   background: #f4f6f5;
   color: var(--cs-dark);
-  font-size: calc(10px * var(--cs-k));
+  /* The 12px floor (§2.3). The artwork set this row at 10pt, which lands at
+     7.9px through --cs-k; the floor wins. */
+  font-size: max(12px, calc(10px * var(--cs-k)));
   text-align: left;
 }
 
@@ -2348,7 +2406,7 @@ body {
 }
 
 .cs-compare__head {
-  font-size: calc(24px * var(--cs-k));
+  font-size: max(12px, calc(24px * var(--cs-k)));
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2364,9 +2422,9 @@ body {
 }
 
 .cs-compare__value {
-  font-family: var(--cs-serif);
-  font-weight: 700;
-  font-size: calc(36px * var(--cs-k));
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(36px * var(--cs-k)));
   line-height: 1.2;
   color: var(--cs-dark);
 }
@@ -2398,9 +2456,9 @@ body {
 }
 
 .cs-figure__value {
-  font-family: var(--cs-serif);
-  font-weight: 700;
-  font-size: calc(40px * var(--cs-k));
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(40px * var(--cs-k)));
   line-height: 1.1;
   color: var(--cs-deep);
 }
@@ -2427,15 +2485,15 @@ body {
 
 .cs-headline__value {
   flex: none;
-  font-family: var(--cs-serif);
-  font-weight: 700;
-  font-size: calc(60px * var(--cs-k));
+  font-family: var(--cs-display);
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(60px * var(--cs-k)));
   line-height: 1;
   color: var(--cs-deep);
 }
 
 .cs-headline__title {
-  font-size: calc(32px * var(--cs-k));
+  font-size: max(12px, calc(32px * var(--cs-k)));
   font-weight: 700;
   color: var(--cs-dark);
 }
@@ -2475,7 +2533,7 @@ body {
 .cs-headline__bar em {
   margin-left: auto;
   font-style: normal;
-  font-size: calc(16px * var(--cs-k));
+  font-size: max(12px, calc(16px * var(--cs-k)));
   color: var(--cs-dark);
 }
 
@@ -2615,9 +2673,11 @@ body {
    block; `.cs` above stays TCTD's alone.
 
    §11b's fidelity rule again: the artwork's palette is kept and lives here as
-   block-scoped tokens, and the faces are the export's own — Roboto Slab Bold
-   for every heading, Source Sans for everything else. Nothing here uses
-   --serif or the site palette.
+   block-scoped tokens. The faces are NOT the export's any more: the export
+   set Roboto Slab Bold for every heading and Source Sans for everything
+   else, and since 2026-12-29 the whole site runs on three faces, so this
+   block points --g-display at the site's display face. The colours are
+   still the export's. Nothing here uses the site palette.
 
    Sizes are the artwork's point sizes times --g-k. The Guide frame carries
    1498pt of content against this page's 1180px, which is where 0.7877 comes
@@ -2632,7 +2692,8 @@ body {
   --g-green: #2d6a4f; /* every dashed frame, and the connector arrows */
   --g-band: #f5f8ff; /* the tint strip behind a row of text */
 
-  --g-slab: 'Roboto Slab', Georgia, 'Times New Roman', serif;
+  /* Was Roboto Slab, the export's face. See the note on --cs-display. */
+  --g-display: var(--display);
 
   --g-k: 0.7877; /* 1180 / 1498 — see the note above */
   --g-bleed: calc(26px * var(--g-k)); /* how far a band runs past its row */
@@ -2647,9 +2708,9 @@ body {
 
   max-width: 1180px;
   margin: clamp(30px, 5vh, 64px) auto 0;
-  font-family: var(--sans-copy);
+  font-family: var(--body);
   /* The artwork's body setting: Source Sans 24/32. */
-  font-size: calc(24px * var(--g-k));
+  font-size: max(12px, calc(24px * var(--g-k)));
   line-height: 1.34;
   color: var(--g-coral);
 }
@@ -2759,8 +2820,8 @@ body {
 .g-meta__title,
 .g-finding__head,
 .g-outro {
-  font-family: var(--g-slab);
-  font-weight: 700;
+  font-family: var(--g-display);
+  font-weight: var(--display-wght);
   color: var(--g-navy);
   line-height: 1.16;
   margin: 0;
@@ -2768,16 +2829,19 @@ body {
 
 .g-h1 {
   color: var(--g-slate);
-  font-size: calc(40px * var(--g-k));
-  font-weight: 400;
+  font-size: max(12px, calc(40px * var(--g-k)));
+  font-weight: var(--display-wght);
 }
 
+/* The export set the lead-in bolder than the rest of the h1. The h1 is
+   --display-wght now and a second weight inside one line reads as a mistake
+   rather than as emphasis, so the <b> just inherits. */
 .g-h1 b {
-  font-weight: 700;
+  font-weight: inherit;
 }
 
 .g-display {
-  font-size: calc(48px * var(--g-k));
+  font-size: max(12px, calc(48px * var(--g-k)));
   display: grid;
   justify-items: center;
   text-align: center;
@@ -2785,28 +2849,28 @@ body {
 }
 
 .g-kicker {
-  font-size: calc(26px * var(--g-k));
+  font-size: max(12px, calc(26px * var(--g-k)));
 }
 
 .g-kicker--lg {
-  font-size: calc(28px * var(--g-k));
+  font-size: max(12px, calc(28px * var(--g-k)));
 }
 
 .g-kicker--xl {
-  font-size: calc(32px * var(--g-k));
+  font-size: max(12px, calc(32px * var(--g-k)));
 }
 
 .g-card__title {
-  font-size: calc(24px * var(--g-k));
+  font-size: max(12px, calc(24px * var(--g-k)));
 }
 
 .g-small {
-  font-size: calc(18px * var(--g-k));
+  font-size: max(12px, calc(18px * var(--g-k)));
   line-height: 1.28;
 }
 
 .g-quote {
-  font-size: calc(22px * var(--g-k));
+  font-size: max(12px, calc(22px * var(--g-k)));
   line-height: 1.3;
 }
 
@@ -2875,7 +2939,7 @@ body {
 }
 
 .g-hero__sub {
-  font-size: calc(32px * var(--g-k));
+  font-size: max(12px, calc(32px * var(--g-k)));
   line-height: 1.36;
   margin: calc(26px * var(--g-k)) calc(-35px * var(--g-k)) 0;
   padding: calc(14px * var(--g-k)) calc(35px * var(--g-k)) calc(30px * var(--g-k));
@@ -2907,7 +2971,7 @@ body {
 }
 
 .g-meta__title {
-  font-size: calc(28px * var(--g-k));
+  font-size: max(12px, calc(28px * var(--g-k)));
 }
 
 .g-meta__note {
@@ -2968,7 +3032,7 @@ body {
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
-  font-size: calc(22px * var(--g-k));
+  font-size: max(12px, calc(22px * var(--g-k)));
   text-align: center;
 }
 
@@ -2988,16 +3052,16 @@ body {
 }
 
 .g-table thead th {
-  font-family: var(--g-slab);
-  font-weight: 700;
+  font-family: var(--g-display);
+  font-weight: var(--display-wght);
   color: var(--g-navy);
-  font-size: calc(24px * var(--g-k));
+  font-size: max(12px, calc(24px * var(--g-k)));
   vertical-align: bottom;
 }
 
 .g-table tbody th {
-  font-family: var(--g-slab);
-  font-weight: 700;
+  font-family: var(--g-display);
+  font-weight: var(--display-wght);
   color: var(--g-coral);
   text-align: left;
   padding-left: calc(8px * var(--g-k));
@@ -3047,7 +3111,7 @@ body {
   border-radius: var(--g-radius);
   aspect-ratio: 840 / 658;
   padding: calc(58px * var(--g-k)) calc(20px * var(--g-k));
-  font-size: calc(18px * var(--g-k));
+  font-size: max(12px, calc(18px * var(--g-k)));
   color: var(--g-navy);
 }
 
@@ -3094,7 +3158,7 @@ body {
   text-align: center;
   width: max-content;
   max-width: calc(120px * var(--g-k));
-  font-size: calc(14px * var(--g-k));
+  font-size: max(12px, calc(14px * var(--g-k)));
   line-height: 1.15;
 }
 
@@ -3107,9 +3171,9 @@ body {
 
 .g-map__axis {
   display: block;
-  font-family: var(--g-slab);
-  font-weight: 700;
-  font-size: calc(24px * var(--g-k));
+  font-family: var(--g-display);
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(24px * var(--g-k)));
 }
 
 .g-map p {
@@ -3165,7 +3229,7 @@ body {
   gap: calc(8px * var(--g-k));
   justify-items: center;
   width: calc(180px * var(--g-k));
-  font-size: calc(24px * var(--g-k));
+  font-size: max(12px, calc(24px * var(--g-k)));
 }
 
 .g-bullets {
@@ -3215,7 +3279,7 @@ body {
   display: flex;
   align-items: center;
   gap: calc(18px * var(--g-k));
-  font-size: calc(28px * var(--g-k));
+  font-size: max(12px, calc(28px * var(--g-k)));
   margin-bottom: calc(12px * var(--g-k));
 }
 
@@ -3248,7 +3312,7 @@ body {
 
 /* ---------- the five sprint phases --------------------------------------- */
 .g-phase__title {
-  font-size: calc(48px * var(--g-k));
+  font-size: max(12px, calc(48px * var(--g-k)));
   margin-bottom: calc(22px * var(--g-k));
 }
 
@@ -3327,7 +3391,7 @@ body {
   display: flex;
   align-items: baseline;
   gap: calc(8px * var(--g-k));
-  font-size: calc(20px * var(--g-k));
+  font-size: max(12px, calc(20px * var(--g-k)));
   color: var(--g-navy);
   margin: 0;
 }
@@ -3380,7 +3444,7 @@ body {
 .g-outro {
   margin: clamp(56px, 8vw, 116px) 0 0;
   text-align: center;
-  font-size: calc(30px * var(--g-k));
+  font-size: max(12px, calc(30px * var(--g-k)));
 }
 
 /* ---------- responsive --------------------------------------------------- */
@@ -3491,10 +3555,10 @@ body {
 }
 
 .g-rally {
-  font-family: var(--g-slab);
-  font-weight: 700;
+  font-family: var(--g-display);
+  font-weight: var(--display-wght);
   color: var(--g-navy);
-  font-size: calc(36px * var(--g-k));
+  font-size: max(12px, calc(36px * var(--g-k)));
   line-height: 1.16;
   margin: 0 0 calc(20px * var(--g-k));
 }
@@ -3542,10 +3606,10 @@ body {
 }
 
 .g-tl__label {
-  font-family: var(--g-slab);
-  font-weight: 700;
+  font-family: var(--g-display);
+  font-weight: var(--display-wght);
   color: var(--g-navy);
-  font-size: calc(26px * var(--g-k));
+  font-size: max(12px, calc(26px * var(--g-k)));
   text-align: center;
   margin: 0 0 calc(14px * var(--g-k));
 }
@@ -3567,15 +3631,15 @@ body {
 
 .g-tl__step {
   min-width: 0;
-  font-size: calc(15px * var(--g-k));
+  font-size: max(12px, calc(15px * var(--g-k)));
   line-height: 1.3;
 }
 
 .g-tl__head {
-  font-family: var(--g-slab);
-  font-weight: 700;
+  font-family: var(--g-display);
+  font-weight: var(--display-wght);
   color: var(--g-navy);
-  font-size: calc(24px * var(--g-k));
+  font-size: max(12px, calc(24px * var(--g-k)));
   margin: 0 0 calc(14px * var(--g-k));
   min-height: 1.2em;
 }
@@ -3618,10 +3682,10 @@ body {
 }
 
 .g-tl__sprint {
-  font-family: var(--g-slab);
-  font-weight: 700;
+  font-family: var(--g-display);
+  font-weight: var(--display-wght);
   color: var(--g-navy);
-  font-size: calc(22px * var(--g-k));
+  font-size: max(12px, calc(22px * var(--g-k)));
   margin: 0 0 calc(10px * var(--g-k));
 }
 
@@ -3765,7 +3829,7 @@ body {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: calc(18px * var(--g-k));
+  font-size: max(12px, calc(18px * var(--g-k)));
   font-style: italic;
   color: #000;
   justify-self: end;
@@ -3797,10 +3861,10 @@ body {
 
 /* "Updated <feature>" — the first word is coral and underlined in the export. */
 .g-updated {
-  font-family: var(--g-slab);
-  font-weight: 700;
+  font-family: var(--g-display);
+  font-weight: var(--display-wght);
   color: var(--g-navy);
-  font-size: calc(32px * var(--g-k));
+  font-size: max(12px, calc(32px * var(--g-k)));
   margin: calc(54px * var(--g-k)) 0 calc(30px * var(--g-k));
 }
 
@@ -3866,7 +3930,7 @@ body {
 }
 
 .g-feat__mark {
-  font-size: calc(100px * var(--g-k));
+  font-size: max(12px, calc(100px * var(--g-k)));
   line-height: 1;
   margin: 0;
 }
@@ -3897,10 +3961,10 @@ body {
 }
 
 .g-proto__title {
-  font-family: var(--g-slab);
-  font-weight: 700;
+  font-family: var(--g-display);
+  font-weight: var(--display-wght);
   color: var(--g-navy);
-  font-size: calc(28px * var(--g-k));
+  font-size: max(12px, calc(28px * var(--g-k)));
 }
 
 .g-proto__cta {
@@ -3908,7 +3972,7 @@ body {
 }
 
 .g-proto__todo {
-  font-size: calc(18px * var(--g-k));
+  font-size: max(12px, calc(18px * var(--g-k)));
   color: var(--g-green);
   border: var(--g-dash);
   border-radius: 999px;
@@ -3936,7 +4000,7 @@ body {
   border: var(--g-dash);
   border-radius: var(--g-radius);
   color: var(--g-green);
-  font-size: calc(20px * var(--g-k));
+  font-size: max(12px, calc(20px * var(--g-k)));
 }
 
 .g-numbered {
@@ -4005,16 +4069,14 @@ body {
   --n-orange: #ff6a35;
   --n-rose: #f45b6a;
 
-  /* Both of the artwork's faces are commercial and not installed, so both are
-     stand-ins, picked by rendering the export beside the candidates rather
-     than by name (§11d):
-       Quiche Display -> Bodoni Moda. The export's hairlines are very thin and
-         its bowls perfectly circular; Prata, the first pick, was noticeably
-         heavier and more bracketed.
-       Articulat CF  -> Figtree. A wide geometric grotesque; Inter, the first
-         pick, is narrower and more neutral. */
-  --n-display: 'Bodoni Moda', 'Newsreader', Georgia, serif;
-  --n-body: 'Figtree', 'Inter', system-ui, sans-serif;
+  /* The artwork's own faces are commercial and were never installed, so this
+     block always ran on stand-ins. They used to be picked per page by
+     rendering the export beside the candidates (§11d): Quiche Display stood
+     in as Bodoni Moda, Articulat CF as Figtree. Since 2026-12-29 the site has
+     one type system, so both now point at it. Of the two old picks, Figtree
+     survives as the site's small face. */
+  --n-display: var(--display);
+  --n-body: var(--body);
 
   --n-gap: clamp(56px, 8vw, 128px);
 
@@ -4038,7 +4100,7 @@ body {
 .n-h1,
 .n-h2 {
   font-family: var(--n-display);
-  font-weight: 400;
+  font-weight: var(--display-wght);
   color: var(--n-navy);
   line-height: 1.1;
   margin: 0;
@@ -4264,7 +4326,8 @@ body {
 .n-swatch__hex {
   display: block;
   margin-top: 6px;
-  font-size: clamp(11px, 0.85vw, 12px);
+  font-family: var(--small);
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -4301,7 +4364,7 @@ body {
    ABOUT — `.about`
    ---------------------------------------------------------------------------
    The site's own page, not a case study, so it takes the **site** palette and
-   faces: `--accent` for the headings, `--ink` for the prose, `--serif` for
+   faces: `--accent` for the headings, `--ink` for the prose, `--display` for
    display. The Figma export sets its headings in its own crimson; adopting
    that would have put a second near-magenta in the palette for one page, which
    §0.3 forbids without a reason.
@@ -4324,15 +4387,15 @@ body:has(.about) {
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 clamp(20px, 5vw, 64px) clamp(64px, 10vh, 140px);
-  font-family: var(--sans-copy);
+  font-family: var(--body);
   font-size: clamp(15px, 1.15vw, 17px);
   line-height: 1.62;
   color: var(--ink);
 }
 
 .about__title {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--display);
+  font-weight: var(--display-wght);
   font-size: clamp(34px, 5vw, 60px);
   line-height: 1.1;
   color: var(--ink);
@@ -4358,8 +4421,8 @@ body:has(.about) {
 }
 
 .about__heading {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--display);
+  font-weight: var(--display-wght);
   font-size: clamp(24px, 2.6vw, 36px);
   line-height: 1.15;
   color: var(--accent);
@@ -4459,11 +4522,13 @@ body:has(.about) {
   --sm-band: #f4f5f6;
   --sm-sheet: #fcfcfc;
 
-  --sm-serif: 'Roboto Serif', Georgia, 'Times New Roman', serif;
+  --sm-display: var(--display);
   /* The section label's face, the same slab TCTD's `.cs-num` uses. It was
      referenced by `.sm-label` but never defined, so every section label had
      been falling back to the block's sans. */
-  --sm-slab: 'Roboto Slab', 'Roboto Serif', Georgia, serif;
+  /* The SMARTER labels are small type, so they take --small, not the
+     display face. */
+  --sm-small: var(--small);
 
   /* TCTD's own scale: 1500pt of artwork content against this page's 1180px.
      Change the max-width and this must change with it. See §4.9. */
@@ -4482,9 +4547,9 @@ body:has(.about) {
 
   max-width: 1180px;
   margin: clamp(30px, 5vh, 64px) auto 0;
-  font-family: var(--sans-copy);
+  font-family: var(--body);
   /* TCTD's body setting: Source Sans 24/30, tracked. Both inherit. */
-  font-size: calc(24px * var(--sm-k));
+  font-size: max(12px, calc(24px * var(--sm-k)));
   line-height: 1.25;
   letter-spacing: 0.05em;
   color: var(--sm-dark);
@@ -4498,7 +4563,8 @@ body:has(.about) {
 .sm-stat__v,
 .sm-pull,
 .sm-meta__title {
-  font-family: var(--sm-serif);
+  font-family: var(--sm-display);
+  font-weight: var(--display-wght);
   letter-spacing: normal;
 }
 
@@ -4542,8 +4608,8 @@ body:has(.about) {
 }
 
 .sm-h1 {
-  font-weight: 700;
-  font-size: calc(46px * var(--sm-k));
+  font-weight: var(--display-wght);
+  font-size: max(12px, calc(46px * var(--sm-k)));
   line-height: 1.12;
   color: var(--sm-dark);
   margin: 0;
@@ -4555,7 +4621,7 @@ body:has(.about) {
   position: relative;
   margin-top: calc(22px * var(--sm-k));
   padding: calc(14px * var(--sm-k)) 0;
-  font-size: calc(30px * var(--sm-k));
+  font-size: max(12px, calc(30px * var(--sm-k)));
   line-height: 1.42;
   color: var(--sm-blue);
 }
@@ -4577,8 +4643,8 @@ body:has(.about) {
 /* `.sm .sm-label`, not `.sm-label`: `.sm p` (0,1,1) outranks a bare class
    (0,1,0), so its `margin: 0` was cancelling the gap below every label. */
 .sm .sm-label {
-  font-family: var(--sm-slab);
-  font-size: calc(20px * var(--sm-k));
+  font-family: var(--sm-small);
+  font-size: max(12px, calc(20px * var(--sm-k)));
   font-weight: 700;
   line-height: 1.4;
   color: var(--sm-orange);
@@ -4588,9 +4654,9 @@ body:has(.about) {
 /* TCTD's `.cs-h2`: Roboto Serif bold italic at 28pt, lh 1.25, with its body
    20px beneath. This was 600 at 1.24 with an 18.9px gap. */
 .sm-title {
-  font-weight: 700;
+  font-weight: var(--display-wght);
   font-style: italic;
-  font-size: calc(28px * var(--sm-k));
+  font-size: max(12px, calc(28px * var(--sm-k)));
   line-height: 1.25;
   /* Section titles are CTA Blue, the system's dark blue (Urvi, 2026-09-25).
      Only this level: the h1 above and the card titles below stay black. */
@@ -4613,7 +4679,7 @@ body:has(.about) {
 
 .sm-note {
   margin-top: var(--sm-block);
-  font-size: calc(19px * var(--sm-k));
+  font-size: max(12px, calc(19px * var(--sm-k)));
   line-height: 1.35;
   color: var(--sm-blue);
   max-width: calc(980px * var(--sm-k));
@@ -4662,8 +4728,8 @@ body:has(.about) {
 
 .sm-stat__v {
   display: block;
-  font-size: calc(38px * var(--sm-k));
-  font-weight: 700;
+  font-size: max(12px, calc(38px * var(--sm-k)));
+  font-weight: var(--display-wght);
   line-height: 1;
   color: var(--sm-dark);
   margin-bottom: calc(14px * var(--sm-k));
@@ -4676,7 +4742,7 @@ body:has(.about) {
   position: relative;
   display: block;
   padding: calc(12px * var(--sm-k)) calc(12px * var(--sm-k)) calc(16px * var(--sm-k));
-  font-size: calc(19px * var(--sm-k));
+  font-size: max(12px, calc(19px * var(--sm-k)));
   line-height: 1.3;
   color: var(--sm-blue);
 }
@@ -4710,14 +4776,14 @@ body:has(.about) {
 }
 
 .sm-meta__title {
-  font-size: calc(28px * var(--sm-k));
-  font-weight: 600;
+  font-size: max(12px, calc(28px * var(--sm-k)));
+  font-weight: var(--display-wght);
   color: var(--sm-dark);
   margin-bottom: calc(10px * var(--sm-k));
 }
 
 .sm-meta__v {
-  font-size: calc(19px * var(--sm-k));
+  font-size: max(12px, calc(19px * var(--sm-k)));
   line-height: 1.35;
   color: var(--sm-blue);
 }
@@ -4763,8 +4829,8 @@ body:has(.about) {
 }
 
 .sm-prob__title {
-  font-size: calc(28px * var(--sm-k));
-  font-weight: 600;
+  font-size: max(12px, calc(28px * var(--sm-k)));
+  font-weight: var(--display-wght);
   line-height: 1.2;
   color: var(--sm-dark);
   padding: 0 calc(3px * var(--sm-k));
@@ -4773,7 +4839,7 @@ body:has(.about) {
 
 .sm-prob__note {
   margin: calc(6px * var(--sm-k)) 0 calc(30px * var(--sm-k));
-  font-size: calc(20px * var(--sm-k));
+  font-size: max(12px, calc(20px * var(--sm-k)));
   color: var(--sm-blue);
 }
 
@@ -4782,7 +4848,7 @@ body:has(.about) {
   position: relative;
   margin-top: auto;
   padding: calc(20px * var(--sm-k)) calc(24px * var(--sm-k)) calc(24px * var(--sm-k));
-  font-size: calc(20px * var(--sm-k));
+  font-size: max(12px, calc(20px * var(--sm-k)));
   line-height: 1.4;
   color: var(--sm-blue);
 }
@@ -4820,8 +4886,8 @@ body:has(.about) {
 }
 
 .sm-card__title {
-  font-size: calc(28px * var(--sm-k));
-  font-weight: 600;
+  font-size: max(12px, calc(28px * var(--sm-k)));
+  font-weight: var(--display-wght);
   line-height: 1.2;
   color: var(--sm-dark);
   text-align: center;
@@ -4831,14 +4897,14 @@ body:has(.about) {
 .sm-card__sub {
   margin-top: calc(6px * var(--sm-k));
   text-align: center;
-  font-size: calc(19px * var(--sm-k));
+  font-size: max(12px, calc(19px * var(--sm-k)));
   color: var(--sm-blue);
 }
 
 /* The small caps label above a block inside a card. */
 .sm-card__label {
   margin: calc(26px * var(--sm-k)) 0 calc(12px * var(--sm-k));
-  font-size: calc(18px * var(--sm-k));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -4846,7 +4912,7 @@ body:has(.about) {
 }
 
 .sm-card__body {
-  font-size: calc(20px * var(--sm-k));
+  font-size: max(12px, calc(20px * var(--sm-k)));
   line-height: 1.4;
 }
 
@@ -4885,7 +4951,7 @@ body:has(.about) {
   border: 1px solid var(--sm-line);
   border-radius: calc(6px * var(--sm-k));
   padding: calc(6px * var(--sm-k)) calc(11px * var(--sm-k));
-  font-size: calc(18px * var(--sm-k));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   color: var(--sm-blue);
   white-space: nowrap;
 }
@@ -4893,7 +4959,7 @@ body:has(.about) {
 .sm-chips li:not(:last-child)::after {
   content: '\2192';
   color: var(--sm-rule);
-  font-size: calc(18px * var(--sm-k));
+  font-size: max(12px, calc(18px * var(--sm-k)));
 }
 
 .sm-bullets {
@@ -4907,7 +4973,7 @@ body:has(.about) {
 .sm-bullets li {
   position: relative;
   padding-left: calc(20px * var(--sm-k));
-  font-size: calc(19px * var(--sm-k));
+  font-size: max(12px, calc(19px * var(--sm-k)));
   line-height: 1.38;
 }
 
@@ -4918,7 +4984,7 @@ body:has(.about) {
   top: calc(-2px * var(--sm-k));
   color: var(--sm-rule);
   font-weight: 700;
-  font-size: calc(24px * var(--sm-k));
+  font-size: max(12px, calc(24px * var(--sm-k)));
 }
 
 /* ---------- the redline list ---------------------------------------------- */
@@ -4947,22 +5013,22 @@ body:has(.about) {
 }
 
 .sm-spec__k {
-  font-size: calc(19px * var(--sm-k));
+  font-size: max(12px, calc(19px * var(--sm-k)));
   font-weight: 700;
   color: var(--sm-blue);
 }
 
 .sm-spec__v {
-  font-family: var(--sm-serif);
+  font-family: var(--sm-display);
   letter-spacing: normal;
-  font-size: calc(22px * var(--sm-k));
-  font-weight: 700;
+  font-size: max(12px, calc(22px * var(--sm-k)));
+  font-weight: var(--display-wght);
   font-variant-numeric: tabular-nums;
   color: var(--sm-blue);
 }
 
 .sm-spec__note {
-  font-size: calc(18px * var(--sm-k));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.35;
   color: var(--sm-blue);
 }
@@ -4992,9 +5058,9 @@ body:has(.about) {
 }
 
 .sm-pull {
-  font-size: calc(28px * var(--sm-k));
+  font-size: max(12px, calc(28px * var(--sm-k)));
   font-style: italic;
-  font-weight: 700;
+  font-weight: var(--display-wght);
   line-height: 1.34;
   color: var(--sm-dark);
   max-width: calc(1270px * var(--sm-k));
@@ -5016,7 +5082,7 @@ body:has(.about) {
 }
 
 .sm-ask__label {
-  font-size: calc(18px * var(--sm-k));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -5026,7 +5092,7 @@ body:has(.about) {
 
 .sm-ask__after {
   margin-top: calc(12px * var(--sm-k)) !important;
-  font-size: calc(18px * var(--sm-k));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   color: var(--sm-blue);
 }
 
@@ -5053,7 +5119,7 @@ body:has(.about) {
 
 .sm-fig figcaption {
   margin-top: calc(12px * var(--sm-k));
-  font-size: calc(18px * var(--sm-k));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.35;
   color: var(--sm-blue);
 }
@@ -5092,7 +5158,7 @@ body:has(.about) {
   border-radius: 50%;
   background: var(--sm-orange);
   color: var(--sm-white);
-  font-size: calc(15px * var(--sm-k));
+  font-size: max(12px, calc(15px * var(--sm-k)));
   font-weight: 700;
   /* The badge is one line tall and the note beside it may be three, so it is
      nudged onto the note's first baseline rather than its box. */
@@ -5100,7 +5166,7 @@ body:has(.about) {
 }
 
 .sm-figkey__d {
-  font-size: calc(18px * var(--sm-k));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.4;
   color: var(--sm-blue);
   text-wrap: pretty;
@@ -5271,10 +5337,10 @@ body:has(.about) {
 }
 
 .sm-ncard__title {
-  font-family: var(--sm-serif);
+  font-family: var(--sm-display);
   letter-spacing: normal;
-  font-size: calc(28px * var(--sm-k));
-  font-weight: 600;
+  font-size: max(12px, calc(28px * var(--sm-k)));
+  font-weight: var(--display-wght);
   line-height: 1.2;
   color: var(--sm-dark);
   margin: 0;
@@ -5290,15 +5356,15 @@ body:has(.about) {
   border-radius: 50%;
   background: var(--sm-orange);
   color: var(--sm-white);
-  font-family: var(--sm-serif);
+  font-family: var(--sm-display);
   letter-spacing: normal;
-  font-size: calc(20px * var(--sm-k));
-  font-weight: 700;
+  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-weight: var(--display-wght);
 }
 
 .sm-ncard__body {
   margin-top: calc(16px * var(--sm-k));
-  font-size: calc(20px * var(--sm-k));
+  font-size: max(12px, calc(20px * var(--sm-k)));
   line-height: 1.42;
   color: var(--sm-blue);
 }
@@ -5324,25 +5390,25 @@ body:has(.about) {
 
 .sm-step__n {
   display: block;
-  font-family: var(--sm-serif);
+  font-family: var(--sm-display);
   letter-spacing: normal;
-  font-size: calc(22px * var(--sm-k));
-  font-weight: 700;
+  font-size: max(12px, calc(22px * var(--sm-k)));
+  font-weight: var(--display-wght);
   color: var(--sm-orange);
   margin-bottom: calc(6px * var(--sm-k));
 }
 
 .sm-step__t {
-  font-family: var(--sm-serif);
+  font-family: var(--sm-display);
   letter-spacing: normal;
-  font-size: calc(28px * var(--sm-k));
-  font-weight: 600;
+  font-size: max(12px, calc(28px * var(--sm-k)));
+  font-weight: var(--display-wght);
   color: var(--sm-dark);
   margin: 0 0 calc(8px * var(--sm-k));
 }
 
 .sm-step__d {
-  font-size: calc(19px * var(--sm-k));
+  font-size: max(12px, calc(19px * var(--sm-k)));
   line-height: 1.38;
   color: var(--sm-blue);
 }
@@ -5371,8 +5437,8 @@ body:has(.about) {
   display: flex;
   align-items: center;
   gap: calc(12px * var(--sm-k));
-  font-family: var(--sm-slab);
-  font-size: calc(18px * var(--sm-k));
+  font-family: var(--sm-small);
+  font-size: max(12px, calc(18px * var(--sm-k)));
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -5423,8 +5489,8 @@ body:has(.about) {
   border-bottom-width: 3px;
   border-radius: calc(8px * var(--sm-k));
   background: var(--sm-band);
-  font-family: var(--sans-copy);
-  font-size: calc(18px * var(--sm-k));
+  font-family: var(--body);
+  font-size: max(12px, calc(18px * var(--sm-k)));
   font-weight: 600;
   line-height: 1.2;
   color: var(--sm-dark);
@@ -5438,7 +5504,7 @@ body:has(.about) {
   padding: calc(6px * var(--sm-k)) calc(12px * var(--sm-k));
   border: 1px dashed var(--sm-rule);
   border-radius: calc(8px * var(--sm-k));
-  font-size: calc(18px * var(--sm-k));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   font-weight: 600;
   line-height: 1.2;
   color: var(--sm-blue);
@@ -5447,12 +5513,12 @@ body:has(.about) {
 /* One glyph, so it takes a square cap rather than collapsing to its width. */
 .sm-key--glyph {
   min-width: calc(40px * var(--sm-k));
-  font-size: calc(22px * var(--sm-k));
+  font-size: max(12px, calc(22px * var(--sm-k)));
 }
 
 .sm-keyrow__d {
   margin: 0;
-  font-size: calc(19px * var(--sm-k));
+  font-size: max(12px, calc(19px * var(--sm-k)));
   line-height: 1.4;
   color: var(--sm-blue);
 }
@@ -5489,18 +5555,18 @@ body:has(.about) {
 }
 
 .sm-result__t {
-  font-family: var(--sm-serif);
+  font-family: var(--sm-display);
   letter-spacing: normal;
-  font-size: calc(24px * var(--sm-k));
-  font-weight: 700;
+  font-size: max(12px, calc(24px * var(--sm-k)));
+  font-weight: var(--display-wght);
   color: var(--sm-dark);
   margin: 0;
 }
 
 .sm-result__pct {
-  font-family: var(--sm-serif);
-  font-size: calc(26px * var(--sm-k));
-  font-weight: 700;
+  font-family: var(--sm-display);
+  font-size: max(12px, calc(26px * var(--sm-k)));
+  font-weight: var(--display-wght);
   line-height: 1;
   color: var(--sm-dark);
 }
@@ -5533,7 +5599,7 @@ body:has(.about) {
 
 .sm-result__d {
   margin: calc(12px * var(--sm-k)) 0 0;
-  font-size: calc(19px * var(--sm-k));
+  font-size: max(12px, calc(19px * var(--sm-k)));
   line-height: 1.4;
   color: var(--sm-blue);
 }
@@ -5542,7 +5608,7 @@ body:has(.about) {
   margin: calc(10px * var(--sm-k)) 0 0;
   padding-left: calc(16px * var(--sm-k));
   border-left: 2px solid var(--sm-rule);
-  font-size: calc(19px * var(--sm-k));
+  font-size: max(12px, calc(19px * var(--sm-k)));
   font-style: italic;
   line-height: 1.4;
   color: var(--sm-dark);
@@ -6147,9 +6213,9 @@ body:has(.about) {
 
 .scatter__name-title {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(1.7rem, 2.4vw, 2.3rem);
-  font-weight: 400;
+  font-weight: var(--display-wght);
   letter-spacing: -0.015em;
   line-height: 1.1;
   color: var(--ink);
@@ -6229,9 +6295,9 @@ body:has(.about) {
 
 .scatter__caption-title {
   display: block;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(0.98rem, 1.25vw, 1.18rem);
-  font-weight: 400;
+  font-weight: var(--display-wght);
   line-height: 1.25;
   color: var(--ink);
 }
@@ -6360,11 +6426,9 @@ body:has(.about) {
    Component: src/components/Field.jsx. Geometry: src/three/. See DESIGN.md
    §12.13.
 
-   The type here is deliberately only two faces. Newsreader carries the voice,
-   at a size where its contrast actually shows, and Inter stays out of the way
-   underneath it. Space Grotesk, which the pixel version used, is not in this
-   page: a display face and a characterful sans in the same small space argue
-   with each other.
+   The type here was deliberately only two faces, Newsreader over Inter. It is
+   on the site's own three now, like everything else. This is a parked /lab
+   page, so it is kept working rather than tuned.
    ========================================================================== */
 
 .field {
@@ -6414,8 +6478,8 @@ body:has(.about) {
 
 .field__title {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--display);
+  font-weight: var(--display-wght);
   font-size: clamp(3.2rem, 8.4vw, 6.4rem);
   line-height: 0.96;
   letter-spacing: -0.022em;
@@ -6425,7 +6489,7 @@ body:has(.about) {
 .field__bio {
   margin: 1.15rem auto 0;
   max-width: 30rem;
-  font-family: var(--sans);
+  font-family: var(--body);
   font-size: 0.9375rem;
   font-weight: 400;
   line-height: 1.6;
@@ -6447,8 +6511,8 @@ body:has(.about) {
 }
 
 .field__caption-title {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--display);
+  font-weight: var(--display-wght);
   font-size: clamp(1.9rem, 3.6vw, 2.9rem);
   line-height: 1.08;
   letter-spacing: -0.015em;
@@ -6456,7 +6520,7 @@ body:has(.about) {
 }
 
 .field__caption-blurb {
-  font-family: var(--sans);
+  font-family: var(--body);
   font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--muted);
@@ -6494,7 +6558,7 @@ body:has(.about) {
   background: var(--bg);
   border: 1px solid var(--ink);
   border-radius: 2px;
-  font-family: var(--sans);
+  font-family: var(--body);
   font-size: 0.875rem;
   color: var(--ink);
   text-decoration: none;
@@ -6648,7 +6712,7 @@ html:has(.landing) {
      fixed distance under the grid, and the foot is pinned to the bottom
      with its own `margin-top: auto`.
 
-     Solved from her frame `Landing · 1903` at 1903 x 894, measured off the
+     Solved from the frame `Landing · 1903` at 1903 x 894, measured off the
      artwork rather than estimated:
 
        nav ink 22..48
@@ -6743,7 +6807,7 @@ html:has(.landing) {
   left: 50%;
   transform: translateX(-50%);
   width: 130%;
-  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-family: var(--body);
   font-size: 10.5px;
   font-weight: 500;
   line-height: 1.25;
@@ -6830,7 +6894,7 @@ html:has(.landing) {
 .marks__role,
 .marks__blurb {
   margin: 0;
-  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-family: var(--body);
   font-size: clamp(14px, 1.011vw, 19.2px);
   line-height: 1.25;
   color: var(--m-ink);
@@ -6872,10 +6936,10 @@ html:has(.landing) {
   margin: 0 -0.0355em 0 -0.04em;
   flex: 1 1 auto;
   min-width: 0;
-  font-family: 'Clash Display', 'Figtree', var(--sans);
+  font-family: var(--display);
   font-size: calc(var(--m-measure) / 5.55);
-  font-weight: 550;
-  font-variation-settings: 'wght' 550;
+  font-weight: var(--display-wght);
+  font-variation-settings: 'wght' var(--display-wght);
   line-height: 0.75;
   letter-spacing: 0;
   white-space: nowrap;
@@ -6946,7 +7010,7 @@ html:has(.landing) {
      the frame leaves between the name's descender and the foot. */
   margin-top: clamp(20px, 3.153vw, 60px);
   padding-top: clamp(12px, 1.103vw, 21px);
-  font-family: 'Satoshi', 'Figtree', var(--sans);
+  font-family: var(--body);
   font-size: clamp(11px, 0.737vw, 14px);
   letter-spacing: 0.01em;
   color: var(--m-ink);
@@ -7109,7 +7173,10 @@ html:has(.landing) {
 }
 
 .nav--spread .nav-links a {
-  font-family: 'Satoshi', 'Figtree', var(--sans);
+  /* The small face, not the body face. The nav is 12px chrome, which is the
+     same class of type as the card categories and the pills, and it reads as
+     one system with them. It was Satoshi until 2026-12-29. */
+  font-family: var(--small);
   font-size: 12px;
   /* The body's inherited leading made the 12px label a 16px line box, which
      put the pill at 29.6 and the nav strip at 51.6. 1.2 brings the pill to
