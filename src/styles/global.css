@@ -4605,8 +4605,19 @@ body:has(.about) {
 }
 
 .sm-sec {
-  /* TCTD's `.cs-sec` rhythm exactly */
-  margin-top: clamp(104px, 15vw, 212px);
+  /* NOT TCTD's `.cs-sec` rhythm, which is what this was until 2026-12-29.
+     That number is measured off TCTD's exported artwork, which carries
+     ~110px of its own whitespace above each label and ~106px below its last
+     ink (§9.22). The SMARTER pages are written rather than extracted, so
+     there is no artwork whitespace to reproduce and the figure was simply
+     inherited. At 1440 it put 212px between sections while the largest gap
+     *inside* a section is 52px, a ratio of 4:1, and Urvi called the result
+     huge (2026-12-29).
+
+     128px is 2.5x the internal maximum: unmistakably a section break, and
+     still in proportion to what it separates. Check the internal rhythm
+     before changing it again; the break only has to beat 52. */
+  margin-top: clamp(72px, 9vw, 128px);
 }
 
 /* ---------- hero ---------------------------------------------------------- */
@@ -5986,11 +5997,16 @@ html:has(.landing) {
 /* One per tint in content.js. The variable is set on the item, so it reaches
    the mark and nothing else; the foot and the nav sit outside and keep the
    block's own --m-hot. */
-.marks__item--violet { --m-hot: var(--m-hot-violet); }
-.marks__item--green { --m-hot: var(--m-hot-green); }
-.marks__item--orange { --m-hot: var(--m-hot-orange); }
-.marks__item--pink { --m-hot: var(--m-hot-pink); }
-.marks__item--amber { --m-hot: var(--m-hot-amber); }
+.marks__item--violet,
+.totop--violet { --m-hot: var(--m-hot-violet); }
+.marks__item--green,
+.totop--green { --m-hot: var(--m-hot-green); }
+.marks__item--orange,
+.totop--orange { --m-hot: var(--m-hot-orange); }
+.marks__item--pink,
+.totop--pink { --m-hot: var(--m-hot-pink); }
+.marks__item--amber,
+.totop--amber { --m-hot: var(--m-hot-amber); }
 
 /* THE HOVER COLOUR, FOR EVERY MARK ON THE SITE. One block, because the
    landing grid and the work cards draw the same component and the behaviour
@@ -6011,7 +6027,9 @@ html:has(.landing) {
 .wcard__cover:hover .wcard__mark,
 .wcard__cover:focus-visible .wcard__mark,
 .wcard:has(.wcard__link:hover) .wcard__mark,
-.wcard:has(.wcard__link:focus-visible) .wcard__mark {
+.wcard:has(.wcard__link:focus-visible) .wcard__mark,
+.totop:hover .totop__mark,
+.totop:focus-visible .totop__mark {
   color: var(--m-hot);
 }
 
@@ -6428,19 +6446,44 @@ html:has(.landing) {
   overflow: visible;
   fill: none;
   stroke: var(--m-ink);
-  stroke-width: var(--scrawl-w, 18px);
+  /* THE PEN STARTS AT NOTHING AND FATTENS AS IT TRAVELS. This is the whole
+     difference between a scratch and a wipe, and it is the one thing the
+     recording could not show. Watching the reference's own path attribute
+     through a MutationObserver during a real hover:
+
+         t =  16ms   stroke-width  0px   path drawn   0.9%
+         t = 264ms   stroke-width 14px   path drawn    57%
+         t = 481ms   stroke-width 24px   path drawn  99.8%
+
+     The width runs 0 to full on the same curve as the draw. Early on the ink
+     is a thin line you can read AS a line, so the eye sees a pen moving;
+     only at the end does it thicken into solid fill. Hold the width constant
+     and the first frame is already a fat blob, so the whole thing reads as
+     the colour sliding in from the left. It was built that way once and that
+     is exactly what Urvi said it looked like. */
+  stroke-width: 0;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   /* pathLength="100" renames the path's length, so 100 is all of it. */
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  transition: stroke-dashoffset 300ms cubic-bezier(0.33, 0, 0.2, 1);
+  /* ~500ms, which is what the reference actually takes end to end, on a
+     quadratic in-out. The ease was read off the same observer run, not
+     picked: the reference is at 0.9% drawn at 3% of the time, 56.9% at 53%
+     and 99.8% at 97%, which is 2t^2 / 1-2(1-t)^2 to within a percent.
+     A snappier curve (0.33, 0, 0.2, 1 was tried) is 83% done by the
+     half-way point, so the pen vanishes early and the rest of the time is
+     just the ink thickening in place, which reads as a wipe again. */
+  transition:
+    stroke-dashoffset 500ms cubic-bezier(0.45, 0, 0.55, 1),
+    stroke-width 500ms cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 .nav--spread .nav-links a:not(.nav-pill):hover .nav-scrawl,
 .nav--spread .nav-links a:not(.nav-pill):focus-visible .nav-scrawl {
   stroke-dashoffset: 0;
+  stroke-width: var(--scrawl-w, 18px);
 }
 
 /* The label and the arrow both ride above the ink. The arrow is the link's
@@ -6519,5 +6562,72 @@ html:has(.landing) {
   }
   .nav--spread .nav-links a.nav-pill {
     padding: 5px 11px;
+  }
+}
+
+
+/* ==========================================================================
+   THE SCROLL-TO-TOP MARK
+   A case study's own symbol, floating bottom right, as the way back up.
+   Urvi, 2026-12-29. See DESIGN.md §13.13 and src/components/ToTop.jsx.
+
+   NO CHROME. No disc, no border, no shadow. The symbol is the button,
+   exactly as it is on the landing grid and on a work card, and the hover is
+   the same single rule as both (search --m-hot). Giving this one a plate
+   would make it the only mark on the site that sits on something.
+   ========================================================================== */
+
+.totop {
+  position: fixed;
+  right: clamp(16px, 2.6vw, 40px);
+  bottom: clamp(16px, 2.6vw, 40px);
+  z-index: 40;
+
+  display: grid;
+  place-items: center;
+  /* The box is the 44px touch target; the symbol inside it is smaller. */
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  /* Hidden until most of a viewport has gone past. `visibility` rather than
+     `display`, so the fade has something to run on, and it is what takes the
+     button out of the way of clicks underneath while it is invisible. */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 220ms ease, transform 220ms ease, visibility 0s 220ms;
+}
+
+.totop.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 220ms ease, transform 220ms ease, visibility 0s;
+}
+
+.totop__mark {
+  width: clamp(26px, 2.4vw, 34px);
+  height: auto;
+  color: var(--m-ink);
+  /* Instant, like every other mark on the site: the hover colour block does
+     not animate and this one must not either. */
+  transition: none;
+}
+
+.totop:focus-visible {
+  outline: 2px solid var(--m-ink);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .totop,
+  .totop.is-shown {
+    transform: none;
+    transition: opacity 220ms ease, visibility 0s;
   }
 }

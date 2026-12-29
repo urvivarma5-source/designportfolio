@@ -2507,6 +2507,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The scrawl draws like a pen now, not a wipe.** Urvi: "it just looks like the colour is coming in from the left". The path and the fill were already right; what was missing is that **the reference animates its stroke width from 0 to full alongside the draw**. Watching two26's own `path` element through a `MutationObserver` during a real hover: 0px wide at 16ms, 14px at 264ms, 24px at 481ms, on the same curve as the dash. Early on the ink is thin enough to read as a line, so the eye sees a pen crossing the pill; only at the end does it thicken into fill. A constant stroke means the first frame is already a fat blob and the only thing changing afterwards is coverage, which is a wipe by definition. Same run gave the real duration (500ms, not 300) and the real ease: 0.9% drawn at 3% of the time, 56.9% at 53%, 99.8% at 97%, which is a plain quadratic in-out. The snappier curve shipped before was 83% done by the half-way point, so the pen vanished early and the back half was ink thickening in place. Checked by freezing the animation on that curve at 20/40/60/85/100%: a faint touch-down, visible jagged teeth through the middle, solid at the end (§13.12, global.css THE SCRAWL) |
 | _pending_ | **The sensor library study runs the whole process now.** Urvi's brief on 2026-12-29: show the role and the process from formal requirements out of previously conducted research, through information architecture, design, testing, redesign and the public demo at a conference, with the testing numbers and the real impact. The page did none of the four stages at either end: it opened at the design and closed on open questions. Rebuilt as eleven sections in process order, sourced against `~/Desktop/UU` rather than written from the design files alone. **§02 is new** and credits the research correctly: the six role-based interviews (Nelson et al., 7–26 Feb 2025, HITREF) were the team's, and the requirements and the eight role flows drawn from them were Urvi's. **§03 is new**, the five metadata domains and the sitemap engineering built from. **§09 is new** and is a checkable before and after: the version the panel tested is on disk as an annotated walkthrough and contains no Community tab, Contribute control, Sensor Component field or Derived / Calculated label, all four of which answer a numbered finding. **§10 is reframed** from a round with no results into what it was, a lightning talk, poster #20 and a live demo at ASIC 2026 in Los Angeles, with the manufacturer interviews inside it and their analysis still honestly marked as not in. **§11 is new**: built, internal use only, handed to engineering, first-author paper. Old §03 and §07 merged into §05 and §07 to keep it crisp. **SUS corrected to 90.4** from the per-participant scores; the AMIA abstract's 90.0 is a rounding. The comparison figure is **regenerated from the filled export**, so the grid carries four real sensors and the dashed difference marks instead of cells reading "Value"; `community.webp` and `ia.webp` are new, and **`browse.webp` moved to the Apr 2026 Home Page export**: the older one is populated with invented sensors (AirGuard, DustGuard, Pollution Tracker, all from fictional manufacturers) and repeats the same six twice, where the new one is real instruments with real photographs. Prose was swept for the paradox and antithesis constructions Urvi has rejected twice (§4.13, §11e, `src/caseStudies/smarterLib.js`, `SmarterLibPage.jsx`, `smarterLibArt.js`, `smarterParts.jsx`, `src/projects.js`, `tools/smarter-lib-png-regions.json`, global.css) |
 | _pending_ | **The scrawl fills the pill now.** Urvi: "there is too much white space ... the end state should be more filled". The first build was guessed from the recording; this one was read off two26.studio's own `.stroke-fill` markup, which settles the construction in a minute: six **tall loops**, a stroke of **24 on a 36-unit box** (0.65 of the link's height), and a **solid** end state. The old path was five horizontal traverses at an 8px stroke, a quarter of the height, and it rendered as a pointed lozenge with bare corners and white slashes through it. Horizontal lanes cannot fill the ends of a pill however many you add, and a quarter-height stroke cannot close the gaps between them. Replaced with 11 leaning near-vertical lanes on a 100 x 36 box at an 18px stroke, turns overshooting to y -12/48 and x -12/112 so no cap shows as a taper. The lean is what makes the ink arrive diagonally, as the reference does: checked at 25/50/75/100% and the leading edge is a slant at every stage, with the end state solid edge to edge on both grounds and at 375. Lane count is set by the widest link, since the viewBox stretches and the stroke does not. The geometry is **generated**: `tools/scrawl/gen.mjs`, verified to reproduce the shipped string byte for byte (§13.12, `src/scrawl.js`, `tools/scrawl/gen.mjs`, global.css THE SCRAWL) |
 | _pending_ | **The four parked landing-page directions are deleted.** Urvi's call on 2026-12-29, having kept them reachable but unlinked since they were built: the pixel living room, the shelf strip, the scatter and the 3D object field. Out with them: `src/pages/Lab.jsx` and the six components, `src/three/`, `src/voxels.json`, three generated manifests, `tools/room/`, `tools/three/`, `tools/pixel-art/`, three `public/` sprite folders, the four `art:*` scripts, the `three` / `@react-three/fiber` / `@react-three/drei` dependencies, Space Grotesk (nothing else used it), `--room-label`, and 883 lines of CSS. The 984kB Lab chunk is gone and the bundle is one 577kB file; `Suspense` and `lazy` came out of `App.jsx` with the last lazy route. The `/lab/*` paths now fall through to the catch-all and render "Not found", verified. **§12 is condensed from 535 lines to 80**, keeping only what the work taught: render and look every time (the rule that produced the marks), the four codixel failure modes that raise no error, what the 64px grid would not allow, and why Urvi dropped the whole direction. The code is in git history (§12, §1 file map, `src/App.jsx`, `index.html`, `package.json`) |
@@ -3984,8 +3985,37 @@ the height cannot close the gaps** between them.
 | Lean | 0.55 of the lane spacing | What makes the ink arrive **diagonally**: mid-draw the leading edge is a slant, not a straight wipe |
 | Overshoot | turns at y -12 and 48, ends at x -12 and 112 | Every turn falls outside the box, so no cap shows as a taper |
 | `pathLength` | `100` | Renames the path's length, so the dash array is a percentage and survives any edit to `d` |
-| Stroke | `18px`, `non-scaling-stroke` | 0.64 of the 28px link, matching the reference's 24-on-36 |
-| Draw | `stroke-dashoffset` 100 to 0 over 300ms | The measured 1.05s to 1.35s |
+| Stroke | `0` to `18px`, `non-scaling-stroke` | **The pen fattens as it travels.** See below; this is the difference between a scratch and a wipe |
+| Draw | `stroke-dashoffset` 100 to 0 over **500ms** | What the reference actually takes, observed |
+| Ease | `cubic-bezier(0.45, 0, 0.55, 1)` | Quadratic in-out, which is what the reference measures as |
+
+**THE PEN STARTS AT NOTHING. This is the one thing the recording could not
+show, and without it everything else is still a wipe.** A build with the
+right path, the right stroke and a solid end state still drew as "the colour
+coming in from the left", which is what Urvi said when it shipped. Watching
+the reference's own `path` element through a `MutationObserver` during a real
+hover gave the answer in one run:
+
+| t | `stroke-width` | path drawn |
+| --- | --- | --- |
+| 16ms | **0px** | 0.9% |
+| 264ms | **14px** | 56.9% |
+| 481ms | **24px** | 99.8% |
+| 498ms | 24px | 100% |
+
+The width runs 0 to full on the same curve as the draw. Early on the ink is a
+thin line you can read **as a line**, so the eye sees a pen moving across the
+pill; only near the end does it thicken into fill. Hold the width constant
+and the very first frame is already a fat blob, and from then on the only
+thing changing is how much of the box is covered, which is the definition of
+a wipe. Two of the numbers in this table are the design.
+
+**The ease was read off the same run, not picked.** 0.9% drawn at 3% of the
+time, 56.9% at 53%, 99.8% at 97%: that is `2t²` / `1-2(1-t)²` to within a
+percent, a plain quadratic in-out. A snappier curve was tried first
+(`0.33, 0, 0.2, 1`) and it is 83% done by the half-way point, so the pen
+vanishes early and the back half is just ink thickening in place, which reads
+as a wipe again even with the width ramp in.
 
 **Eleven lanes is set by the widest link, not the narrowest.** The viewBox is
 stretched per link and the stroke is not, so the lanes spread as the box gets

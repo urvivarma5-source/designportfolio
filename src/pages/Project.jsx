@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Nav from '../components/Nav'
+import ToTop from '../components/ToTop'
+import { markFor } from '../components/Mark'
 import { getCaseStudy } from '../caseStudies'
 import { resolveProject } from '../projects'
 
@@ -26,6 +28,11 @@ export default function Project() {
 
   const shown = parts ? (parts.find((x) => x.slug === open) ?? parts[0]) : null
   const CaseStudy = getCaseStudy(shown ? shown.slug : slug)
+
+  // The project's slug, not the part's: Guide's two parts share one mark,
+  // and `markFor` would reach it through its `-<number>` fallback anyway,
+  // but asking for the project is the honest question.
+  const mark = markFor(project?.slug ?? slug)
 
   return (
     <>
@@ -93,6 +100,9 @@ export default function Project() {
           </>
         )}
       </article>
+      {/* Only on a page that has a case study to scroll. A stub is one
+          screen, so the button would be offering to go nowhere. */}
+      {CaseStudy && <ToTop mark={mark} />}
     </>
   )
 }
