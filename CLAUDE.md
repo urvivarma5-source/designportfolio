@@ -61,6 +61,14 @@ library, no state manager.
 7. **When adding a key to `content.js`, save that file before the component that
    reads it.** The reverse order crashes the app through HMR. See §9.2.
 
+## Tuning a value
+
+There is a local-only debug panel: `alt+D`, or the tab in the corner. To make
+a value tunable, give it a CSS custom property with the shipped value as the
+fallback (`var(--scrawl-w, 18px)`), then add one entry to
+`src/debug/controls.js`. `DESIGN.md` §14 has the rules, including why a
+control's `value` must match the fallback.
+
 ## Verifying your work
 
 **Screenshots of the particle field are not evidence.** The preview pane

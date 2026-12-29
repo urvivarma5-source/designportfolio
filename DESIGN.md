@@ -2112,7 +2112,7 @@ Never let two files in one folder differ only by case.
 ### 9.14 Raster strategy: WebP, one format, no `<picture>`
 
 The Guide case studies are the first pages with photographs and screenshots on
-them, and they settle the open question §14 used to carry. The rules:
+them, and they settle the open question Open threads used to carry. The rules:
 
 - **One format: WebP**, quality 82, no JPEG fallback and no `<picture>`. Every
   browser that can run this site can decode it, and a fallback would double the
@@ -2507,6 +2507,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **A local-only debug panel.** Urvi asked for one whose controls change over time, starting with a slider for the scrawl's stroke thickness. Adding a control is one entry in `src/debug/controls.js`; the panel builds itself from that array. Each control writes a CSS custom property on `<html>` and the stylesheet reads it with the shipped value as its fallback (`var(--scrawl-w, 18px)`), so the property is normally unset, the panel only ever adds an override, and Reset removes it rather than setting it back. Values persist in `localStorage`; **Copy CSS** is how a value that survives the squint gets back into `global.css`. Gated twice so it cannot reach the live site: a hostname test in `main.jsx`, and a dynamic `import()` so Vite splits it into its own chunk. Verified on the built output, main bundle has no occurrence of `uv-debug-root` and the panel is a separate 2.8kB chunk; the hostname test is what lets it still work under `npm run preview`. New §14, Open threads becomes §15 (§14, `src/debug/`, `src/main.jsx`, global.css THE DEBUG PANEL) |
 | _pending_ | **Each case study carries its own symbol as the way back up.** Urvi, 2026-12-29. `src/components/ToTop.jsx`, mounted once in `Project.jsx`, so all seven get it and none of them knows about it. It draws the same `Mark` the landing grid and the work cards draw, and the hover is not re-stated: `.totop--<tint>` sets `--m-hot` on the same lines as `.marks__item--<tint>`, and the selector joins the one hover-colour block, so the three places a symbol appears cannot drift. No chrome, because every other mark on the site sits directly on the page. It waits for 0.8 of a viewport, and while hidden it is `visibility: hidden`, `tabIndex -1` and `aria-hidden`, so it is neither an invisible tab stop nor a click target over the content. Not mounted on a stub. Verified on all seven: correct symbol and correct tint each, hover reaching #00a860 on the sensor library, and the click returning to 0 (§13.13, `src/components/ToTop.jsx`, `src/pages/Project.jsx`, global.css THE SCROLL-TO-TOP MARK) |
 | _pending_ | **The SMARTER section gap was 212px and is now 128px.** Urvi: "gaps are huge, resolve that". `.sm-sec` had been given TCTD's `clamp(104px, 15vw, 212px)` with the comment "TCTD's `.cs-sec` rhythm exactly", but that number is measured off TCTD's *exported artwork*, which carries ~110px of its own whitespace above each label and ~106px below its last ink (§9.22). The SMARTER pages are written rather than extracted, so there was no artwork whitespace to reproduce and the figure was simply inherited. Measured at 1440: 212px between sections against a largest in-section gap of 52px, a ratio of 4:1. Now `clamp(72px, 9vw, 128px)`, which is 2.5x the internal maximum. Affects all three SMARTER pages. TCTD's own `.cs-sec` is left at 212px, where the measurement is real (§4.13, global.css) |
 | _pending_ | **The scrawl draws like a pen now, not a wipe.** Urvi: "it just looks like the colour is coming in from the left". The path and the fill were already right; what was missing is that **the reference animates its stroke width from 0 to full alongside the draw**. Watching two26's own `path` element through a `MutationObserver` during a real hover: 0px wide at 16ms, 14px at 264ms, 24px at 481ms, on the same curve as the dash. Early on the ink is thin enough to read as a line, so the eye sees a pen crossing the pill; only at the end does it thicken into fill. A constant stroke means the first frame is already a fat blob and the only thing changing afterwards is coverage, which is a wipe by definition. Same run gave the real duration (500ms, not 300) and the real ease: 0.9% drawn at 3% of the time, 56.9% at 53%, 99.8% at 97%, which is a plain quadratic in-out. The snappier curve shipped before was 83% done by the half-way point, so the pen vanished early and the back half was ink thickening in place. Checked by freezing the animation on that curve at 20/40/60/85/100%: a faint touch-down, visible jagged teeth through the middle, solid at the end (§13.12, global.css THE SCRAWL) |
@@ -2924,7 +2925,7 @@ The text stream contains a 64pt heading, **"Prototype"**, positioned through a
 nested form; the coordinates put it between the Events mockup and the Permanent
 Collection one, and a render of that region shows no such heading anywhere.
 Rather than place it by guess it is left out, and noted in `ngma.js` and in
-[§14](#14-open-threads).
+[§15](#15-open-threads).
 
 ## 11e. The SMARTER case studies
 
@@ -4116,7 +4117,93 @@ rather than the part's; its `-<number>` fallback would get there anyway, but
 the project is the honest question.
 
 
-## 14. Open threads
+## 14. The debug panel (local only)
+
+Urvi asked for a panel that only opens locally, with controls that change
+over time: "give me a controller bar where i can control the thickness of the
+stroke". It exists so a value can be dragged and looked at instead of
+guessed, edited, rebuilt and looked at.
+
+### 14.1 Adding or removing a control
+
+**Edit `src/debug/controls.js` and nothing else.** It exports one array; the
+panel builds itself from it and knows nothing about what any control is for.
+One entry is one control:
+
+```js
+{
+  id: 'scrawl-w',          // unique; also the localStorage key
+  label: 'Scrawl stroke',
+  css: '--scrawl-w',       // the custom property it sets on <html>
+  unit: 'px',
+  value: 18,               // THE SHIPPED VALUE. See below.
+  min: 0, max: 40, step: 0.5,
+  note: 'optional one-liner',
+}
+```
+
+### 14.2 How it changes anything, and why it changes nothing
+
+Each control writes a CSS custom property on `<html>`, and the stylesheet
+reads that property **with the shipped value as its fallback**:
+
+```css
+stroke-width: var(--scrawl-w, 18px);
+```
+
+So the property is normally not set at all, and the fallback is what renders.
+The panel only ever adds an override on top of a stylesheet that is already
+complete without it. That is the whole design, and it has two consequences
+worth stating:
+
+- **A control's `value` must equal the fallback in `global.css`.** It is the
+  "no change" position of the slider, and what Reset returns to. Reset
+  *removes* the property rather than setting it back, so afterwards the page
+  is byte-for-byte the shipped one.
+- **To make a value tunable, give it a custom property with a fallback.** A
+  hard-coded `stroke-width: 18px` cannot be driven from here; `var(--x, 18px)`
+  can, and renders identically.
+
+Values persist in `localStorage` under `uv-debug`, because the point is to
+drag a slider, reload, and still be looking at what you chose. **Copy CSS**
+puts the changed declarations on the clipboard, which is how a value that
+survives the squint gets back into `global.css`.
+
+### 14.3 Why it cannot reach the live site
+
+Gated twice, and both guards matter:
+
+| Guard | What it stops |
+| --- | --- |
+| `isLocal()` in `src/main.jsx`, a hostname test | The panel on `www.urvivarma.com`, whatever the build thinks |
+| `import()` rather than a static import | The code being in the main bundle at all |
+
+Vite folds `import.meta.env.DEV` to `false` in a production build and splits
+the panel into its own chunk, so what ships is the hostname test and a
+reference to a file the live site never requests. Verified on the built
+output: the main bundle has **no** occurrence of `uv-debug-root`, and the
+panel is a separate 2.8kB chunk.
+
+The hostname test, not `DEV` alone, is what lets the panel work under
+`npm run preview`, which serves the production build locally. That is the
+build the deploy checks run against, so being able to open the panel there
+is the point.
+
+**The panel's CSS does ship**, and that is deliberate. The project has one
+stylesheet and no `<style>` blocks ([§0.3](#03-hard-rules)), so the rules
+live in `global.css` like everything else. They are a few hundred bytes and
+match nothing in production. The panel also uses **none of the design
+tokens**: it has to stay legible while you are dragging those very tokens
+around, and a control that read `--m-ink` could paint itself invisible.
+
+| | |
+| --- | --- |
+| Toggle | the corner tab, or `alt+D` |
+| Files | `src/debug/controls.js`, `DebugPanel.jsx`, `mount.js`; `global.css` THE DEBUG PANEL |
+
+---
+
+## 15. Open threads
 
 - **Five of twelve project pages are still stubs.** "Filling Cabinets to
   Fingertips", the two Guide parts, the NGMA redesign and the three SMARTER

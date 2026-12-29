@@ -6631,3 +6631,137 @@ html:has(.landing) {
     transition: opacity 220ms ease, visibility 0s;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   THE DEBUG PANEL (local only) — DESIGN.md §14
+   ---------------------------------------------------------------------------
+   Dev tooling, not part of the design. It lives here because the project has
+   one stylesheet and no <style> blocks, so this is where a style goes even
+   when the markup that uses it never loads in production. The panel's JS is
+   a dynamic import gated on the hostname, so the live site downloads none of
+   it; this block is the only part that ships, and it matches nothing there.
+
+   It deliberately uses none of the design tokens. The panel has to stay
+   legible while you are dragging those very tokens around, so a control that
+   read --m-ink could paint itself invisible. Fixed values only. */
+#uv-debug-root {
+  position: fixed;
+  z-index: 2147483000;
+  right: 12px;
+  bottom: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #e8e8e8;
+}
+
+.dbg__tab,
+.dbg {
+  background: #141414;
+  border: 1px solid #333;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+}
+
+.dbg__tab {
+  padding: 5px 10px;
+  color: #e8e8e8;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.55;
+}
+.dbg__tab:hover {
+  opacity: 1;
+}
+
+.dbg {
+  width: 250px;
+  padding: 10px;
+}
+
+.dbg__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #2a2a2a;
+}
+.dbg__title {
+  color: #888;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+.dbg__x,
+.dbg__foot button {
+  background: #222;
+  border: 1px solid #3a3a3a;
+  border-radius: 5px;
+  color: #ddd;
+  font: inherit;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.dbg__x:hover,
+.dbg__foot button:hover:not(:disabled) {
+  background: #2e2e2e;
+}
+.dbg__foot button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.dbg__row + .dbg__row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #222;
+}
+.dbg__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.dbg__val {
+  color: #777;
+  font-variant-numeric: tabular-nums;
+}
+/* amber when the value is no longer the one the stylesheet ships */
+.dbg__val--on {
+  color: #ffb545;
+}
+
+.dbg__input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dbg__input input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  accent-color: #ffb545;
+}
+.dbg__input input[type='number'] {
+  width: 56px;
+  background: #0c0c0c;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #e8e8e8;
+  font: inherit;
+  padding: 2px 4px;
+}
+
+.dbg__note {
+  margin: 5px 0 0;
+  color: #6a6a6a;
+  font-size: 10px;
+}
+
+.dbg__foot {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #2a2a2a;
+}
