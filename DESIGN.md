@@ -4355,9 +4355,12 @@ would mean inventing facts, which every one of those rubrics forbids.
    first person throughout, which reads as solo, but the team size, the
    duration and whether it was commissioned or self-directed are not in any
    source I have.
-2. **"Robust" is in two case-study titles.** Both reviewer rubrics name it a
-   buzzword. Titles are the highest-leverage copy on the site and these two
-   say nothing about what the projects did.
+2. ~~**"Robust" is in two case-study titles.**~~ **CLOSED, 2026-12-29: it
+   stays.** Both reviewer rubrics name "robust" a buzzword and it is in both
+   Guide titles. Urvi was offered two rewrites and chose to keep it, so this
+   is a decision, not an oversight. **Do not quietly take it out**, and do
+   not re-raise it: a rubric does not outrank the name a project actually
+   went by.
 3. **Guide part 1 has no dead end or losing option.** The other six studies
    all have one, and it is the thing the rubrics most consistently reward.
    It needs a real abandoned decision from the project, not a manufactured
