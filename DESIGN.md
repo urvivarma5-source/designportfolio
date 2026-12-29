@@ -98,26 +98,33 @@ public/
 src/
   main.jsx              Router basename from BASE_URL
   content.js            ALL hero copy
-  projects.js           Project names + slugs
+  projects.js           Project names + slugs, and resolveProject()
+  about.js              The About page's copy
   App.jsx               Routes + ScrollManager
+  symbols.js            The twelve marks' path data. GENERATED, see §13.10
+  symbolInk.js          Each mark's real ink box. GENERATED with it
+  scrawl.js             The nav hover's marker path, see §13.12
   lib/
     nameMetrics.js      Shared name geometry (Hero + ParticleName)
     palette.js          The sparkle palette (ParticleName + ScrollCue)
+    rich.jsx            Inline-markup renderer for case-study copy
   styles/global.css     Every style in the project
   pages/
-    Home.jsx            Hero + four sections
-    Project.jsx         Blank detail page
+    Home.jsx            The marks landing page + the work section
+    About.jsx           Prose beside four collages, see §4.12
+    Project.jsx         Case-study host, and the Guide's part tabs
+    Stub.jsx            Photography and Contact
   components/
-    Hero.jsx            Hero composition, measurement, GSAP parallax
-    Nav.jsx             UV mark + links
-    ParticleName.jsx    The canvas particle system
-    ScrollCue.jsx       Sparkle chevrons at the foot of the hero
-    DashFrame.jsx       The shared dashed SVG frame
+    Banner.jsx          The black site notice, see §4.14
+    Nav.jsx             UV mark + links + the scrawl SVGs
     CursorFollower.jsx  Lagging dot / "View" badge
     Section.jsx         Generic section wrapper
     WorkGrid.jsx        Project card list
     Mark.jsx            One project mark, plus markFor(slug)
     Marks.jsx           The landing grid of twelve marks
+    Hero.jsx            The retired sparkle hero. PARKED, nothing routes it
+    ParticleName.jsx    Its canvas particle system. PARKED, wants Mukta (§5.1)
+    ScrollCue.jsx       Its sparkle chevrons. PARKED with it
   caseStudies/          One data file + one page per study — see §8.3
   photoFrames.js        Drawn frames for About photos. UNUSED, see §4.12
   assets/
@@ -2492,6 +2499,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The four parked landing-page directions are deleted.** Urvi's call on 2026-12-29, having kept them reachable but unlinked since they were built: the pixel living room, the shelf strip, the scatter and the 3D object field. Out with them: `src/pages/Lab.jsx` and the six components, `src/three/`, `src/voxels.json`, three generated manifests, `tools/room/`, `tools/three/`, `tools/pixel-art/`, three `public/` sprite folders, the four `art:*` scripts, the `three` / `@react-three/fiber` / `@react-three/drei` dependencies, Space Grotesk (nothing else used it), `--room-label`, and 883 lines of CSS. The 984kB Lab chunk is gone and the bundle is one 577kB file; `Suspense` and `lazy` came out of `App.jsx` with the last lazy route. The `/lab/*` paths now fall through to the catch-all and render "Not found", verified. **§12 is condensed from 535 lines to 80**, keeping only what the work taught: render and look every time (the rule that produced the marks), the four codixel failure modes that raise no error, what the 64px grid would not allow, and why Urvi dropped the whole direction. The code is in git history (§12, §1 file map, `src/App.jsx`, `index.html`, `package.json`) |
 | _pending_ | **The scrawl is back, in black, on the header's three plain links.** Urvi asked for it on 2026-12-29, and this is the reference's own case: the recording the whole thing was measured against is the two26.studio nav pill, not a mark. One serpentine path in `src/scrawl.js`, drawn on by running `stroke-dashoffset` to zero over the measured 300ms, with `pathLength="100"` so the dash array is a percentage and survives edits to the path. The label is painted white under `mix-blend-mode: difference`, so it resolves to near-black over the page and to white over the ink and tracks the stroke as the stroke is drawn; a timed colour change cannot, because for 300ms half the label is over each. Two non-obvious requirements, both found by rendering: the link must carry the page's ground as a background or the blend has no backdrop and all three links vanish, and it must clip to its pill or the path's deliberate overshoot hangs out as loose ends. **The marks' "stroke over lane spacing under 1" rule is deliberately broken here (1.4)**: that rule is about line art, and a nav link is a solid box. Also corrects §13.12, which promised the deleted 2026-12-28 build was "in git". It never was: those files were created and deleted between commits (§13.12, `src/scrawl.js`, `src/components/Nav.jsx`, global.css THE SCRAWL) |
 | _pending_ | **The mobile nav fallback had never run.** Below 760px `.nav-links` is supposed to become a right-aligned wrapping cluster, and the media query sets `flex`, `gap`, `flex-wrap` and `justify-content` on it. All four were inert: above 760 the element is `display: contents` so it has no box of its own, and the query never changed that back. The links were being squeezed as flex items of `.nav` and spilling their boxes, invisible until the scrawl's `overflow: hidden` clipped "photography" to "photograpl". The query restores `display: flex` and gives the links `flex: none`. At 375 the nav now takes two rows with nothing clipped and no overflow; at 1440 the five gaps are still equal at 245 (§13.8, §13.12, global.css NAV — SPREAD VARIANT) |
 | _pending_ | **The case studies get their own heading face, and body goes Medium.** Urvi picked Zodiak from five pairings on 2026-12-29, each set against a real fragment of the sensor library study and compared at full size rather than by name. The split is now the system: `--display` (Clash Display) is the site's own voice, on the landing, the wordmark, section and project titles and the About page; `--display-cs` (Zodiak) is the case studies' and nothing else. It is from the same foundry as the other two, so it belongs without repeating either. It also fixes a defect the unified system introduced: every case study sets its section titles and pull quotes in italic and **Clash Display has no italic cut**, so those were a browser-faked slant; Zodiak ships a true one, confirmed by reading `document.fonts`. Body is `--body-wght: 500` on Urvi's "satoshi medium", because 400 went thin against the headings on `#f5f5f5`. The four rejected pairings are kept in §2.2 for their reasoning. Verified: `/about` renders Clash and no Zodiak, the case studies render Zodiak with a real italic, and no route has anything under 12px (§0.3, §2.2, §11b, `index.html`, global.css) |
@@ -3112,541 +3120,84 @@ guide's side-by-side layout is described in the copy instead.
 
 ---
 
-## 12. The pixel objects
+## 12. The landing-page directions that were not used
 
-Fourteen pixel-art objects, one per project, drawn at 64x64 in the Apollo 46
-palette. Hovering one names the project and recedes everything else; clicking
-it routes. That much is settled.
+**Nothing in this section is in the codebase.** Four landing pages were built
+before the symbol grid in [§13](#13-the-project-symbols), each parked on a
+`/lab/*` route, and all four were deleted on 2026-12-29 at Urvi's instruction.
+The code is in git history. What is kept here is what they taught, because the
+lessons outlived the pages and two of them are rules now.
 
-**How they are arranged took four tries.** All four still build, on the same
-fourteen objects:
-
-| Route | Direction | Reference |
+| Direction | What it was | Reference |
 | --- | --- | --- |
-| `/` and `/lab/field` | **The field: the objects extruded into 3D voxels, loose on white around the name** | aryabhushan.com |
-| `/lab/scatter` | The scatter: the same arrangement, flat sprites | aryabhushan.com |
-| `/lab/room` | The room: four floating shelves in a living room | an Unsplash armchair illustration |
-| `/lab/shelf` | The strip: one long bench you scroll sideways | Sharvari Marathe's zine shelf, wallofportfolios.in |
+| The pixel room | A living-room scene: four floating wall shelves, fourteen 64x64 objects in the Apollo 46 palette, and a figure who waved on hover | A Sharvari Marathe zine shelf, plus an Unsplash armchair illustration Urvi sent |
+| The shelf strip | The same objects on one long bench, scrolled sideways | The same zine shelf |
+| The scatter | The objects loose on white, no furniture | aryabhushan.com |
+| The field | The objects extruded into 3D voxels by their own silhouette distance, lit and arranged around the name on one WebGL canvas | aryabhushan.com |
 
-**The field is what `/` renders.** The other three are on `/lab/*` routes that
-nothing links to, so they can still be compared. `src/pages/Lab.jsx` is the
-whole mechanism, and it and its routes come out when the parked ones are
-finally dropped.
+Older changelog rows below point at `§12.0`, `§12.7`, `§12.11`, `§12.13` and
+other subsections that this condensation removed. Those rows are kept as the
+record of what was built on the day; the sections they name are gone.
 
-There is a fifth route, `/lab/clay`, which is not a landing page: it renders
-the smooth-solid models described in §12.13, kept only for comparison.
+Deleting them took out `src/pages/Lab.jsx`, six components, `src/three/`,
+three generated manifests, `src/voxels.json`, `tools/room/`, `tools/three/`,
+`tools/pixel-art/`, three `public/` sprite folders, the `art:*` scripts, the
+`three` / `@react-three/fiber` / `@react-three/drei` dependencies, Space
+Grotesk, and about 880 lines of CSS. The Lab chunk was 984kB; the bundle is
+now one 577kB file.
 
-§12.1 to §12.10 are the room. §12.11 is the strip, §12.12 the flat scatter,
-and **§12.13 the field, which is the live one**.
+### 12.1 Render and look, every time
 
-### 12.0 The room
+**This is a rule, and it is why the pixel work existed at all.** Two earlier
+landing pages were rejected as looking AI-generated. The cause was not layout:
+it was flat two-colour SVG diagrams written as text and never looked at.
+**Artwork that is never rendered is reliably mediocre.** Every object in the
+pixel set was drawn, rendered, inspected and corrected, usually several times.
 
-The landing page is a pixel-art living room: four floating wall shelves, one per
-category, holding one object per project; an armchair with a figure in it who
-waves on hover; a window, a plant, a pendant lamp and a rug. Hovering any object
-softens the rest of the scene and names the project. Clicking it routes.
+Measure as well as look. The checks that caught real defects: a silhouette
+must have no nubs, one-pixel strips or holes, and no single colour may cover
+much more than half an object, because one dominant colour means the shading
+never used its ramp.
 
-The shelves sit in three rows. Product Design and UX Research take a full row
-each. Visual Design and About have two projects apiece, so they share the bottom
-row as a pair of half shelves.
+### 12.2 Failure modes that raise no error
 
-The wall is flat **pure white**, with no paper texture. White is the one colour
-in the artwork outside Apollo: the palette's lightest neutral, `G[9]` `#ebede9`,
-reads green against the page. The shelves sit left of where they started, so the
-gap after the armchair and the margin at the right edge match.
+Kept because each cost real time and none of them throws. If pixel generation
+is ever revived, these are the traps:
 
-**Every object on a shelf links somewhere.** Scenery used to fill the thin
-shelves with books and a succulent; it was removed, because a thing you can
-hover but not open is a dead end. The generator now throws if an object reaches
-a shelf without a link, so this cannot regress quietly.
-
-It is **live on the landing page, above the old hero.** Both are rendered while
-the direction is being decided; see §14.
-
-An earlier attempt at this was seventeen 48x48 objects scattered on a plain
-ground, generated by `tools/pixel-art/` into `art/objects/`. That set is
-superseded. The objects were redrawn at 64x64 and front-on, because a scatter
-tolerates mixed viewpoints and a shelf does not.
-
-### 12.1 Where it lives
-
-| Path | What it is |
-| --- | --- |
-| `tools/room/objects.cjs` | The objects. One function per object. Source of truth. |
-| `tools/room/figure.cjs` | The armchair and the figure, idle and waving. |
-| `tools/room/kit.cjs` | Apollo ramps and the shared primitives, on codixel's `core/pixel.js`. |
-| `tools/room/room.cjs` | Composes the scene and writes the plate, the sprites and the manifest. |
-| `tools/room/run.cjs` | Renders named objects to a contact sheet, for working close up. |
-| `tools/room/strip.cjs` | The shelf strip's composer. See §12.11. |
-| `tools/room/scatter.cjs` | The scatter's composer. See §12.12. |
-| `public/room/*.png` | **Generated.** The background plate and one file per sprite. |
-| `src/roomManifest.json` | **Generated.** Scene size, and every sprite's box, link and copy. |
-| `src/components/Room.jsx` | Positions the sprites over the plate and owns the interaction. |
-| `src/pages/Lab.jsx` | Puts each direction on its own route. Temporary. |
-
-Regenerate with `npm run art:room`, which writes straight into `public/room/`
-and moves the manifest to `src/roomManifest.json`. `art:shelf` and
-`art:scatter` do the same for the other two. Each generator clears its output
-directory first, so sprites from an older run cannot keep shipping.
-
-**The manifest and the plate are one artefact.** Positions in the manifest are
-pixel coordinates inside the plate. Editing either alone puts every object in
-the wrong place, and nothing will error.
-
-The generator depends on the **codixel** skill at
-`~/.claude/skills/codixel/core/pixel.js`, which is outside this repo. If that
-path moves, `kit.cjs` is the single place to fix.
-
-### 12.2 Palette
-
-Apollo 46 by AdamCYounis, as six-step ramps per hue plus a ten-step neutral.
-**Lospec states no licence for this palette.** That needs confirming before the
-site goes commercial — it is the one open legal question in the set.
-
-This palette is for the artwork only. It does not replace §2.1, which still
-governs the site's own tokens, and no Apollo colour may leak into the CSS.
-
-Every object carries one warm dark outline, `tan[0]` `#4d2b32`, rather than a
-per-hue outline. That single change did more to make the set read as one family
-than any other.
-
-### 12.3 What is on each shelf
-
-| Shelf | Object | Stands for |
-| --- | --- | --- |
-| Product Design | `matryoshka` | Making a Sensor Station Navigable |
-| | `swatch-fan` | Sensor Library (a paint-chip fan deck) |
-| | `ring-binder` | EHIE Process Map |
-| | `guide-volumes` | Guide, both parts, as one object |
-| | `twist-timer` | ADHD co-design |
-| | `filing-cabinet` | Filling Cabinets to Fingertips (phone against the front) |
-| UX Research | `brass-compass` | PeacePath |
-| | `scroll-map` | Campus Spaces |
-| | `swiss-army-knife` | Intuit |
-| | `reading-glasses` | ElderEase |
-| Visual Design | `framed-canvas` | NGMA |
-| | `sweet-jar` | Sugar Rush |
-| About | `film-canister` | Photography |
-| | `passport` | About |
-
-The figure in the chair links to About and is a target like any object.
-
-`objects.cjs` still holds `books`, `book-stack`, `succulent` and `desk-clock`
-from the version that used scenery. They are drawable but unplaced.
-
-### 12.4 Why a renderer and not hand-authored SVG
-
-Two landing-page attempts were rejected as looking AI-generated. The cause was
-not layout: it was flat two-colour SVG diagrams written as text and never
-looked at. Artwork that is never rendered is reliably mediocre.
-
-So the rule is: **render and look, every time.** Every object here was drawn,
-rendered, inspected and corrected, usually several times over.
-
-Measure as well as look. `P.edgeCheck` must report no nubs, one-pixel strips or
-holes in a silhouette, and `P.colorCount` must show no colour over about half
-the object — a single dominant colour means the shading never used its ramp.
-
-### 12.5 Failure modes that do not raise an error
-
-Each of these has already cost real time. All produce wrong art silently.
-
-- **`rect` in codixel's core is `(x0, y0, x1, y1)` with an exclusive far edge,**
-  not `(x, y, w, h)`. Read as width and height it draws small boxes in the wrong
-  places. `kit.cjs` wraps it as `box()` with inclusive corners; use that.
+- **codixel's `rect` is `(x0, y0, x1, y1)` with an exclusive far edge,** not
+  `(x, y, w, h)`. Read as width and height it draws small boxes in the wrong
+  places.
 - **`P.col` mis-parses hex strings.** `P.col('#e8c170')` returns `0xFF080000`.
-  Build colours with `P.rgb`; `kit.cjs` does this in `C()`.
-- **A duplicate `OBJ['name']` assignment.** The last one wins, so edits to an
+  Build colours with `P.rgb`.
+- **A duplicate `OBJ['name']` assignment.** The last wins, so edits to an
   earlier definition appear to do nothing.
 - **Draw order is the whole silhouette.** Hair drawn after the torso becomes a
-  cloak; sweets drawn after the jar base is rounded spill out of the glass.
-  Anything that should sit behind must be drawn first, and anything clipped
-  needs an explicit mask.
+  cloak; sweets drawn after a rounded jar base spill out of the glass.
 
-### 12.6 Constraints the grid imposes
+### 12.3 What the grid would not allow
 
-One clear subject per object. Three nested dolls did not fit; two do. Below
+One clear subject per object. Three nested dolls did not fit; two did. Below
 about 9px half-width a curved profile stops surviving pixel rounding and reads
 as a slab.
 
-Everything on a shelf is drawn **front-on and sits on a common baseline.** A
-mixed set of three-quarter and dead-on views reads as a mistake once the objects
-are lined up. A concertina document was abandoned for this reason: folds only
-read at an angle, and at an angle it broke the rule.
+Everything had to be **front-on, on a common baseline.** A mixed set of
+three-quarter and dead-on views reads as a mistake once the objects are lined
+up, which is why a concertina document was abandoned: its folds only read at
+an angle, and at an angle it broke the rule.
 
-### 12.7 The interaction
+### 12.4 Why the whole direction came out
 
-`Room.jsx` renders the plate, then each sprite as an absolutely positioned
-element whose box is a **percentage** of the plate, so the scene scales with its
-container and nothing drifts.
+The objects themselves were never the problem. The scene around them was:
+Urvi's verdict on the finished room was "this is all bad, none of it is good",
+and specifically that the hand-animated wave "looks very AI". A bitmap face
+for the hover labels was tried and made it worse, reading as game UI rather
+than as a designer's portfolio.
 
-- `image-rendering: pixelated` is load-bearing. Without it the browser smooths
-  every sprite and the look collapses.
-- Hovering or focusing a target adds `is-hot` to the room. Everything but the
-  target softens to `blur(2.2px)`, and `.room__scrim` fades in over the scene.
-- **The scrim is the whole trick.** It is a radial gradient centred on the lit
-  object, white at the centre running to a warm cream at the edges, composited
-  with `mix-blend-mode: multiply`. White multiplies to nothing, so the object
-  you are looking at is untouched and only its surround picks up the amber.
-- Two earlier passes dimmed the sprites with `opacity` instead. Over a white
-  page that bleaches rather than recedes, and Urvi rejected both as cold
-  (2026-12-23). **Do not reintroduce an opacity fade here.** `.room` carries
-  `isolation: isolate` so the multiply cannot reach the page behind it.
-- Stacking matters: bg 0, items 1, scrim 2, lit item 3, label 4. The lit item
-  has to clear the scrim or it gets tinted with everything else.
-- The label is `--room-label` (Space Grotesk). Urvi rejected a serif, then
-  Inter, then Silkscreen (2026-12-23). The bitmap face failed for a reason
-  worth keeping: it doubled down on the pixel novelty and made the label read
-  as game UI. The room is a pixel illustration inside a design portfolio, not a
-  game, and the typography should say so.
-- Objects also cast **contact shadows** onto their board, and each board casts
-  a soft dithered shadow on the wall. Without them everything looks pasted on,
-  which is a large part of what reads as generated.
-- The label is centred on its object with its centre clamped to 17–83% of the
-  plate, so a title on an end object cannot hang off the page.
-- Objects low in the scene flip their label above themselves, or it lands on
-  whatever follows the room.
-- Scenery has no `href`, renders as a `div` with `aria-hidden`, and stays out of
-  the tab order. Linked objects are real buttons, so they take focus and fire on
-  Enter.
-- `prefers-reduced-motion` drops the blur and the lift and dims only.
+The replacement went the other way entirely: twelve abstract marks Urvi drew
+in Figma, no scene, no colour, no characters. See
+[§13](#13-the-project-symbols). **The lesson that carried across is §12.1**,
+which is why the marks were measured against that export rather than eyeballed.
 
-Sprite paths are built from `import.meta.env.BASE_URL` in JS, never as a CSS
-`url()`. See §7.2 and §9.4.
-
-### 12.8 The wave
-
-Thirteen poses in one strip, `public/room/girl-sheet.png`, packed by `P.pack`
-in one row so the page only ever shifts it along x. Frame 0 is idle, 1 to 4
-raise the arm, 5 to 12 are one wave cycle. `Room.jsx` steps frames at 70ms,
-about 14fps; faster reads as jitter.
-
-**The arm is two posed bones, not drawn frames.** `figure.cjs` holds `UL` and
-`FL` (upper arm and forearm) and every pose is a pair of angles, so each frame
-is the same arm somewhere else and the motion is continuous. The first version
-was two hand-drawn pictures the page swapped between, which snapped because
-nothing connected them.
-
-Things that each cost a pass, and will again if undone:
-
-- **A limb is a tapered capsule**, drawn by `limb()`, not a fixed-width line. An
-  untapered arm reads as a sausage.
-- **The hand's fingers are creases inside one solid mass**, not gaps in the
-  silhouette. At eight pixels across a gap is one pixel and `P.smoothEdge`
-  fills it straight back in, so a hand drawn with real gaps comes out a mitten.
-- **The resting hand is a different hand.** The open palm is drawn fingers-up
-  and is only correct once the forearm is above horizontal, so `pose.fore > 0.5`
-  switches to a curled one.
-- **The figure's face needs brows and light in the eyes.** With neither, and a
-  five pixel mouth, it read as sad. The eyes are three by four with a catchlight
-  and a lit lower lid, the brows arch up, the smile is seven pixels with the
-  corners clear of the middle, and the cheeks sit below the eyes rather than
-  beside them.
-- **Timing is `P.ease`, not even spacing.** `sine` spreads the raise; the wave
-  itself is a sine on the forearm angle, which puts the hand at full speed
-  through the middle of the sweep and at a stop at each end. Evenly spaced
-  frames are what make an animation look mechanical.
-- **The arm is drawn in front of the torso, not behind it.** It used to sit at
-  step 2, before the body, so at rest it disappeared behind the figure's back
-  and only the hand showed by the lap.
-- Letting go runs the raise backwards rather than cutting, so the arm comes
-  down instead of vanishing. `prefers-reduced-motion` holds a single raised
-  frame and never steps.
-
-Check motion on the frame sheet, never on a single capture:
-`node tools/room/figure.cjs <dir>` writes a numbered sheet and a GIF.
-
-### 12.9 Ambient motion
-
-The room is meant to feel inhabited rather than laid out, so three things move
-without being touched. All of them are sprite strips stepped in `Room.jsx`,
-same as the wave, and all of them stop under `prefers-reduced-motion`.
-
-| What | Source | How |
-| --- | --- | --- |
-| A swaying plant | `tools/room/plants.cjs` | 14 frames |
-| A side table with a steaming mug | `tools/room/sidetable.cjs` | 16 frames |
-| A puppy crossing the floor | `tools/room/puppy.cjs` | 8 walk, 8 stand |
-| The pendant lamp, swinging | `tools/room/lamp.cjs` | 24 frames |
-| Clouds drifting past the window | `tools/room/window.cjs` | one strip, slid by CSS |
-
-Only the light the lamp throws is baked into the plate. Everything else that
-moves is its own layer.
-
-**The plants.** Each frond is drawn once, straight, then warped onto a posed
-spine with `P.bend`. The spine carries both the frond's resting arc and the
-travelling sine from `P.wave`, so one call does the shape and the motion
-together. `P.wave`'s `from` holds the base still and builds to full travel at
-the tip, which is how a leaf behaves: the stem barely moves, the end whips.
-
-Two rules here, both of which cost a pass:
-
-- **Do not `P.trim` an animation frame.** Trim crops to content, so a swaying
-  frond changes the frame's size, which breaks `P.pack` and `P.gif` outright
-  and would make the plant jump around its own box. The fixed buffer is the
-  anchor.
-- **Give each moving thing a different period and a different start frame.**
-  Two things on one loop at one speed move in lockstep and read as mechanical.
-- `frondSprite` is thin blades and suits the tall plant. `leafSprite` is a slim
-  stem with a blade that swells and tapers, and is there for broad-leafed
-  plants; nothing in the room uses it at the moment.
-
-**The side table** fills the right-hand corner. Two plants were tried there
-first and made the two corners rhyme rather than furnish the room.
-
-Its steam is **drawn after `P.outline`, never before**. Steam is isolated
-single pixels, which is exactly what `P.smoothEdge` removes and what
-`P.outline` would ring in dark ink; a first pass drew it first and it vanished
-from every frame. The mug's handle is a ring of small discs rather than a disc
-with a hole, because nothing here can punch a hole back out of a filled shape.
-
-**The lamp** is a pendulum hinged at the ceiling. Every frame draws the cord
-and the shade along one tilted axis rather than rotating a finished sprite:
-turning drawn pixel art by two degrees breaks its lines and makes the edges
-crawl. The cord is drawn **after** `P.outline`, because a three pixel cord with
-an outline either side is mostly outline and reads warm brown, not dark grey.
-
-**The light it throws** is an ordered dither of `tan[5]` over the wall, the
-floor and the rug, in a cone that widens as it falls. Two things matter:
-
-- **Warm cream, not amber.** A white wall has no tone between it and amber to
-  interpolate through, so however sparse the dither, amber reads as yellow
-  dots. `tan[5]` is one step off white, and over the wood floor it lightens,
-  which is also what light does.
-- **The gradient is density, not colour**, through an **8x8** Bayer matrix. A
-  4x4 leaves a visible grid at these densities, and a peak density of 1.0 is a
-  solid yellow blob. `LIT` caps it at 0.62.
-
-**The window** is a sky strip twice the tile period wide, slid left by exactly
-half itself with a CSS animation and wrapped, with the glazing bars laid over
-the top so the clouds pass behind them. A sprite strip would want a hundred-odd
-frames of a 151 by 183 pane for a smooth drift, which is several megabytes for
-a loop CSS does on its own.
-
-Two rules keep the wrap invisible, and both were found by breaking it:
-
-- **The tile period must be EVEN**, and it is not the pane's width. The sky and
-  the clouds dither on `(x + y) % 2`, so an odd period puts every repeat on the
-  opposite checker phase. The pane is 151 wide, so the period is 152 and the
-  extra column never shows.
-- **Each cloud is drawn four times**, one period apart, including one off each
-  end. Drawing two was not enough: a cloud near either edge spilled past the
-  buffer on one side and was clipped, so that column stopped matching.
-
-`window.cjs` checks the tile itself and prints whether it holds. Run it after
-any change there.
-
-**The puppy.** He walks between `from` and `to`, stands and wags, turns, and
-goes back. He is drawn facing right only; the page flips him with `scaleX`.
-
-His position advances **on the same tick as his walk frame**, not on every
-animation frame. A pixel sprite should move in whole pixels rather than slide
-through fractions of one, and it holds this to about eleven updates a second
-instead of sixty.
-
-He stands rather than sits. A side-on sit needs the rump on the floor and the
-chest well above it, and at this size every attempt merged the haunch, the
-torso and the head into one mass. The head is a separate piece from the body
-for this reason: a sitting dog and a walking dog share a head but not a torso.
-
-### 12.10 Not done yet
-
-There is no touch story **in the room or the strip**. Hover does nothing on a
-phone; the click still routes, but the labels never appear. Only the scatter
-has a phone layout, and it works by showing every caption at once.
-
-The shelf objects do not move. Only the figure, the plants and the puppy do.
-
-The scene is still more evenly spaced than a drawn room would be: the shelves
-are regular, and little overlaps or sits at a different depth. This is the one
-criticism the strip and the scatter were both built to answer.
-
-**The reference images are not cleared for use.** The puppy and the pixel-girl
-references are watermarked Shutterstock previews and the plant is Vecteezy.
-Every sprite is drawn original and the references were only ever a measured
-style spec, but that has to be true on the record before anything ships.
-Apollo 46's licence is also unresolved: lospec.com states none.
-
-### 12.11 The shelf strip
-
-One long bench you scroll sideways. `tools/room/strip.cjs` composes it,
-`src/components/Shelf.jsx` renders it, `public/shelf/` and
-`src/shelfManifest.json` are generated, and the CSS is the `THE SHELF STRIP`
-section of `global.css`.
-
-Four things are measured off the reference and are the point of it:
-
-1. **One continuous horizontal line.** No wall, no floor, no corner, no window.
-   Everything hangs off the plank.
-2. **The plate is transparent.** Only the bench and its shadows are drawn, so
-   the page's own ground is the ground and the strip has no edge of its own.
-3. **Uneven rhythm.** Clusters of two and three separated by wide breaks.
-   Evenly spaced objects are exactly what made the four shelves read as
-   generated.
-4. **The ground is implied by shadows, never drawn.** A dithered ellipse under
-   each leg and the chair does the whole job.
-
-Things that cost time:
-
-- **Nothing stands on the ground except the figure and the puppy.** A side
-  table was tried beside the bench and its top landed level with the plank, so
-  the two furniture lines collided. The mug was the part of that table worth
-  keeping and it stands on the bench now, as `mug()` in `sidetable.cjs`.
-- **`LEAD`** is 86px of blank board before the first object. Without it the
-  chair sits against the viewport's left edge and loses a leg to the edge fade.
-- **No linked object may overlap another.** Two buttons sharing a box steal
-  each other's hover, and the bug is invisible until you try it. The generator
-  throws on an overlap rather than letting it ship.
-- **The caption sits in a gutter below the plate.** The band above the bench is
-  only as tall as the plant, so a label up there lands on the art.
-- **The light pool is on the plank's top two rows only.** Spread over the whole
-  ten-pixel board the dither had nowhere to gradate and read as grit.
-- `lamp()` takes a **`drop`** argument now. The room hangs it from a real
-  ceiling at the old 160; the strip has no ceiling and hangs it short so the
-  cord runs off the top of the plate.
-
-**Unfinished:** the warm multiply scrim the room uses draws a hard warm
-rectangle here, because a multiply over a transparent plate tints the empty air
-as well as the art. The scatter solves the same problem by blurring only; this
-has not been changed over yet.
-
-### 12.12 The scatter
-
-Fourteen objects loose on a white field. `tools/room/scatter.cjs` composes it,
-`src/components/Scatter.jsx` renders it, `public/scatter/` and
-`src/scatterManifest.json` are generated, and the CSS is the `THE SCATTER`
-section of `global.css`.
-
-Measured off aryabhushan.com at 1440x900, and all of it deliberate:
-
-- **A jittered grid.** Eleven objects on the reference sit in a loose four by
-  three. It is a grid, which is why it reads as deliberate, and every slot is
-  nudged off it, which is why it does not read as a grid.
-- **Art between 76 and 217 pixels**, drawn at 1:1. The size range is wide and
-  it is what keeps the field from looking like an icon sheet.
-- **A numbered badge** at each object's top left, in reading order. That device
-  is what makes a scatter read as an index rather than confetti. It hides on
-  hover.
-- **The name and one sentence** sit in the scatter as a fifteenth object,
-  bottom left, not as a header band. They blur with everything else.
-- **One screen.** The reference's document is exactly its viewport.
-- **Nothing moves.** No CSS animation anywhere on the page, and that stillness
-  is most of why it reads as considered.
-- **The hover is blur only.** No tint, no dim, no colour shift. The room's warm
-  veil needs an opaque plate to sit on; here it would draw a rectangle on a
-  page that has no edges.
-
-Two constraints of our own:
-
-- **Integer display scales only, 2x to 4x.** Every object came off a 64x64 grid
-  so the intrinsic sizes barely vary, and the range has to come from the
-  display scale. A fractional scale gives some source pixels two screen pixels
-  and their neighbours three, and the object visibly wobbles.
-- **The generator throws on an overlap.** A scatter is only loose if you can
-  tell the objects apart, and at fourteen objects a one percent nudge is enough
-  to make a pile. `PAD` is the clear margin every object keeps.
-
-The phone layout is a two-column grid, as the reference's is. Unwinding the
-scatter for it has to be done **wholesale**: the component sets `left` and
-`top` inline as percentages, and a relatively positioned box still honours
-them, so the items got shoved right by their own authored x and the columns ran
-off the screen. The items are `position: static` there, the badge with them.
-
----
-
-### 12.13 The field
-
-**This is the landing page.** The same fourteen pixel objects, extruded into
-3D voxels and lit, arranged around the name on one WebGL canvas. Idle, each
-one bobs and sways on its own phase. Hovering one turns it, lifts it and
-washes the other thirteen out toward the page, and the name in the middle is
-replaced by the project's title and a line about it. Clicking routes.
-
-**Files.**
-
-| File | What it is |
-| --- | --- |
-| `tools/three/voxelize.cjs` | Reads `public/scatter/*.png` and writes `src/voxels.json`: per object, a palette, a cell index per pixel and a depth per pixel. `npm run art:voxels` |
-| `src/voxels.json` | 14 objects, 25,107 voxels, 92kB. Generated. Do not hand-edit |
-| `src/three/voxel.jsx` | Turns a record into one `InstancedMesh`, one cube per pixel |
-| `src/three/kit.jsx` | The lighting rig, plus lathe/slab/tube helpers the parked §12.13 models use |
-| `src/three/layout.js` | Where each object sits, wide and narrow, and where each one links |
-| `src/components/Field.jsx` | The canvas, the per-object animation, the hover, the name block |
-| `src/components/ObjectSheet.jsx` | A contact sheet of all fourteen on `/lab/objects`, for working on them |
-| `tools/three/shotserver.cjs` | Receives canvas captures so a WebGL render can actually be looked at |
-| `tools/three/measure.js` | Projects every object to screen pixels and reports clipping and overlaps |
-
-**The objects are the pixel art, not new models.** The first attempt modelled
-all fourteen from lathes, bevelled slabs and swept tubes. It renders well and
-it is kept at `/lab/clay` and in `src/three/objects.jsx`, but it was the wrong
-answer: smooth solids read as clay, not as the same family as the rest of the
-site. Extruding the sprites keeps the drawing, the palette and the hand
-shading exactly as approved and only adds the dimension.
-
-**The depth profile is the whole trick.** A flat extrusion is a rubber stamp:
-turn it ten degrees and it is obviously a sheet on edge. Each pixel's depth
-comes instead from its Chebyshev distance to the nearest hole or silhouette
-edge, ramped over `RAMP` = 7 pixels from `DMIN` = 2 to `DMAX` = 11. The object
-gets a rounded cross-section built out of square columns, and the hand-drawn
-outline stays shallow, so it still reads as an outline rather than a wall.
-
-**Things that cost real time here:**
-
-- **A screenshot of this canvas is blank.** The preview pane does not
-  composite WebGL, so a field full of objects photographs as white. Reading
-  the pixel buffer proves it is drawing; it says nothing about how it looks.
-  `tools/three/shotserver.cjs` plus a `drawImage` onto a 2D canvas is how to
-  actually see a render. This is [§10](#10-verifying-a-change)'s rule in a new
-  costume.
-- **R3F needs the tab fronted.** In a background tab the resize observer never
-  fires, the canvas stays at its default 300x150, and nothing renders. Front
-  the tab before measuring anything.
-- **Never fade a voxel object with opacity.** A half-transparent object shows
-  you its own interior faces, so 25,000 cubes turn into static. The recede is
-  `emissive` up and `color` down, which keeps every object fully opaque and
-  walks it toward white.
-- **A continuous turntable on hover is wrong**, however obviously it says
-  "3D". A second in and you are looking at the back of a passport. Every one
-  of the fourteen is drawn to read from one angle, so the hover turns 0.52
-  radians and holds, breathing.
-- **Fourteen sprites all square-on read as fourteen stickers.** Each object
-  stands at a yaw derived from its seed, `REST_YAW` = 0.2, so the extrusion
-  shows before anyone touches anything.
-- **The margins are a fraction, not a constant.** The desktop frustum is 10.8
-  world units wide and the phone's is 3.3, so a flat 0.74 either side eats
-  half the phone and put the name under the compass. `MARGIN_MAX` caps each
-  margin at 12% of that axis.
-- **Objects are measured, not placed by their origin.** The sprites are
-  trimmed to their own ink, so they arrive 63x27 or 34x53. `Field.jsx` boxes
-  each one, centres it and normalises it to one world unit on its longest
-  side, which is what makes the `s` column in `layout.js` mean anything.
-
-**The keep-out box is asserted, not eyeballed.** `layout.js` throws at module
-load if any object sits inside the middle of the field, because a name with an
-object behind it is the one failure that makes the whole page look
-unconsidered. It also throws on a duplicate or a missing link.
-
-**Weight.** three.js is most of this page. `src/components/Field.jsx` is a
-`lazy()` import and the `/lab/*` routes are too, which keeps the main chunk at
-534kB (189kB gzipped, unchanged from before the 3D) and puts three in a
-930kB (236kB gzipped) chunk that only the landing page pulls. drei was dropped
-entirely: its `<Environment>` was the only thing importing it, and on matte
-voxels with no specular it bought nothing visible.
-
-**Type.** Newsreader for the name and the project titles, Inter underneath.
-Space Grotesk, which the pixel directions used, is deliberately absent: a
-display face and a characterful sans in the same small space argue.
-Newsreader is itself a stand-in for Self Modern, which `src/fonts.js` loads
-and `public/fonts/` does not yet contain — see [§9.4](#94-vite-does-not-rewrite-absolute-public-asset-urls-in-css).
-
-**Accessibility.** A canvas takes no focus and reads as nothing, so the same
-fourteen destinations exist under it as real links in `.field__index`,
-visually hidden rather than `display: none` so they stay in the tab order and
-show on focus. Touch has no hover, so the first tap on an object names it and
-the second navigates. `prefers-reduced-motion` stops the bob, the sway and the
-hover breathing; the turn and the recede still happen.
-
----
 ## 13. The project symbols
 
 Twelve flat geometric marks, one per project, for a landing page in the manner

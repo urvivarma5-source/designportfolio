@@ -52,11 +52,11 @@ export const content = {
   // Real copy is in, so the placeholder note is hidden.
   phNote: null,
 
-  // The scatter landing page's name block. It sits in the scatter as if it
-  // were a fifteenth object, so it has to stay as short as a label: a name
-  // and one sentence, never more. See DESIGN.md §12.
-  // The landing field's name block. Read by src/components/Field.jsx, and by
-  // the parked src/components/Scatter.jsx on /lab/scatter.
+  // A name and one sentence. It was the name block for the 3D object field,
+  // which sat inside the scene as if it were a fifteenth object, so it had to
+  // stay as short as a label. Those pages were deleted on 2026-12-29; this is
+  // kept because the copy is good and short, and nothing else holds a one-line
+  // version of it. Nothing reads it today.
   field: {
     name: 'Urvi Varma',
     bio: 'Product designer trained as an architect, working across research instruments, public services and the systems behind them.',

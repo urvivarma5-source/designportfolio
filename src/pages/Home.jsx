@@ -13,10 +13,10 @@ import WorkGrid from '../components/WorkGrid'
 // name on the landing page twice at display size. Hero.jsx is untouched and
 // still builds; DESIGN.md §13.8 lists what came off the page with it.
 //
-// The landing directions tried before the marks are parked, not deleted, and
-// all still build: the 3D object field on /lab/field, the pixel room on
-// /lab/room, the scrolling bench on /lab/shelf, the scatter on /lab/scatter.
-// See DESIGN.md §12.
+// The landing directions tried before the marks (a pixel living room, a
+// scrolling bench of objects, a scatter, a 3D object field) were parked on
+// /lab routes for a while and deleted on 2026-12-29. DESIGN.md §12 keeps what
+// each one taught; the code is in git history.
 export default function Home() {
   return (
     <>

@@ -1,5 +1,0 @@
-const { P, report } = require('./kit.cjs')
-const { OBJ } = require('./objects.cjs')
-const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(OBJ)
-const items = names.map(n => { const o = OBJ[n](); report(n, o); P.save(o, n+'.png'); return { buf:o, label:n, scale:4 } })
-P.save(P.sheet(items, { cols: 5, gap: 14 }), 'sheet.png')
