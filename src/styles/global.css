@@ -4809,6 +4809,50 @@ body:has(.about) {
   margin: 0 auto calc(12px * var(--sm-k));
 }
 
+/* ---------- the symbol's ring, round the case-study icons ---------------- */
+/* Urvi, 2026-12-29: "adapt my existing graphics to the new symbol based
+   visual design ... i dont wanna get rid of the current graphics all
+   together, just want to incorporate some elements for cohesion."
+
+   The landing marks are built from two shapes and two only: a solid disc and
+   a ring (§13.8). The ring is the one that transfers. It encloses a
+   pictogram without touching it, so the fifteen icons Urvi drew survive
+   exactly as drawn and the page still reads as the same family as the marks
+   on the landing grid and the work cards.
+
+   Four other treatments were built and rendered into a real card at real
+   size before this one was picked. A solid disc with the icon knocked out
+   was closest to the marks and lost the pictogram's detail at 58px. A ring
+   with four orbiting dots was the most literal borrow and read as a
+   crosshair. A dot cluster under the icon read as an afterthought. Simply
+   thickening the strokes did not connect to the marks at all.
+
+   WHY IT IS PURE CSS. The icons are <img>, so nothing inside them can be
+   restyled, but a ring needs nothing inside them: it is a border on the
+   element and padding to hold the artwork off it. Nothing in
+   src/assets/smarter/ changes and the treatment comes off in one block.
+
+   THE SIZE DOES NOT MOVE. `border-box` keeps the icon's outer box at the
+   74px and 66px the rhythm is built on; the pictogram inside goes to ~0.62
+   of it, which is the ratio the prototype was judged at.
+
+   SCOPED TO ONE PAGE, deliberately. Urvi asked for the sensor library
+   first, so this hangs off `.sm--symbol-icons`, set on that page's article.
+   Rolling it out to the navigator and the EHIE map is adding the one class
+   to each. */
+.sm--symbol-icons :is(.sm-stat__icon, .sm-prob__icon, .sm-meta__icon) {
+  box-sizing: border-box;
+  width: calc(74px * var(--sm-k));
+  border: calc(3px * var(--sm-k)) solid var(--sm-orange);
+  border-radius: 50%;
+  padding: calc(11px * var(--sm-k));
+}
+
+.sm--symbol-icons .sm-meta__icon {
+  width: calc(66px * var(--sm-k));
+  padding: calc(9.5px * var(--sm-k));
+}
+
 .sm-meta__title {
   font-size: max(12px, calc(28px * var(--sm-k)));
   font-weight: var(--display-wght);

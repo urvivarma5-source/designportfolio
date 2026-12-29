@@ -28,8 +28,12 @@ export default function SmarterLib() {
   const { hero, stats, metas, challenge, requirements, ia, browse, compare,
     submit, system, testing, redesign, booth, open } = smarterLib
 
+  // `sm--symbol-icons` puts the marks' ring round the icon set, so the
+  // pictograms Urvi drew read as the same family as the landing symbols
+  // without being replaced. Sensor library only for now, at Urvi's
+  // instruction (2026-12-29); see DESIGN.md §4.13.
   return (
-    <article className="sm">
+    <article className="sm sm--symbol-icons">
       <Hero drawing="lib" hero={hero} />
 
       <section className="sm-sec">

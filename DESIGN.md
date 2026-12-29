@@ -1188,6 +1188,33 @@ tabs rather than steps. Both pass `set`, which adds `.sm-chips--set` and takes
 the arrows out. Reach for `set` whenever the items are a set: the default is
 the sequence, because that is the harder thing to draw.
 
+**The icons wear the marks' ring.** Urvi, 2026-12-29: "adapt my existing
+graphics to the new symbol based visual design we have going on, i dont wanna
+get rid of the current graphics all together, just want to incorporate some
+elements for cohesion." The landing marks are built from two shapes only, a
+solid disc and a ring (§13.8); the case-study icons are thin literal
+pictograms in `--sm-orange`. The ring is the element that transfers, because
+it encloses a pictogram without touching it: all fifteen icons survive exactly
+as drawn and the page still reads as the marks' family.
+
+It is a border and padding on the `<img>`, nothing more. The icons are
+`<img>`, so their insides cannot be restyled, but a ring needs no access to
+their insides. Nothing in `src/assets/smarter/` changes and the whole
+treatment lifts out as one block. `border-box` holds the outer box at the
+74px and 66px the rhythm is built on, so no spacing moves; the pictogram
+inside drops to about 0.62 of the box.
+
+Four other treatments were built and rendered into a real card at real size
+before this one was chosen, which is the only way to judge it: a solid disc
+with the icon knocked out was nearest the marks and lost the pictogram at
+58px; a ring with four orbiting dots was the most literal borrow and read as
+a crosshair; a cluster of dots beneath the icon read as an afterthought;
+thickening the strokes alone connected to the marks not at all.
+
+Scoped to `.sm--symbol-icons` on the sensor library's `<article>`, because
+Urvi asked for that study first. Rolling it out to the navigator and the EHIE
+map is adding the one class to each page.
+
 **No card is ever left alone in a row.** Urvi's rule, 2026-09-26: "never have
 overflow items like this. all case studies should be presentation ready." A
 grid sized with `auto-fit` picks its columns from the width available and
@@ -2507,6 +2534,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The case-study icons wear the marks' ring.** Urvi, 2026-12-29: adapt the existing graphics to the symbol language rather than replace them. A border and padding on the `<img>`, so no asset changes and the outer box does not move. Five treatments were rendered into a real card at real size and judged there; the reasoning and the four rejects are in §4.13. Scoped to `.sm--symbol-icons`, sensor library only, at Urvi's instruction (§4.13, global.css, `SmarterLibPage.jsx`) |
 | _pending_ | **A local-only debug panel.** Urvi asked for one whose controls change over time, starting with a slider for the scrawl's stroke thickness. Adding a control is one entry in `src/debug/controls.js`; the panel builds itself from that array. Each control writes a CSS custom property on `<html>` and the stylesheet reads it with the shipped value as its fallback (`var(--scrawl-w, 18px)`), so the property is normally unset, the panel only ever adds an override, and Reset removes it rather than setting it back. Values persist in `localStorage`; **Copy CSS** is how a value that survives the squint gets back into `global.css`. Gated twice so it cannot reach the live site: a hostname test in `main.jsx`, and a dynamic `import()` so Vite splits it into its own chunk. Verified on the built output, main bundle has no occurrence of `uv-debug-root` and the panel is a separate 2.8kB chunk; the hostname test is what lets it still work under `npm run preview`. New §14, Open threads becomes §15 (§14, `src/debug/`, `src/main.jsx`, global.css THE DEBUG PANEL) |
 | _pending_ | **Each case study carries its own symbol as the way back up.** Urvi, 2026-12-29. `src/components/ToTop.jsx`, mounted once in `Project.jsx`, so all seven get it and none of them knows about it. It draws the same `Mark` the landing grid and the work cards draw, and the hover is not re-stated: `.totop--<tint>` sets `--m-hot` on the same lines as `.marks__item--<tint>`, and the selector joins the one hover-colour block, so the three places a symbol appears cannot drift. No chrome, because every other mark on the site sits directly on the page. It waits for 0.8 of a viewport, and while hidden it is `visibility: hidden`, `tabIndex -1` and `aria-hidden`, so it is neither an invisible tab stop nor a click target over the content. Not mounted on a stub. Verified on all seven: correct symbol and correct tint each, hover reaching #00a860 on the sensor library, and the click returning to 0 (§13.13, `src/components/ToTop.jsx`, `src/pages/Project.jsx`, global.css THE SCROLL-TO-TOP MARK) |
 | _pending_ | **The SMARTER section gap was 212px and is now 128px.** Urvi: "gaps are huge, resolve that". `.sm-sec` had been given TCTD's `clamp(104px, 15vw, 212px)` with the comment "TCTD's `.cs-sec` rhythm exactly", but that number is measured off TCTD's *exported artwork*, which carries ~110px of its own whitespace above each label and ~106px below its last ink (§9.22). The SMARTER pages are written rather than extracted, so there was no artwork whitespace to reproduce and the figure was simply inherited. Measured at 1440: 212px between sections against a largest in-section gap of 52px, a ratio of 4:1. Now `clamp(72px, 9vw, 128px)`, which is 2.5x the internal maximum. Affects all three SMARTER pages. TCTD's own `.cs-sec` is left at 212px, where the measurement is real (§4.13, global.css) |
