@@ -5018,96 +5018,139 @@ body:has(.project) {
   flex-basis: calc(160px * var(--sm-k));
 }
 
-/* THE SPINE (§03). One set of things on the left, the surfaces it drives on
-   the right, joined by a rule and a bracket. A bracket rather than curves,
-   because a bracket survives any width without distorting. */
-.sm-spine {
-  display: grid;
-  /* Both halves hug their content rather than taking a third each. At 1fr
-     the five domains left most of a very wide card empty, which the larger
-     type made obvious. */
-  grid-template-columns: minmax(0, max-content) calc(44px * var(--sm-k)) minmax(0, max-content);
-  justify-content: start;
-  align-items: center;
-  margin: calc(30px * var(--sm-k)) 0 calc(34px * var(--sm-k));
+/* THE COVERAGE MATRIX (§03). Replaced the spine, which was a dashed box of
+   five domains joined by a line to a bracket of three surfaces. Urvi,
+   2026-12-29: "improve these graphics, why are they so poor." The frame was
+   borrowed from the stat cards and meant nothing here; the line left the box
+   at no particular item and arrived at no particular surface, so it asserted
+   a relationship without showing one; and it spent the page's full width to
+   say "five, then three", which is the sentence above it. A matrix says the
+   same thing and can be checked against the shipped screens. */
+.sm-mx {
+  margin: calc(26px * var(--sm-k)) 0 calc(30px * var(--sm-k));
 }
 
-.sm-spine__set .sm-card__label,
-.sm-spine__out .sm-card__label {
-  margin-top: 0;
+.sm-mx__t {
+  border-collapse: collapse;
+  /* Hugs its content. The row labels are short and the columns narrow, so a
+     full-width table would be mostly gutter, which is half of what made the
+     spine look empty. */
+  width: auto;
+  table-layout: auto;
 }
 
-.sm-spine__items {
-  position: relative;
-  list-style: none;
-  margin: 0;
-  padding: calc(18px * var(--sm-k)) calc(20px * var(--sm-k));
+/* Column heads name the surface, in the small face: the row labels are the
+   content and the columns are the frame. */
+.sm-mx__colh {
+  font-family: var(--small);
+  font-size: max(12px, calc(15px * var(--sm-k)));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sm-teal);
+  text-align: center;
+  vertical-align: bottom;
+  padding: 0 calc(16px * var(--sm-k)) calc(10px * var(--sm-k));
+  white-space: nowrap;
 }
 
-.sm-spine__item {
-  font-size: max(12px, calc(18px * var(--sm-k)));
-  line-height: 1.7;
+/* The two band rows split the shared spine from the local additions. That
+   split is the finding, so it is a labelled rule rather than a gap. */
+.sm-mx__bandh {
+  font-family: var(--small);
+  font-size: max(12px, calc(15px * var(--sm-k)));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sm-blue);
+  text-align: left;
+  padding: calc(18px * var(--sm-k)) 0 calc(7px * var(--sm-k));
+  border-bottom: 1px solid var(--sm-rule);
+}
+
+.sm-mx__t tbody tr:first-child .sm-mx__bandh {
+  padding-top: 0;
+}
+
+.sm-mx__rowh {
+  font-family: var(--body);
+  font-size: max(12px, calc(19px * var(--sm-k)));
+  font-weight: var(--body-wght);
+  line-height: 1.3;
   color: var(--sm-dark);
+  text-align: left;
+  white-space: nowrap;
+  padding: calc(9px * var(--sm-k)) calc(30px * var(--sm-k)) calc(9px * var(--sm-k)) 0;
 }
 
-/* The rule between the two halves. */
-.sm-spine__link {
+.sm-mx__cell {
+  text-align: center;
+  padding: calc(9px * var(--sm-k)) calc(16px * var(--sm-k));
+  /* Load-bearing. `.sm-sr` below is `position: absolute`, and without a
+     positioned ancestor it resolves against the page, not the cell: the
+     hidden spans in columns past the fold then sat outside the viewport and
+     dragged the document to 407px at a 375px width, giving the whole page a
+     horizontal scrollbar. The table scrolls, so its cells must contain their
+     own absolutes. Measured 2026-12-29: 407 -> 375 with this one line. */
+  position: relative;
+}
+
+.sm-mx__marks {
+  display: inline-flex;
+  gap: calc(5px * var(--sm-k));
+}
+
+.sm-mx__dot {
+  width: calc(12px * var(--sm-k));
+  height: calc(12px * var(--sm-k));
+  border-radius: 50%;
+  background: var(--sm-orange);
+}
+
+/* Absent is a short rule, not an empty cell: an empty cell reads as an
+   oversight and a rule reads as a decision. */
+.sm-mx__none {
+  display: inline-block;
+  width: calc(12px * var(--sm-k));
   height: 1px;
   background: var(--sm-rule);
+  vertical-align: middle;
+  opacity: 0.55;
 }
 
-/* The bracket: one vertical rule down the left of the surfaces, and a tick
-   out to each one. */
-.sm-spine__surfaces {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-left: 1px solid var(--sm-rule);
+.sm-mx__note {
+  margin: calc(16px * var(--sm-k)) 0 0;
+  max-width: calc(620px * var(--sm-k));
+  font-size: max(12px, calc(16px * var(--sm-k)));
+  line-height: 1.45;
+  color: var(--sm-blue);
 }
 
-.sm-spine__surface {
-  position: relative;
-  padding: calc(7px * var(--sm-k)) 0 calc(7px * var(--sm-k)) calc(22px * var(--sm-k));
-  font-size: max(12px, calc(18px * var(--sm-k)));
-  color: var(--sm-dark);
-}
-
-.sm-spine__surface::before {
-  content: '';
+/* Visually hidden, still read aloud. Every cell carries its meaning as
+   words, so the table is not a grid of coloured dots to a screen reader. */
+.sm-sr {
   position: absolute;
-  left: 0;
-  top: 50%;
-  width: calc(14px * var(--sm-k));
+  width: 1px;
   height: 1px;
-  background: var(--sm-rule);
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-/* Stacked, the bracket would point at nothing, so it turns into a rule above
-   the surfaces and the ticks come off. */
-@media (max-width: 760px) {
-  .sm-spine {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 620px) {
+  /* Below this the three columns and the longest row label stop fitting.
+     Scrolling beats stacking, because reading across the row is the point. */
+  .sm-mx {
+    overflow-x: auto;
   }
 
-  .sm-spine__link {
-    width: 1px;
-    height: calc(28px * var(--sm-k));
-    margin: calc(10px * var(--sm-k)) auto;
-  }
-
-  .sm-spine__surfaces {
-    border-left: 0;
-  }
-
-  .sm-spine__surface {
-    padding-left: calc(18px * var(--sm-k));
-  }
-
-  .sm-spine__surface::before {
-    width: calc(8px * var(--sm-k));
+  .sm-mx__rowh {
+    padding-right: calc(18px * var(--sm-k));
   }
 }
-
 /* THE BEFORE AND AFTER (§09). Two dashed cards. The side that failed takes
    the same red as the zero-completion bar, so a reader who has just seen the
    0% recognises it without being told twice. */

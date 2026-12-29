@@ -155,10 +155,31 @@ export const smarterLib = {
     lede: [
       'Each sensor holds dozens of attributes. Left flat, that is a wall of text nobody reads to the end. I sorted every attribute into five domains, and made the same five run every surface that shows them.',
     ],
-    domainsLabel: 'The five metadata domains',
-    domains: ['Technical Specs', 'Deployment', 'Data & Network', 'Cost & Quality', 'Documents'],
-    surfacesLabel: 'Drive all three of these',
-    surfaces: ['Detail page tabs', 'Comparison row groups', 'Intake form sections'],
+    // Checked cell by cell against the shipped screens on 2026-12-29, because
+    // a matrix asserts fifteen facts and a tidy one is easy to draw and wrong:
+    //   Detail page    02 Sensor Detail Page.png        six tabs, Community last
+    //   Comparison     03 Comparison Dashboard Filled   the five, no Community
+    //   Intake form    04. Intake_ Technical.png        Manufacturer first, then
+    //                                                   the five with Costs and
+    //                                                   Quality as separate steps
+    // `in` is how many sections that domain takes in that surface: 0 none,
+    // 1 one, 2 split in two. The split is the interesting cell, so it is in
+    // the data rather than in a footnote.
+    matrixLabel: 'The same five, in all three',
+    matrixCols: ['Detail page', 'Comparison', 'Intake form'],
+    matrixShared: [
+      { t: 'Technical specs', in: [1, 1, 1] },
+      { t: 'Deployment', in: [1, 1, 1] },
+      { t: 'Data & network', in: [1, 1, 1] },
+      { t: 'Cost & quality', in: [1, 1, 2] },
+      { t: 'Documents', in: [1, 1, 1] },
+    ],
+    matrixLocalLabel: 'What one surface needs and the others do not',
+    matrixLocal: [
+      { t: 'Community', in: [1, 0, 0] },
+      { t: 'Manufacturer', in: [0, 0, 1] },
+    ],
+    matrixNote: 'Intake splits cost and quality, because filling them in is two jobs and reading them is one. Community is the contribute route from \u00a709. Manufacturer is who is submitting, which only the form needs to ask.',
     after: 'Filters are a separate taxonomy doing a different job. They are the constraints that rule an instrument out, so they are organised by decision rather than by domain.',
     taxonomy: [
       { k: 'Measurement type', v: '9', note: 'Air, soil and water quality, physical properties, weather, biological and chemical agents, motion, physiology' },

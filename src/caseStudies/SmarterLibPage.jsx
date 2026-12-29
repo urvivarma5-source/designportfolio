@@ -13,8 +13,8 @@
 import { smarterLib } from './smarterLib'
 import { shots } from './smarterLibArt'
 import {
-  Ask, Bullets, Cards, Hero, Metas, NCards, Probs, Pull, Results, Roster,
-  Section, Specs, Spine, Stats, Swap, Trace,
+  Ask, Bullets, Cards, Hero, Matrix, Metas, NCards, Probs, Pull, Results,
+  Roster, Section, Specs, Stats, Swap, Trace,
 } from './smarterParts'
 
 const Fig = ({ name, alt, cap }) => (
@@ -58,11 +58,13 @@ export default function SmarterLib() {
 
       <section className="sm-sec">
         <Section {...ia} />
-        <Spine
-          label={ia.domainsLabel}
-          items={ia.domains}
-          surfacesLabel={ia.surfacesLabel}
-          surfaces={ia.surfaces}
+        <Matrix
+          cols={ia.matrixCols}
+          sharedLabel={ia.matrixLabel}
+          shared={ia.matrixShared}
+          localLabel={ia.matrixLocalLabel}
+          local={ia.matrixLocal}
+          note={ia.matrixNote}
         />
         {/* A `sm-lede` paragraph on its own, so the filter taxonomy's
             aside reads at body weight rather than as a caption. */}

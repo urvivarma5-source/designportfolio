@@ -1206,7 +1206,7 @@ something they can see at a glance.
 | Component | Where | The paragraph it replaced |
 | --- | --- | --- |
 | `Trace` | lib §02 | 6 interviews, 8 role flows, 4 factors, each card saying whose work it was. The provenance was being explained twice in prose, because "the team's research, my requirements" is the one thing §02 has to land |
-| `Spine` | lib §03 | One set of five domains and the three surfaces it drives. In prose this is a claim the reader has to take on trust; drawn, it is checkable against the two figures below it |
+| `Matrix` | The IA claim. Which of the seven sections each of the three surfaces carries, read off the shipped screens |
 | `Swap` | lib §09 | The contribute route before and after, carrying the 0% across from §08. `fail` takes the same red as the zero bar, so the reader recognises it without being told twice |
 
 They are HTML and CSS, not drawn SVG, so they reflow, honour `--sm-k`, and
@@ -1429,6 +1429,44 @@ pushed the line back out to 75 characters. It is about 68 again.
 to match the title it shares a line with. **Only font sizes moved**: the same
 `calc()` values are used for padding and margin throughout the block and
 those are untouched.
+
+#### The spine became a matrix, because a diagram should be checkable
+
+Urvi, 2026-12-29: "improve these graphics, why are they so poor." §03 drew a
+dashed box holding five domains, a line across the page, and a bracket
+holding three surfaces. Three things were wrong with it:
+
+- **The dashed frame was borrowed and meant nothing.** It is the stat cards'
+  frame, where it marks a card. Round a list it is just decoration.
+- **The connector asserted a relationship without showing one.** The line
+  left the box at no particular domain and arrived at no particular surface.
+- **It spent the page's full width to say "five, then three"**, which is the
+  sentence directly above it.
+
+It is now a table: seven rows, three columns, a mark where that surface
+carries that section. **Every cell was read off the shipped screens**, and
+doing that is what turned the diagram from decoration into a finding:
+
+| Surface | Source screen | What it carries |
+| --- | --- | --- |
+| Detail page | `02 Sensor Detail Page.png` | the five, **plus Community** |
+| Comparison | `03 Comparison Dashboard Filled_ Technical.png` | exactly the five |
+| Intake form | `04. Intake_ Technical.png` | the five **plus Manufacturer**, with cost and quality **split in two** |
+
+So "one vocabulary" holds, and each surface then adds only what it alone
+needs. A tidy five-by-three would have been quicker to draw and would have
+hidden that. `in` is a count rather than a flag, so the split shows as two
+marks instead of needing a footnote. Absence is a short rule, not an empty
+cell, because an empty cell reads as an oversight and a rule reads as a
+decision.
+
+**`.sm-mx__cell` must keep `position: relative`.** The per-cell `.sm-sr`
+spans are `position: absolute`, and with no positioned ancestor they resolve
+against the page rather than the cell. The hidden spans in columns past the
+fold then sat outside the viewport and dragged the document to 407px at a
+375px width, putting a horizontal scrollbar on the whole page. The table is a
+scroll container under 620px, so its cells have to contain their own
+absolutes. Measured: 407 to 375 with that one line.
 
 #### Two pieces that were not pulling their weight
 
@@ -2683,6 +2721,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **§03's spine becomes a coverage matrix.** Urvi, 2026-12-29: "improve these graphics, why are they so poor." The dashed box, connector line and bracket are replaced by a seven-row table checked cell by cell against the shipped screens, which turned up that each surface adds what only it needs (Community on the detail page, Manufacturer on the intake form, cost and quality split in two there). `Spine` and `.sm-spine` are gone. `.sm-mx__cell` carries `position: relative` to stop the hidden `.sm-sr` spans dragging the page to 407px at 375 (§4.13, global.css, `smarterParts.jsx`, `smarterLib.js`) |
 | _pending_ | **The scale comes down 12%, the task bars become a dot array, the roles become a roster.** Urvi, 2026-12-29: "improve the quality of the data visualization", the eight roles "looks like an afterthought", and "all the fonts are too big, it all looks very overwhelming and unreadable". Every type step down about 12% keeping the ratios, body leading `1.5` to `1.45`, measure `820pt` to `750pt`. `Results` draws six dots per task instead of a full-width bar and reports "n of 6". New `Roster` replaces `Chips` for the eight roles (§4.13, global.css, `smarterParts.jsx`, `smarterLib.js`) |
 | _pending_ | **The SMARTER type scale gets a hierarchy.** Urvi, 2026-12-29: "I'm unhappy with the CSS, the fonts, the sizing, none of it is seeming good to me." Section title `28pt` to `44pt` (it was 1.17x the body and the same size as three other heading levels), `.sm-h1` `46pt` to `56pt`, body line-height `1.25` to `1.5`, `.sm-lede` measure `980pt` to `820pt` (82 characters to 68), and the four small steps inside a 2px band folded to two. Measured against the Guide throughout. All three SMARTER pages (§4.13, global.css) |
 | _pending_ | **The teal goes bluer, 175 degrees to 190.** Urvi, 2026-12-29: "the teal could be just a slightly more blue". `--sm-teal` `#0f766e` to `#0f6576` and `--sm-band` with it. 185 and 195 were built on the page and rejected: 185 did not register, 195 left teal for a steel blue. It now agrees with `--sm-head` at 194, and the darker hue lifts the teal's own contrast from 5.33:1 to 6.51:1 (§4.13, global.css) |

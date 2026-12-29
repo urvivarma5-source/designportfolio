@@ -436,49 +436,92 @@ export const Trace = ({ items }) => (
 )
 
 /**
- * One set of things, and the several surfaces it drives. Drawn as a card of
- * items, a connector, and a bracketed list of surfaces.
+ * The coverage matrix: which domains appear in which surface.
  *
- * The connector is a rule and a bracket rather than curves, so it survives
- * any width without distorting. Below the stacking breakpoint the bracket
- * turns vertical, which CSS does on its own.
+ * This replaced a dashed box of five domains with a line drawn across to a
+ * bracket of three surfaces. Urvi, 2026-12-29: "improve these graphics, why
+ * are they so poor." Three things were wrong with it. The dashed frame was
+ * borrowed from the stat cards and meant nothing here. The connector left
+ * the box at no particular item and arrived at no particular surface, so it
+ * asserted a relationship without showing one. And it spent the full width
+ * of the page saying "five, then three", which is the sentence above it.
  *
- * This is the IA claim made visible: five domains, and the same five are the
- * detail page's tabs, the comparison grid's row groups and the intake form's
- * sections. Said in prose it is a claim the reader takes on trust.
+ * A matrix says the same thing and is checkable. Every cell was read off the
+ * shipped screens, and doing that turned up the part worth drawing: the five
+ * really are in all three, and each surface then adds what only it needs. A
+ * tidy five-by-three would have been easier to draw and would have hidden
+ * that.
+ *
+ * `in` is a count rather than a flag, so the one domain that splits in two
+ * on the intake form shows as two marks instead of needing a footnote.
  */
-export const Spine = ({ label, items, surfacesLabel, surfaces }) => (
-  <div className="sm-spine">
-    <div className="sm-spine__set">
-      {label && <p className="sm-card__label">{label}</p>}
-      <ol className="sm-spine__items">
-        <DashFrame />
-        {items.map((d) => (
-          <li className="sm-spine__item" key={d}>
-            {d}
-          </li>
+const Cell = ({ n }) => (
+  <td className="sm-mx__cell">
+    {n === 0 ? (
+      <span className="sm-mx__none" aria-hidden="true" />
+    ) : (
+      <span className="sm-mx__marks" aria-hidden="true">
+        {Array.from({ length: n }, (_, i) => (
+          <span className="sm-mx__dot" key={i} />
         ))}
-      </ol>
-    </div>
-    <span className="sm-spine__link" aria-hidden="true" />
-    <div className="sm-spine__out">
-      {surfacesLabel && <p className="sm-card__label">{surfacesLabel}</p>}
-      <ul className="sm-spine__surfaces">
-        {surfaces.map((s) => (
-          <li className="sm-spine__surface" key={s}>
-            {s}
-          </li>
+      </span>
+    )}
+    <span className="sm-sr">
+      {n === 0 ? 'not here' : n === 1 ? 'one section' : 'two sections'}
+    </span>
+  </td>
+)
+
+export const Matrix = ({ cols, sharedLabel, shared, localLabel, local, note }) => (
+  <div className="sm-mx">
+    <table className="sm-mx__t">
+      <thead>
+        <tr>
+          <td className="sm-mx__corner" />
+          {cols.map((c) => (
+            <th className="sm-mx__colh" scope="col" key={c}>
+              {c}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th className="sm-mx__bandh" scope="colgroup" colSpan={cols.length + 1}>
+            {sharedLabel}
+          </th>
+        </tr>
+        {shared.map((r) => (
+          <tr key={r.t}>
+            <th className="sm-mx__rowh" scope="row">
+              {r.t}
+            </th>
+            {r.in.map((n, i) => (
+              <Cell n={n} key={cols[i]} />
+            ))}
+          </tr>
         ))}
-      </ul>
-    </div>
+        <tr>
+          <th className="sm-mx__bandh" scope="colgroup" colSpan={cols.length + 1}>
+            {localLabel}
+          </th>
+        </tr>
+        {local.map((r) => (
+          <tr key={r.t}>
+            <th className="sm-mx__rowh" scope="row">
+              {r.t}
+            </th>
+            {r.in.map((n, i) => (
+              <Cell n={n} key={cols[i]} />
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {note && <p className="sm-mx__note">{note}</p>}
   </div>
 )
 
-/**
- * A before and after, side by side. `fail` marks the side that did not work
- * and takes the same red the zero-completion bar takes, so a reader who has
- * just seen the 0% recognises it here.
- */
 export const Swap = ({ items }) => (
   <ol className="sm-swap">
     {items.map((s) => (
