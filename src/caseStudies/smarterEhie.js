@@ -55,6 +55,7 @@ export const smarterEhie = {
   // -------------------------------------------------------------------------
   challenge: {
     label: '01. The Challenge',
+    tocIcon: 'search',
     title: 'Everyone described the workflow differently',
     lede: [
       'EHIE is the platform a research study runs on. A researcher says what they want to measure, and months later it hands back a dataset they can analyse. SMARTER, the sensor registry from my other two case studies, lives inside it.',
@@ -71,9 +72,10 @@ export const smarterEhie = {
   // -------------------------------------------------------------------------
   method: {
     label: '02. Approach',
+    tocIcon: 'methods',
     title: 'Starting from what the team actually said',
     lede: [
-      'The existing diagram became one input rather than the baseline. Every step in the new set traces to something said in the August workshops, or to a session spent walking through a researcher’s week.',
+      'The existing diagram became one input, not the baseline. Every step in the new set traces to something said in the August workshops, or to a session spent walking through a researcher’s week.',
       'Where the team had never agreed, that rule left the disagreement visible, so several boxes shipped with an open question attached.',
     ],
     decisions: [
@@ -86,6 +88,7 @@ export const smarterEhie = {
   // -------------------------------------------------------------------------
   guide: {
     label: '03. The Guide',
+    tocIcon: 'book',
     title: 'A guide for people who do not read BPMN',
     lede: [
       'Almost nobody on the team reads BPMN, and a notation people have to decode is one they will skip.',
@@ -93,7 +96,7 @@ export const smarterEhie = {
     ],
     steps: [
       { t: 'Explanation beside the picture', d: 'On a pane that pans and zooms, so you can read a step and look at it at the same time.' },
-      { t: 'Click a step to light it up', d: 'The words and the diagram stay tied together instead of sitting in two different places.' },
+      { t: 'Click a step to light it up', d: 'The words and the diagram stay tied together, in one place.' },
       { t: 'A chip on every sub-process', d: '“→ 07” turns nine separate diagrams into one document you can follow.' },
     ],
     img: 'guide-top',
@@ -104,6 +107,7 @@ export const smarterEhie = {
   // -------------------------------------------------------------------------
   diagrams: {
     label: '04. The Set',
+    tocIcon: 'diagram',
     title: 'One overview, and eight diagrams inside it',
     lede: [
       'Diagram 00 runs a study from first idea to delivered dataset across two pools. Every other diagram is one of its boxes, opened up.',
@@ -113,13 +117,14 @@ export const smarterEhie = {
       { img: 'd01-planning', alt: 'Diagram 01, planning and design: the intake form, deciding which variables need sensors, browsing and comparing in SMARTER, verifying metadata, and finding or writing a transform for each sensor.', cap: '01 · Planning & Design, which is where the browse and compare flow from the other case study actually gets used.' },
       { img: 'd05-transforms', alt: 'Diagram 05, running transforms and assimilating: serving sensor metadata and transform logic, running transforms over raw readings, combining with clinical events and storing standardised events.', cap: '05 · Running transforms. Every step on this one is currently a person doing it by hand.' },
       { img: 'd07-intake', alt: 'Diagram 07, the intake clarification loop: a back-and-forth between the researcher and the use-case navigator until the study goals are clear enough to build from.', cap: '07 · The intake loop: a back-and-forth until the study goals are clear enough to build from.' },
-      { img: 'd08-reentry', alt: 'Diagram 08, determining the re-entry point: working out how far back a rejected dataset has to go, to transforms, to aggregation, or to the study design.', cap: '08 · Where a rejected dataset comes back in. This one proposes an answer rather than recording one.' },
+      { img: 'd08-reentry', alt: 'Diagram 08, determining the re-entry point: working out how far back a rejected dataset has to go, to transforms, to aggregation, or to the study design.', cap: '08 · Where a rejected dataset comes back in. This one proposes an answer. It does not record one.' },
     ],
   },
 
   // -------------------------------------------------------------------------
   calls: {
     label: '05. Editorial Decisions',
+    tocIcon: 'annotate',
     title: 'What earned a place in the picture',
     lede: [
       'Deciding what belonged in the picture took longer than drawing it, and the first review changed several of these calls.',
@@ -135,6 +140,7 @@ export const smarterEhie = {
   // -------------------------------------------------------------------------
   disagreement: {
     label: '06. When the Map Disagreed',
+    tocIcon: 'consult',
     title: 'Going back to what we agreed',
     lede: [
       'Then the review came back, and it wanted diagram 00 rebuilt: fold everything below study configuration into a single Operations phase, and lose the decision boxes.',
@@ -146,7 +152,7 @@ export const smarterEhie = {
     ],
     question: {
       label: 'How I handled it, and where it stands',
-      body: 'So instead of re-arguing it from memory, I went back through the 20 August workshop, found the exact point where we had settled it, and quoted that back: here is what we agreed, here is where this proposal differs, happy to get on a call about it.',
+      body: 'So I went back through the 20 August workshop, found the exact point where we had settled it, and quoted that back: here is what we agreed, here is where this proposal differs, happy to get on a call about it.',
       after: 'It is still open, and I would rather it stayed open than be closed by whoever remembered hardest. The diagrams hold the agreed structure with the proposal sitting beside them as a question.',
     },
   },
@@ -154,15 +160,16 @@ export const smarterEhie = {
   // -------------------------------------------------------------------------
   open: {
     label: '07. Still Open',
+    tocIcon: 'waiting',
     title: 'The six questions the diagrams hand on',
     lede: [
-      'These went over with the diagrams rather than staying with me. A map that hides what it is unsure about is worse than no map, because sooner or later somebody builds it.',
+      'These went over with the diagrams. I kept none of them back. A map that hides what it is unsure about is worse than no map, because sooner or later somebody builds it.',
     ],
     items: [
       'How a researcher gets back to EHIE after choosing sensors. Analysts want an API, researchers want the interface, and the team wants both.',
       'Whether lanes should be people and systems, or activities. Nobody has committed either way.',
       'Where the transform store actually lives: its own store, or inside EHIE’s general metadata registry.',
-      'Which step a rejected dataset re-enters at. Diagram 08 proposes rather than records.',
+      'Which step a rejected dataset re-enters at. Diagram 08 proposes an answer; it does not record one.',
       'Whether an “already has a transform” flag should show while you browse sensors.',
       'Who builds and funds fleet management, which is the one component the whole workflow leans on and nobody owns.',
     ],

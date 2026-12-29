@@ -6292,6 +6292,194 @@ body:has(.project) {
   color: var(--sm-dark);
 }
 
+/* ---------- jump to section, down the left ------------------------------ */
+/* Urvi, 2026-12-29: "put a jump to section thing on the left that is sticky,
+   it should be tasteful and match our aesthetic."
+
+   WHY IT IS A RAIL THAT OPENS. The article is a centred 1180px column, so
+   the only room for this is the viewport margin either side of it. A TOC
+   wide enough for "Information Architecture" wants about 170px, which needs
+   a ~1580px viewport before it stops sitting on the prose, and no ordinary
+   laptop is that wide. Collapsed to its numbers the rail is 40px and clears
+   the column from 1300px; hovering or focusing it widens it leftward over
+   the margin, where there is nothing to cover. The numbers are always
+   honest about where you are and the titles are one movement away.
+
+   It is `position: fixed`, not `sticky`. Sticky would need an ancestor the
+   height of the article and would stop at its end; this has to hold still
+   down the whole page, and the article's own ancestors are not laid out
+   for it. */
+.sm-toc {
+  display: none;
+}
+
+@media (min-width: 1360px) {
+  .sm-toc {
+    display: block;
+    position: fixed;
+    top: 50%;
+    translate: 0 -50%;
+    /* Out at the window's edge, not tucked against the column. Urvi,
+       2026-12-29: "move it further left, the toc."
+
+       The middle term is the article-relative position: half the viewport,
+       back out to the 1180px column, then the rail's own width and a gap.
+       `clamp` reads it as the FURTHEST RIGHT this may sit, so the rail is
+       pinned 48px off the window edge on any roomy screen and only creeps
+       inward when the margin is too thin to hold it. The 20px floor keeps
+       it off the very edge. Paired with the 1360px query above, which is
+       where the margin first fits the rail and a gap: below it the two
+       would overlap, and the rail is hidden instead. */
+    left: clamp(12px, calc(50% - 590px - 76px), 28px);
+    z-index: 4;
+    /* CLIPPED TO THE NUMBERS WHILE SHUT. The titles are laid out at rest so
+       that opening reveals rather than reflows, which means the element is
+       as wide as its longest title whether you can see it or not. Left
+       alone that is a 192px invisible panel lying over the first 128px of
+       the prose, swallowing clicks and selections on text nobody can see
+       it covering. Measured at 1420px: rail box to 248px, article from
+       120px. So it is clipped to the number column and opens on demand. */
+    width: 54px;
+    overflow: hidden;
+  }
+
+  /* THE RAIL DOES NOT OPEN UNLESS THE TITLES FIT BESIDE THE COLUMN.
+     Urvi, 2026-12-29: "move it a bit left so it doesnt overlap."
+
+     Moving it left was not enough on its own and the numbers say why. The
+     margin beside a centred 1180px column is 120px on a 1420px window. The
+     open panel is 225px. Pinning its right edge so it grew leftward did
+     clear the column and put 145px of the panel off the side of the
+     screen, which is worse.
+
+     So the panel is only allowed to open where the margin can hold it,
+     which is from 1584px up. Below that the rail stays at its shut width
+     and the marks do the work, with each link carrying its title as a
+     tooltip. The rail never covers a word of the case study at any width. */
+  @media (min-width: 1584px) {
+    .sm-toc:hover,
+    .sm-toc:focus-within {
+      width: max-content;
+      overflow: visible;
+    }
+  }
+
+  .sm-toc__list {
+    list-style: none;
+    margin: 0;
+    /* The left inset is where the current section's rule is drawn. Inside
+       the padding, so the clip above cannot cut it off. */
+    padding: calc(10px * var(--sm-k)) 0 calc(10px * var(--sm-k)) 16px;
+    display: flex;
+    flex-direction: column;
+    gap: calc(2px * var(--sm-k));
+  }
+
+  .sm-toc__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(10px * var(--sm-k));
+    padding: calc(5px * var(--sm-k)) calc(8px * var(--sm-k));
+    border-radius: 3px;
+    text-decoration: none;
+    /* The row is as wide as its title and clipped to the number's column,
+       so the titles are laid out and measured at rest and simply revealed:
+       nothing reflows when the rail opens, so nothing can jump. */
+    white-space: nowrap;
+    color: var(--sm-blue);
+    transition: color 140ms ease-out, background-color 140ms ease-out;
+  }
+
+  /* The section's own mark, in place of its number. Urvi, 2026-12-29: "add
+     sectional icons in our style and then put the icons instead of numbers
+     in the toc." 22px is the floor these drawings hold: they are heavy
+     strokes on a 240 grid and fill in below it. */
+  .sm-toc__icon {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: var(--sm-blue);
+    transition: color 140ms ease-out;
+  }
+
+  .sm-toc__n {
+    flex: none;
+    font-family: var(--small);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sm-toc__t {
+    font-family: var(--small);
+    font-size: 12px;
+    /* Revealed, not rendered, on open. See the note on `white-space`. */
+    opacity: 0;
+    transition: opacity 140ms ease-out;
+  }
+
+  /* WHERE THE READER IS. The number alone carries this while the rail is
+     shut, which is the whole reason the rail can afford to be 40px. */
+  .sm-toc__link.is-here,
+  .sm-toc__link.is-here .sm-toc__icon {
+    color: var(--sm-teal);
+  }
+
+  /* The rule marking the current section is on the LINK, not on the mark.
+     An <svg> is a replaced element and has no pseudo-elements, so a
+     `::before` hung off `.sm-toc__icon` renders nothing at all, silently.
+     The link's padding is where it goes. */
+  .sm-toc__link.is-here::before {
+    content: '';
+    position: absolute;
+    left: -11px;
+    top: 50%;
+    translate: 0 -50%;
+    width: 7px;
+    height: 2px;
+    background: var(--sm-teal);
+  }
+
+  @media (min-width: 1584px) {
+    .sm-toc:hover .sm-toc__t,
+    .sm-toc:focus-within .sm-toc__t {
+      opacity: 1;
+    }
+  }
+
+  /* The ground only appears with the titles, so it is gated at the same
+     width they are. At rest the marks sit straight on the page; a white
+     panel behind a column of 22px drawings would read as a widget. */
+  @media (min-width: 1584px) {
+    .sm-toc:hover .sm-toc__list,
+    .sm-toc:focus-within .sm-toc__list {
+      background: #fff;
+      box-shadow: 0 1px 24px rgba(15, 101, 118, 0.1);
+      border-radius: 6px;
+      padding-right: calc(14px * var(--sm-k));
+    }
+  }
+
+  .sm-toc__link:hover,
+  .sm-toc__link:focus-visible {
+    color: var(--sm-teal);
+    background: var(--sm-band);
+  }
+
+  .sm-toc__link:hover .sm-toc__icon,
+  .sm-toc__link:focus-visible .sm-toc__icon {
+    color: var(--sm-teal);
+  }
+}
+
+/* The heading clears the top of the window when a link jumps to it, rather
+   than starting hard against the edge. */
+.sm-sec[id] {
+  scroll-margin-top: clamp(24px, 6vh, 64px);
+}
+
 /* ---------- the dashed frame ---------------------------------------------- */
 /* Drawn as an SVG rect, not as `border-style: dashed`, because CSS lets the
    browser pick the dash length and Urvi's stroke is an exact one: dash 10, gap

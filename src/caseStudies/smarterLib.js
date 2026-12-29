@@ -96,6 +96,7 @@ export const smarterLib = {
   // -------------------------------------------------------------------------
   challenge: {
     label: '01. The Problem',
+    tocIcon: 'search',
     title: 'Sensor specifications live in a hundred separate places',
     lede: [
       'Instruments get chosen before anything else about a study is settled. The specifications sit on manufacturer websites, in PDF datasheets, and with colleagues who have run the device. No two describe a property the same way.',
@@ -115,13 +116,14 @@ export const smarterLib = {
   // -------------------------------------------------------------------------
   requirements: {
     label: '02. Requirements',
+    tocIcon: 'rule',
     title: 'Turning somebody else\u2019s interviews into requirements',
     lede: [
       'The team had already interviewed six researchers, one for each role that touches a sensor, against the HITREF framework. That said what people care about. It did not say what to build.',
       [
-        'Making it buildable was my first job. Every requirement traces to something a participant said, and a flow per role gave the team ',
+        'Making it buildable was my first job. Every requirement traces to something a participant said. A flow per role then showed the team ',
         { em: 'where the library sits in someone\u2019s week' },
-        ' to argue about instead of a feature list.',
+        ', which is what they argued about for the next three weeks.',
       ],
     ],
     trace: [
@@ -152,6 +154,7 @@ export const smarterLib = {
   // -------------------------------------------------------------------------
   ia: {
     label: '03. Information Architecture',
+    tocIcon: 'hierarchy',
     title: 'Five domains, three surfaces, one vocabulary',
     lede: [
       'Each sensor holds dozens of attributes. Left flat, that is a wall of text nobody reads to the end. I sorted every attribute into five domains, and made the same five run every surface that shows them.',
@@ -181,7 +184,7 @@ export const smarterLib = {
       { t: 'Manufacturer', in: [0, 0, 1] },
     ],
     matrixNote: 'Intake splits cost and quality, because filling them in is two jobs and reading them is one. Community is the contribute route from \u00a709. Manufacturer is who is submitting, which only the form needs to ask.',
-    after: 'Filters are a separate taxonomy doing a different job. They are the constraints that rule an instrument out, so they are organised by decision rather than by domain.',
+    after: 'Filters are a separate taxonomy doing a different job. They are the constraints that rule an instrument out, so they are organised by decision.',
     taxonomy: [
       { k: 'Measurement type', v: '9', note: 'Air, soil and water quality, physical properties, weather, biological and chemical agents, motion, physiology' },
       { k: 'Deployment condition', v: '5', note: 'Indoor only, outdoor only, both, harsh conditions, wearable' },
@@ -197,6 +200,7 @@ export const smarterLib = {
   // -------------------------------------------------------------------------
   browse: {
     label: '04. Browse and Filter',
+    tocIcon: 'filter',
     title: 'A filter that cannot dead-end',
     lede: [
       'The first drawer greyed out any option that would return nothing. In review someone clicked a greyed option anyway and asked what it was for.',
@@ -215,13 +219,14 @@ export const smarterLib = {
   // -------------------------------------------------------------------------
   compare: {
     label: '05. Select and Compare',
+    tocIcon: 'compare',
     title: 'Four sensors side by side, grouped by what they measure',
     lede: [
       'The same card opens a sensor and selects one for comparison. It cannot announce which mode it is in without a badge on every tile, so the mode has to be obvious from what happens when you touch it.',
     ],
     rules: [
       { t: 'The tray appears on the first pick', d: 'Not once you press Compare, so the shortlist is visible while you build it.' },
-      { t: 'A fifth sensor is refused with an error', d: 'Rather than silently dropping one of your four.' },
+      { t: 'A fifth sensor is refused with an error', d: 'It says so. It never quietly drops one of your four.' },
       { t: 'A 64 px dead zone around the checkbox', d: ['It toggles selection and ', { em: 'never' }, ' opens the card.'] },
       { t: 'Every removal carries an Undo', d: 'In the toast, so a mis-click does not cost you the shortlist.' },
     ],
@@ -235,6 +240,7 @@ export const smarterLib = {
   // -------------------------------------------------------------------------
   submit: {
     label: '06. Adding a Sensor',
+    tocIcon: 'register',
     title: 'The form and the detail page ask for the same things',
     lede: [
       'I built the intake form with the detail page open beside it, section by section. Anything the form asks for that the page cannot show is data nobody will read.',
@@ -251,6 +257,7 @@ export const smarterLib = {
   // -------------------------------------------------------------------------
   system: {
     label: '07. Handover',
+    tocIcon: 'tools',
     title: 'Components named so an engineer can find them',
     lede: [
       'None of this survives handover if a developer cannot find the piece they need, so every component is named path first, then variant, then the states it can be in.',
@@ -262,7 +269,7 @@ export const smarterLib = {
     ],
     shots: [
       { img: 'comp-rows', alt: 'The row component at three levels, station, module and sensor, each with its default, hover, selected and keyboard focus states.', cap: 'Station, module and sensor on one row component, four states each. The level is a variant, not a component of its own.' },
-      { img: 'comp-spec', alt: 'Data display components: a spec row whose value wraps, a stacked spec row, and an entity card whose title wraps.', cap: 'The three things long content does, drawn out rather than left for the build to discover.' },
+      { img: 'comp-spec', alt: 'Data display components: a spec row whose value wraps, a stacked spec row, and an entity card whose title wraps.', cap: 'The three things long content does, drawn out so the build does not have to discover them.' },
     ],
     accessLabel: 'The accessibility pass, run against finished flows',
     access: [
@@ -276,6 +283,7 @@ export const smarterLib = {
   // -------------------------------------------------------------------------
   testing: {
     label: '08. Testing',
+    tocIcon: 'eye',
     title: '90.4 on the System Usability Scale, and one task at zero',
     lede: [
       'The internal team tested first, so the experts were not spending their time on typos. Then six subject matter experts, forty-five minutes each: fifteen minutes of open exploration, twenty on four set tasks, ten on feedback and the SUS questionnaire.',
@@ -302,7 +310,7 @@ export const smarterLib = {
       {
         t: 'Vet it in detail',
         done: 6,
-        d: 'Maintenance, quality grade, indoor suitability. People looked for \u201Cindoor\u201D in the tabs rather than the header.',
+        d: 'Maintenance, quality grade, indoor suitability. People looked for \u201Cindoor\u201D in the tabs. It was in the header.',
       },
       {
         t: 'Compare three sensors',
@@ -327,6 +335,7 @@ export const smarterLib = {
   // -------------------------------------------------------------------------
   redesign: {
     label: '09. The Redesign',
+    tocIcon: 'layers',
     title: 'Contribution moved out of the top bar and onto the page',
     lede: [
       [
@@ -364,6 +373,7 @@ export const smarterLib = {
   // -------------------------------------------------------------------------
   booth: {
     label: '10. The Public Demo',
+    tocIcon: 'crowd',
     title: 'ASIC 2026, Los Angeles',
     lede: [
       'In May 2026 the library went to the Air Sensors International Conference. I gave a lightning talk, presented a poster, and ran the prototype on a laptop for anybody who wanted to try it.',
@@ -382,6 +392,7 @@ export const smarterLib = {
   // -------------------------------------------------------------------------
   open: {
     label: '11. Where It Stands',
+    tocIcon: 'target',
     title: 'Running internally, not yet open to outside researchers',
     lede: [
       'The library is built and running as internal software for the project team and its collaborators. The design is with engineering, and the process behind it is written up as a paper.',

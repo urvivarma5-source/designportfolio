@@ -1845,6 +1845,62 @@ figure, and the difference is where the annotation lives:
 | `.sm-figkey__n` | `26pt` disc, `15pt` bold, `--sm-orange` on white | matched to the drawn pin, which is a 22pt disc and lands at 20.6px in this column |
 | `.sm-figkey__d` | `18pt`, `--sm-blue` | the same size as `figcaption`, floored at 12px on a phone |
 
+#### The jump-to-section rail
+
+`SmarterToc.jsx`, in every SMARTER study. Urvi asked for "a jump to section
+thing on the left that is sticky", which the portfolio design contract also
+calls for.
+
+The labels in the data are written `NN. Title`, so `tocItem()` splits the
+number off and the section's `id` becomes `sec-NN`. The id is the number and
+never the title: a title can be reworded without breaking a link somebody
+saved.
+
+| token | value | role |
+| --- | --- | --- |
+| rail width, shut | `54px` | a 22px mark and its padding, nothing more |
+| `left` | `clamp(12px, calc(50% - 590px - 76px), 28px)` | hard against the window on a tight screen, drifting in only when the margin is wide |
+| appears from | `1360px` | below this the margin cannot hold even the shut rail |
+| opens from | `1584px` | see below |
+| `.sm-toc__icon` | `22px`, `--sm-blue`, `--sm-teal` when current or hovered | the floor these drawings hold before they fill in |
+| current marker | `7 x 2px` rule in `--sm-teal`, `left: -11px` | on the LINK, see §9.6 |
+| open panel | `#fff`, `0 1px 24px rgba(15,101,118,0.1)`, 6px radius | only above 1584px |
+| `scroll-margin-top` | `clamp(24px, 6vh, 64px)` | a jumped-to heading clears the top edge |
+
+**The rail only opens where the titles fit.** Urvi, after seeing it over the
+prose: "move it a bit left so it doesnt overlap." Moving it was not enough,
+and the arithmetic says why. The margin beside a centred 1180px column is
+120px on a 1420px window and the open panel is 225px, so no left offset
+clears it. Anchoring the panel's right edge so it grew leftward did clear
+the column and put 145px of the panel off the side of the screen, which is
+worse than the problem.
+
+So the expansion is gated at `1584px`, the width at which the margin can
+hold the panel, and below that the rail stays shut and the marks carry the
+meaning, each link holding its title in a `title` attribute. Measured at
+1420px: rail 28 to 82, article starts at 120, nothing overlaps at any width.
+At 1700px the panel opens to 225px and stops 7px short of the column.
+
+#### Every section carries a mark
+
+Urvi, 2026-12-29: "add sectional icons in our style and then put the icons
+instead of numbers in the toc." Each section names one in `tocIcon`, and
+`SmarterToc` draws it in place of the number. A section with no `tocIcon`
+falls back to its number, so the rail is never empty.
+
+The marks come from the locked v3 set, not from new drawing. The set is
+closed at 49 and holds an idea for every section a case study has: `search`
+for the problem, `hierarchy` for the architecture, `compare` for the
+comparison work, `crowd` for the conference demo, `waiting` for what is
+still open.
+
+Three of them are reached by two names. `search`, `layers` and `methods` are
+the drawings' own names, and `problem`, `states` and `gears` are the older
+slot names the stat rows still use. The generator keys components by the
+DRAWING, so both names resolve to one component: keyed by slot it emitted
+`const MSearch` twice and the build failed outright.
+
+
 ---
 
 ### 4.12 About — `.about`
@@ -2816,6 +2872,42 @@ root.
 
 ---
 
+### 9.26 An `<svg>` has no pseudo-elements, and the rule just vanishes
+
+The rail's current-section marker was a `::before` on `.sm-toc__n`, which is
+a `<span>`, and it worked. When the number became a drawing the selector
+moved with it to `.sm-toc__icon`, which is an `<svg>`: a replaced element,
+with no pseudo-elements. Nothing rendered and nothing complained. The build
+passed, the page had no console error, and the only symptom was a missing
+7x2px dash.
+
+The marker now hangs off `.sm-toc__link`, which is an `<a>` and positioned
+for it. **Any `::before` or `::after` on an `<svg>`, `<img>`, `<input>` or
+`<video>` is dead CSS.** When a rule stops drawing after an element changed
+tag, check that first.
+
+### 9.27 A hidden Browser pane throttles rAF, and scroll-spy tests lie
+
+Three sweeps of the rail's scroll-spy reported 3/16, 6/23 and 7/11 wrong,
+all one section behind, and the component was correct the whole time. With
+the pane hidden the page is a background page: `requestAnimationFrame` runs
+at a crawl or not at all, so a handler coalesced onto a frame never fires
+between one programmatic `scrollTo` and the measurement after it. Shown, the
+page ticked 32 frames in 500ms and the same test read 0 wrong out of 23.
+
+Two more ways the same test lied, both worth knowing:
+
+- **A target placed exactly on the threshold is a coin flip.** Scrolling each
+  section's top to precisely the 30% line, against a rule reading
+  `top <= line`, failed on 8 of 11 at sub-pixel rounding. Aim well past the
+  boundary.
+- **Lazy figures move the target after you have measured it.** Each jump
+  loads images further down, the page grows, and the section is no longer
+  where it was. Force `loading="eager"` and await every image first.
+
+**Before believing a scroll measurement, show the pane** with
+`mcp__ccd_view__show_pane`, and confirm rAF is ticking.
+
 ### 9.25 `sips -c` crops from the centre, and a figure can end mid-card
 
 Two separate traps, found together on 2026-12-29 while trimming the SMARTER
@@ -2934,6 +3026,9 @@ escapes.
 Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
+| _pending_ | **A jump-to-section rail, marked with the icon set.** `SmarterToc.jsx`, sticky on the left of all three SMARTER studies, from 1360px. Sections get `id="sec-NN"` from their numbered label, so a reworded title cannot break a saved link. Each section names a drawing from the locked v3 set in `tocIcon`, and the rail shows the mark in place of the number: 11, 10 and 7 of them, all distinct. The rail only expands to show titles from 1584px, the width at which the margin beside the 1180px column can hold the 225px panel; below that the marks carry it and the titles are tooltips, so the rail never covers a word at any width. Scroll-spy reads rects on a coalesced scroll handler, not an IntersectionObserver (§9.27), and the last section lights at the foot of the page where it cannot reach the line. Verified 11/11 and 10/10 sections, 0 overlap at 1420 and 1700, hidden at 1300 and on a phone (§4.13, §9.26, §9.27) |
+| _pending_ | **"Instead of" and "rather than" are out of the copy.** Twenty across the three SMARTER studies, rewritten to say the thing and stop. Urvi: "language like this reads very much like AI." Added to the voice rules in §11e |
+| _pending_ | The mark generator keys components by drawing, not by slot, so `search`/`problem`, `layers`/`states` and `methods`/`gears` resolve to one component each. Keyed by slot it emitted `const MSearch` twice and the build failed (§4.13) |
 | --- | --- |
 | _pending_ | **The hero mark's hover softens to the landing page's 140ms and its target shrinks to the drawing.** Urvi, 2026-12-29: "the hover is too sudden on the header make it more subtle like the landing page ... reduce the hover radius a bit." `transition: none` was wrong about `.marks__svg`, which has always been `140ms ease-out`. `width: auto` + stated `height: 100%`, hover moved to `.sm-hero__sym` (§4.13, global.css) |
 | _pending_ | **The icon board in Figma is final.** Urvi, 2026-12-29: "make final changes to the icon board, whatever you have committed". The plugin draws one board, "Case-study icons": the locked 49, with no versions or options left on it. It says when earlier boards can be deleted, its messages fit Figma's 100 characters, and the role captions lose the index numbers the page lost. No drawing changes. §13.14 and §11e now say which icons are on the site (`tools/figma-icons/`, `map.json`, `kit-v3.mjs`) |
@@ -3545,6 +3640,17 @@ means in practice, taken off `guide1.js`:
     honestly what it is". The reader is here for the work.
   - **The dramatic stake.** "Get it wrong and the team finds out eighteen months
     later, in the data." State the consequence plainly or leave it out.
+  - **"X instead of Y", "X rather than Y", "not X but Y".** Urvi, 2026-12-29,
+    on *"a flow per role gave the team where the library sits in someone's
+    week to argue about instead of a feature list"*: *"language like this
+    reads very much like AI. resolve this langiuage, do not say this instead
+    of that, this rather than that, just write in simple articulate
+    language."* The construction defines a thing by what it is not, so the
+    reader carries the rejected alternative through the sentence for nothing.
+    Twenty of them came out of the three studies in one pass, which is how
+    visible the pattern was once counted. Say what it is and stop. Where the
+    contrast genuinely earns its place, split it and let the second sentence
+    land: "The panel answers with the station's own parts. No empty state." 
 
   Warmth is still allowed and context still comes before decisions. What is not
   allowed is a sentence whose job is to sound good. **If a line would survive

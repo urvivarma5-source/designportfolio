@@ -58,6 +58,7 @@ export const smarterNav = {
   // -------------------------------------------------------------------------
   challenge: {
     label: '01. The Challenge',
+    tocIcon: 'search',
     title: 'Built for one sensor, used for a whole station',
     lede: [
       'SMARTER is a catalogue of environmental sensors. A researcher planning a study uses this page to decide what to measure with, and a wrong choice shows up much later, in the data.',
@@ -75,6 +76,7 @@ export const smarterNav = {
   // -------------------------------------------------------------------------
   first: {
     label: '02. What Went Wrong First',
+    tocIcon: 'cross',
     title: 'It showed you the structure, but never what a click would do',
     lede: [
       [
@@ -99,6 +101,7 @@ export const smarterNav = {
   // -------------------------------------------------------------------------
   rule: {
     label: '03. Design Strategy',
+    tocIcon: 'strategies',
     title: 'Giving the two controls different jobs',
     lede: [
       [
@@ -106,7 +109,7 @@ export const smarterNav = {
         { em: 'one problem' },
         ': the navigator and the tabs were both trying to tell you where you were, and neither of them was winning.',
       ],
-      'So I gave them different jobs. The navigator picks the subject, which is the station, a module or a sensor. The tabs pick the aspect of it: specifications, deployment, data, network. Once that was settled, selection had to stop imitating the tab pill, which is how it ended up as a tint, a bar and a change of weight rather than a filled shape.',
+      'So I gave them different jobs. The navigator picks the subject, which is the station, a module or a sensor. The tabs pick the aspect of it: specifications, deployment, data, network. Once that was settled, selection had to stop imitating the tab pill, so it became a tint, a bar and a change of weight.',
     ],
     pullLabel: 'The floor I set for it',
     pull: '“Selection is a bar and a weight change as well as a tint, and levels are carried by icon shape. Both of those survive greyscale, so neither depends on anyone seeing colour.”',
@@ -118,6 +121,7 @@ export const smarterNav = {
   // -------------------------------------------------------------------------
   click: {
     label: '04. What a Click Does',
+    tocIcon: 'keyboard',
     title: 'The navigator and the panel say the same words',
     lede: [
       [
@@ -139,6 +143,7 @@ export const smarterNav = {
   // -------------------------------------------------------------------------
   states: {
     label: '05. Row Anatomy',
+    tocIcon: 'layers',
     title: 'One row, six states, no exceptions',
     lede: [
       'The old card had rows of four different widths, which is how you end up guessing what is clickable. So I made them all identical: same height, same hover, same hit area, nothing shrinking on you as you go deeper.',
@@ -154,15 +159,16 @@ export const smarterNav = {
       { k: 'Chevron slot', v: '16 px', note: 'Held even on rows that cannot fold' },
       { k: 'Corner radius', v: '6 px', note: 'Borrowed from the panel card' },
     ],
-    note: 'Hover is #F3F4F6, which was already in the system rather than something new. Focus is a 2 px navy ring, so anyone driving this with arrow keys can see where they are.',
+    note: 'Hover is #F3F4F6, a colour the system already had. Focus is a 2 px navy ring, so anyone driving this with arrow keys can see where they are.',
     img: 'row-states',
     alt: 'The six row states: default, hover, selected, keyboard focus, folded, and folded while holding the selection.',
-    cap: 'Six states on one row. The measurements above are this sheet’s redlines, which is why they are set as text rather than printed on the drawing.',
+    cap: 'Six states on one row. The measurements above are this sheet’s redlines, which is why they are set as text and not printed on the drawing.',
   },
 
   // -------------------------------------------------------------------------
   rules: {
     label: '06. The Interaction Contract',
+    tocIcon: 'rule',
     title: 'The interaction rules, written out in full',
     lede: [
       'A tree that behaves almost like every other tree is worse than one that behaves exactly like them, so this follows the WAI-ARIA tree view pattern and the keyboard map is the one people already have in their fingers.',
@@ -208,6 +214,7 @@ export const smarterNav = {
   // -------------------------------------------------------------------------
   scope: {
     label: '07. Scope',
+    tocIcon: 'priority',
     title: 'Scoping the navigator to the tab that needs it',
     lede: [
       'Technical Specifications change from one sensor to the next. Deployment, Data and Network describe the whole instrument and stay put whichever sensor you pick.',
@@ -230,11 +237,11 @@ export const smarterNav = {
     question: {
       label: 'A question drawing could not settle',
       body: 'Deployment & Operation holds Calibration Guideline, Maintenance Method and Maintenance Frequency. On a real station a particle sensor and a gas sensor are serviced quite differently, so if any of those three do vary per sensor, they belong over in Technical Specifications where the navigator can reach them.',
-      after: 'That changes the information architecture rather than the component, so it went to the people who run the stations rather than being settled in Figma. It was still open when I handed this over.',
+      after: 'That is an information architecture question, not a component one, so it went to the people who run the stations. It was still open when I handed this over.',
     },
     img: 'scope-dropdown',
     alt: 'The navigator collapsed into a single “Showing specs for” control above the technical specifications panel, open to show the tree inside it.',
-    cap: 'The navigator as one control instead of a column.',
+    cap: 'The navigator as one control.',
     // Numbered to the pins in tools/smarter-nav-regions.json. Three notes, not
     // five: a key people skim is a key that is short.
     keys: [
@@ -247,6 +254,7 @@ export const smarterNav = {
   // -------------------------------------------------------------------------
   situ: {
     label: '08. In Place',
+    tocIcon: 'check',
     title: 'How it holds up on the real page',
     lede: [
       'A component sheet is a friendly place. Everything on it is the length you made it. So before I handed anything over I dropped the navigator into the real page and went looking for the places it would break.',
@@ -259,7 +267,7 @@ export const smarterNav = {
         cap: 'Where you land. The only state with no path line above it, because there is nothing above the station.',
         keys: [
           'The scope control reads “Station overview”, so the top of the tree names itself the way every other level does.',
-          'The panel answers with the station’s own parts rather than an empty state.',
+          'The panel answers with the station’s own parts. No empty state.',
           '“View module specs” selects that module in the navigator, so the two stay in step whichever one you use.',
         ],
       },
@@ -281,7 +289,7 @@ export const smarterNav = {
           'A tree node truncates. One row is always one line, so a long name never reflows the tree.',
           'A long value wraps under itself and the row grows with it. Nothing is clipped.',
           'A label wider than 120 px drops its value onto its own line, still right aligned.',
-          'Card titles wrap too, and the card grows rather than the type shrinking.',
+          'Card titles wrap too, and the card grows to take them. The type never shrinks.',
         ],
       },
     ],
@@ -290,6 +298,7 @@ export const smarterNav = {
   // -------------------------------------------------------------------------
   why: {
     label: '09. Why These Choices',
+    tocIcon: 'question',
     title: 'The principle behind each decision',
     lede: [
       'None of this was invented on the day. Every call above answers to something well established, which is mostly what let me defend them in review without falling back on taste.',
@@ -298,7 +307,7 @@ export const smarterNav = {
       { icon: 'eye', t: 'Visibility of status', note: 'Nielsen 1', d: 'The panel header repeats the exact name you clicked, right where you were already looking.' },
       { icon: 'question', t: 'Recognition over recall', note: 'Nielsen 6', d: '“OX-B431” means nothing on its own. “O₃ · NO₂” underneath it means everything.' },
       { icon: 'compare', t: 'Never colour alone', note: 'WCAG 1.4.1', d: 'Selection is a bar and a weight change as well as a tint, and levels are icon shapes.' },
-      { icon: 'states', t: 'Big, even targets', note: 'Fitts’s law', d: 'Full-width rows give every node the same generous hit area, rather than pills that shrink with depth.' },
+      { icon: 'states', t: 'Big, even targets', note: 'Fitts’s law', d: 'Full-width rows give every node the same generous hit area. Pills would shrink with depth.' },
       { icon: 'keyboard', t: 'Selecting is not folding', note: 'WAI-ARIA', d: 'Folding is housekeeping, so it never gets to change what the panel is showing you.' },
       { icon: 'rule', t: 'If it needs a legend, fix the control', note: null, d: 'The old card shipped with a Tree Key to explain it. The new one does not need one, so there is not one.' },
     ],
@@ -307,6 +316,7 @@ export const smarterNav = {
   // -------------------------------------------------------------------------
   open: {
     label: '10. Still Open',
+    tocIcon: 'waiting',
     title: 'What I would want to know next',
     lede: [
       'This left my hands as a specification and two clickable prototypes. It has not met a real researcher yet, and none of the three things below is something I can settle on my own.',
@@ -314,7 +324,7 @@ export const smarterNav = {
     items: [
       'Whether calibration and maintenance really do vary per sensor, which decides how far the navigator should reach.',
       'What happens below 1024 px in practice. The dropdown fallback is written down but has not been drawn or built.',
-      'Whether three levels holds up for instruments that are just one instrument with sensors inside, rather than a station of modules.',
+      'Whether three levels holds up for an instrument that is one instrument with sensors inside, not a station of modules.',
     ],
   },
 }

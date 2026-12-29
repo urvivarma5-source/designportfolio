@@ -9,6 +9,7 @@
 import { smarterEhie } from './smarterEhie'
 import { shots } from './smarterEhieArt'
 import { Ask, Bullets, Hero, Metas, NCards, Probs, Pull, Section, Stats, Steps } from './smarterParts'
+import SmarterToc, { secId, tocItem as tocOf } from './SmarterToc'
 
 /**
  * A diagram wider than the page. The scroller is focusable and labelled,
@@ -28,8 +29,18 @@ export default function SmarterEhie({ mark }) {
   const { hero, stats, metas, challenge, method, guide, diagrams, calls, disagreement, open } =
     smarterEhie
 
+  // The rail down the left. Order is the page's own, so a section added
+
+  // here appears there; `secId` gives both this list and the <section>
+
+  // their anchor, so the two cannot drift apart.
+
+  const chapters = [challenge, method, guide, diagrams, calls, disagreement, open].map(tocOf).filter(Boolean)
+
+
   return (
     <article className="sm">
+      <SmarterToc items={chapters} />
       <Hero mark={mark} hero={hero} />
 
       <section className="sm-sec">
@@ -37,17 +48,17 @@ export default function SmarterEhie({ mark }) {
         <Metas items={metas} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(challenge)}>
         <Section {...challenge} />
         <Pull label={challenge.pullLabel}>{challenge.pull}</Pull>
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(method)}>
         <Section {...method} />
         <Probs items={method.decisions} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(guide)}>
         <Section {...guide} />
         <Steps items={guide.steps} />
         <figure className="sm-fig sm-fig--framed">
@@ -56,24 +67,24 @@ export default function SmarterEhie({ mark }) {
         </figure>
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(diagrams)}>
         <Section {...diagrams} />
         {diagrams.shots.map((s) => (
           <Diagram key={s.img} shot={s} />
         ))}
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(calls)}>
         <Section {...calls} />
         <NCards items={calls.items} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(disagreement)}>
         <Section {...disagreement} />
         <Ask {...disagreement.question} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(open)}>
         <Section {...open} />
         <Bullets items={open.items} />
       </section>

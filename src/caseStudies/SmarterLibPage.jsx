@@ -16,6 +16,7 @@ import {
   Ask, Bullets, Cards, Hero, Matrix, Metas, NCards, Probs, Pull, Results,
   Roster, Section, Specs, Stats, Swap, Trace,
 } from './smarterParts'
+import SmarterToc, { secId, tocItem as tocOf } from './SmarterToc'
 
 const Fig = ({ name, alt, cap }) => (
   <figure className="sm-fig sm-fig--framed">
@@ -28,8 +29,18 @@ export default function SmarterLib({ mark }) {
   const { hero, stats, metas, challenge, requirements, ia, browse, compare,
     submit, system, testing, redesign, booth, open } = smarterLib
 
+  // The rail down the left. Order is the page's own, so a section added
+
+  // here appears there; `secId` gives both this list and the <section>
+
+  // their anchor, so the two cannot drift apart.
+
+  const chapters = [challenge, requirements, ia, browse, compare, submit, system, testing, redesign, booth, open].map(tocOf).filter(Boolean)
+
+
   return (
     <article className="sm">
+      <SmarterToc items={chapters} />
       <Hero mark={mark} hero={hero} />
 
       <section className="sm-sec">
@@ -37,7 +48,7 @@ export default function SmarterLib({ mark }) {
         <Metas items={metas} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(challenge)}>
         <Section {...challenge} />
         <Probs items={challenge.jobs} />
       </section>
@@ -45,14 +56,14 @@ export default function SmarterLib({ mark }) {
       {/* The research was the team's; the requirements were mine. `Trace`
           says that in three cards so the prose does not have to say it
           twice. Then the eight roles, then the four factors. */}
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(requirements)}>
         <Section {...requirements} />
         <Trace items={requirements.trace} />
         <Roster label={requirements.rolesLabel} items={requirements.roles} />
         <Cards items={requirements.factors} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(ia)}>
         <Section {...ia} />
         <Matrix
           cols={ia.matrixCols}
@@ -73,7 +84,7 @@ export default function SmarterLib({ mark }) {
         ))}
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(browse)}>
         <Section {...browse} />
         <NCards items={browse.decisions} />
         <div className="sm-pair">
@@ -83,14 +94,14 @@ export default function SmarterLib({ mark }) {
         </div>
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(compare)}>
         <Section {...compare} />
         <NCards items={compare.rules} />
         <Pull label={compare.pullLabel}>{compare.pull}</Pull>
         <Fig name={compare.img} alt={compare.alt} cap={compare.cap} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(submit)}>
         <Section {...submit} />
         {/* The form had its own round of testing, so its findings sit with it
             rather than in §08, which is the library's. */}
@@ -98,7 +109,7 @@ export default function SmarterLib({ mark }) {
         <Cards items={submit.decisions} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(system)}>
         <Section {...system} />
         {system.shots.map((s) => (
           <Fig key={s.img} name={s.img} alt={s.alt} cap={s.cap} />
@@ -107,7 +118,7 @@ export default function SmarterLib({ mark }) {
         <Bullets items={system.access} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(testing)}>
         <Section {...testing} />
         <Stats items={testing.stats} />
         <Results items={testing.tasks} of={testing.panel} />
@@ -117,7 +128,7 @@ export default function SmarterLib({ mark }) {
 
       {/* Only reads as a redesign directly under §08. The shot is the one
           picture on the page that postdates the testing. */}
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(redesign)}>
         <Section {...redesign} />
         <Swap items={redesign.swap} />
         <NCards items={redesign.changes} />
@@ -127,14 +138,14 @@ export default function SmarterLib({ mark }) {
       {/* Its own section on purpose: a different population answering
           different questions, so its results must not be folded into the
           panel numbers in §08. */}
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(booth)}>
         <Section {...booth} />
         <Probs items={booth.asks} />
         <p className="sm-note">{booth.note}</p>
         <Ask label={booth.statusLabel} body={booth.status} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(open)}>
         <Section {...open} />
         <Specs items={open.status} />
         <p className="sm-card__label">{open.itemsLabel}</p>

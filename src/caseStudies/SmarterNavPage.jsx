@@ -20,13 +20,24 @@ import {
   Ask, Bullets, Chips, Cards, Fig, Hero, Keymap, Metas, NCards, Probs,
   Pull, Section, Specs, Stats, Steps,
 } from './smarterParts'
+import SmarterToc, { secId, tocItem as tocOf } from './SmarterToc'
 
 export default function SmarterNav({ mark }) {
   const { hero, stats, metas, challenge, first, rule, click, states, rules, scope, situ, why, open } =
     smarterNav
 
+  // The rail down the left. Order is the page's own, so a section added
+
+  // here appears there; `secId` gives both this list and the <section>
+
+  // their anchor, so the two cannot drift apart.
+
+  const chapters = [challenge, first, rule, click, states, rules, scope, situ, why, open].map(tocOf).filter(Boolean)
+
+
   return (
     <article className="sm">
+      <SmarterToc items={chapters} />
       <Hero mark={mark} hero={hero} />
 
       <section className="sm-sec">
@@ -34,7 +45,7 @@ export default function SmarterNav({ mark }) {
         <Metas items={metas} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(challenge)}>
         <Section {...challenge} />
         <Chips label={challenge.flowLabel} items={challenge.flow} />
         <p className="sm-note">{challenge.note}</p>
@@ -43,56 +54,56 @@ export default function SmarterNav({ mark }) {
       {/* The sheet pins seven notes; the cards list six. The seventh is the
           component's name, and it is in the caption rather than the grid,
           because a name is not a thing you can draw a row to fix. */}
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(first)}>
         <Section {...first} />
         <NCards items={first.problems} />
         <Fig src={shots[first.img]} alt={first.alt} cap={first.cap} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(rule)}>
         <Section {...rule} />
         <Pull label={rule.pullLabel}>{rule.pull}</Pull>
         <Fig src={shots[rule.img]} alt={rule.alt} cap={rule.cap} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(click)}>
         <Section {...click} />
         <Steps items={click.steps} />
         <Fig src={shots[click.img]} alt={click.alt} cap={click.cap} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(states)}>
         <Section {...states} />
         <Specs items={states.specs} />
         <p className="sm-note">{states.note}</p>
         <Fig src={shots[states.img]} alt={states.alt} cap={states.cap} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(rules)}>
         <Section {...rules} />
         <Keymap groups={rules.keymap} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(scope)}>
         <Section {...scope} />
         <Cards items={scope.moves} />
         <Ask {...scope.question} />
         <Fig src={shots[scope.img]} alt={scope.alt} cap={scope.cap} keys={scope.keys} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(situ)}>
         <Section {...situ} />
         {situ.shots.map((s) => (
           <Fig key={s.img} src={shots[s.img]} alt={s.alt} cap={s.cap} keys={s.keys} />
         ))}
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(why)}>
         <Section {...why} />
         <Probs items={why.items} />
       </section>
 
-      <section className="sm-sec">
+      <section className="sm-sec" id={secId(open)}>
         <Section {...open} />
         <Bullets items={open.items} />
       </section>

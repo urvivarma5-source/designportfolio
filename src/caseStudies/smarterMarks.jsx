@@ -243,6 +243,210 @@ const MUsers = ({ p }) => (
   </>
 )
 
+const MAnnotate = ({ p }) => (
+  <>
+    <path d="M90.47 170.74Q83.95 173.11 77.04 173.76M52.58 170.39Q46.11 167.89 40.48 163.85M24.25 145.23Q21.01 139.1 19.43 132.35M19.43 107.65Q21.01 100.9 24.25 94.77M40.48 76.15Q46.11 72.11 52.58 69.61M77.04 66.24Q83.95 66.89 90.47 69.26" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="72" cy="120" r="24" fill="none" stroke="currentColor" strokeWidth="20"/>
+    <path d="M97 99L166 42" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M104 120L166 120" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M97 141L166 198" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="170" cy="38" r="18" fill="currentColor"/>
+    <path d="M209 38L217 38" fill="none" stroke="currentColor" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="170" cy="120" r="18" fill="currentColor"/>
+    <path d="M209 120L217 120" fill="none" stroke="currentColor" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="170" cy="202" r="18" fill="currentColor"/>
+    <path d="M209 202L217 202" fill="none" stroke="currentColor" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round"/>
+  </>
+)
+
+const MBook = ({ p }) => (
+  <>
+    <mask id={`${p}k1`} maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+    <path fill="#fff" d="M0 0H240V240H0Z"/>
+    <path d="M48 92Q66 90 82 98M48 122Q66 120 82 128M48 152Q66 150 74 154" fill="none" stroke="#000" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"/>
+    </mask>
+    <g mask={`url(#${p}k1)`}>
+    <path d="M100 68Q64 46 30 56V186Q64 176 100 202Z" fill="currentColor" stroke="currentColor" strokeWidth="20" strokeLinejoin="round"/>
+    </g>
+    <path d="M140 126L140 112.2M140 88.57L140 74.77M154.95 60.21Q161.29 57.46 167.96 55.66M191.35 52.93Q198.26 53.19 205.01 54.71M210 74.48L210 88.28M210 111.92L210 125.72M210 149.35L210 163.15M209.24 185.78Q202.58 183.89 195.68 183.39M172.28 185.81Q165.62 187.66 159.34 190.56M140 200.87L140 187.07M140 163.43L140 149.63" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="168" cy="98" r="9" fill="currentColor"/>
+    <circle cx="184" cy="126" r="9" fill="currentColor"/>
+    <circle cx="166" cy="152" r="9" fill="currentColor"/>
+  </>
+)
+
+const MCheck = ({ p }) => (
+  <>
+    <mask id={`${p}k1`} maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+    <path fill="#fff" d="M0 0H240V240H0Z"/>
+    <path d="M78 124L108 154L164 92" fill="none" stroke="#000" strokeWidth="28" strokeLinecap="round" strokeLinejoin="round"/>
+    </mask>
+    <g mask={`url(#${p}k1)`}>
+    <circle cx="120" cy="120" r="84" fill="currentColor"/>
+    <circle cx="120" cy="35" r="23" fill="currentColor"/>
+    <circle cx="162.5" cy="46.39" r="23" fill="currentColor"/>
+    <circle cx="193.61" cy="77.5" r="23" fill="currentColor"/>
+    <circle cx="205" cy="120" r="23" fill="currentColor"/>
+    <circle cx="193.61" cy="162.5" r="23" fill="currentColor"/>
+    <circle cx="162.5" cy="193.61" r="23" fill="currentColor"/>
+    <circle cx="120" cy="205" r="23" fill="currentColor"/>
+    <circle cx="77.5" cy="193.61" r="23" fill="currentColor"/>
+    <circle cx="46.39" cy="162.5" r="23" fill="currentColor"/>
+    <circle cx="35" cy="120" r="23" fill="currentColor"/>
+    <circle cx="46.39" cy="77.5" r="23" fill="currentColor"/>
+    <circle cx="77.5" cy="46.39" r="23" fill="currentColor"/>
+    </g>
+  </>
+)
+
+const MConsult = ({ p }) => (
+  <>
+    <mask id={`${p}k1`} maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+    <path fill="#fff" d="M0 0H240V240H0Z"/>
+    <circle cx="56" cy="84" r="12" fill="#000"/>
+    <circle cx="86" cy="84" r="12" fill="#000"/>
+    <circle cx="116" cy="84" r="12" fill="#000"/>
+    </mask>
+    <g mask={`url(#${p}k1)`}>
+    <path d="M26 84A60 60 0 1 1 86 144H26Z" fill="currentColor" stroke="currentColor" strokeWidth="14" strokeLinejoin="round"/>
+    </g>
+    <path d="M215 175A40 40 0 1 0 175 215H215Z" fill="none" stroke="currentColor" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="175" cy="175" r="12" fill="currentColor"/>
+    <path d="M162.28 27.22Q168.49 30.25 174.23 34.1M191.97 49.23Q196.68 54.29 200.65 59.95M211.76 80.45Q214.33 86.86 216 93.57" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M103.3 218.2Q96.52 216.88 89.98 214.62M70.12 205.14Q64.26 201.48 58.96 197.03M43.81 181.07Q39.64 175.55 36.29 169.51" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
+  </>
+)
+
+const MCross = ({ p }) => (
+  <>
+    <path d="M217 120Q216.99 130.39 214.8 140.54M204 168.5Q198.81 177.5 191.82 185.19M168.5 204Q159.5 209.19 149.61 212.37M120 217Q109.61 216.99 99.46 214.8M71.5 204Q62.5 198.81 54.81 191.82M36 168.5Q30.81 159.5 27.63 149.61M23 120Q23.01 109.61 25.2 99.46M36 71.5Q41.19 62.5 48.18 54.81M71.5 36Q80.5 30.81 90.39 27.63M120 23Q130.39 23.01 140.54 25.2M168.5 36Q177.5 41.19 185.19 48.18M204 71.5Q209.19 80.5 212.37 90.39" fill="none" stroke="currentColor" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M82 82L158 158M158 82L82 158" fill="none" stroke="currentColor" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round"/>
+  </>
+)
+
+const MCrowd = ({ p }) => (
+  <>
+    <circle cx="40" cy="23" r="10" fill="currentColor"/>
+    <circle cx="80" cy="23" r="10" fill="currentColor"/>
+    <circle cx="120" cy="23" r="10" fill="currentColor"/>
+    <circle cx="160" cy="23" r="10" fill="currentColor"/>
+    <circle cx="200" cy="23" r="10" fill="currentColor"/>
+    <circle cx="54" cy="62" r="15" fill="currentColor"/>
+    <circle cx="98" cy="62" r="15" fill="currentColor"/>
+    <circle cx="142" cy="62" r="15" fill="currentColor"/>
+    <circle cx="186" cy="62" r="15" fill="currentColor"/>
+    <circle cx="44" cy="112" r="22" fill="currentColor"/>
+    <path d="M24 214V176A20 20 0 0 1 64 176V214Z" fill="currentColor" stroke="currentColor" strokeWidth="20" strokeLinejoin="round"/>
+    <circle cx="120" cy="112" r="22" fill="currentColor"/>
+    <path d="M100 214V176A20 20 0 0 1 140 176V214Z" fill="currentColor" stroke="currentColor" strokeWidth="20" strokeLinejoin="round"/>
+    <circle cx="196" cy="112" r="22" fill="currentColor"/>
+    <path d="M176 214V176A20 20 0 0 1 216 176V214Z" fill="currentColor" stroke="currentColor" strokeWidth="20" strokeLinejoin="round"/>
+  </>
+)
+
+const MPriority = ({ p }) => (
+  <>
+    <circle cx="44" cy="48" r="32" fill="currentColor"/>
+    <path d="M112 48L206 48" fill="none" stroke="currentColor" strokeWidth="42" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="44" cy="128" r="24" fill="currentColor"/>
+    <path d="M106 128L180 128" fill="none" stroke="currentColor" strokeWidth="30" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="44" cy="194" r="17" fill="currentColor"/>
+    <path d="M100 194L146 194" fill="none" stroke="currentColor" strokeWidth="20" strokeLinecap="round" strokeLinejoin="round"/>
+  </>
+)
+
+const MRegister = ({ p }) => (
+  <>
+    <mask id={`${p}k1`} maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+    <path fill="#fff" d="M0 0H240V240H0Z"/>
+    <path d="M56.53 168.47L81.99 143.01" fill="none" stroke="#000" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="86.23" cy="138.77" r="11" fill="#000"/>
+    </mask>
+    <g mask={`url(#${p}k1)`}>
+    <path d="M91.89 99.17L125.83 133.11L45.22 179.78Z" fill="currentColor" stroke="currentColor" strokeWidth="14" strokeLinejoin="round"/>
+    </g>
+    <path d="M110.98 78.67L149.16 40.48L184.52 75.84L146.33 114.02Z" fill="currentColor" stroke="currentColor" strokeWidth="12" strokeLinejoin="round"/>
+    <path d="M164.72 24.93L168.96 20.68L204.32 56.04L200.07 60.28Z" fill="currentColor" stroke="currentColor" strokeWidth="12" strokeLinejoin="round"/>
+    <path d="M28 213L74 213" fill="none" stroke="currentColor" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M112 213L128.1 213M153.95 213L170.05 213M195.9 213L212 213" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round"/>
+  </>
+)
+
+const MStrategies = ({ p }) => (
+  <>
+    <path d="M50 202C50 136 170 164 170 96V44" fill="none" stroke="currentColor" strokeWidth="28" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M126 84L170 40L214 84" fill="none" stroke="currentColor" strokeWidth="28" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="180" cy="188" r="27.5" fill="none" stroke="currentColor" strokeWidth="25"/>
+    <path d="M31.4 40L77.3 85.9M77.3 40L31.4 85.9" fill="none" stroke="currentColor" strokeWidth="21" strokeLinecap="round" strokeLinejoin="round"/>
+  </>
+)
+
+const MTarget = ({ p }) => (
+  <>
+    <path d="M189.47 87.75A90 90 0 1 1 152.25 50.53" fill="none" stroke="currentColor" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M166.38 109.48Q168.35 114.9 169.25 120.6M169.1 140.32Q168.1 146 166.05 151.39M156.09 168.41Q152.39 172.84 147.93 176.48M130.81 186.27Q125.4 188.27 119.71 189.21M99.99 189.15Q94.3 188.19 88.9 186.16M71.83 176.29Q67.37 172.63 63.71 168.17M53.84 151.1Q51.81 145.7 50.85 140.01M50.79 120.29Q51.73 114.6 53.73 109.19M63.52 92.07Q67.16 87.61 71.59 83.91M88.61 73.95Q94 71.9 99.68 70.9M119.4 70.75Q125.1 71.65 130.52 73.62" fill="none" stroke="currentColor" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="110" cy="130" r="32" fill="currentColor"/>
+    <path d="M110 130L186 54" fill="none" stroke="currentColor" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="202" cy="38" r="17.5" fill="none" stroke="currentColor" strokeWidth="15"/>
+  </>
+)
+
+const MTools = ({ p }) => (
+  <>
+    <mask id={`${p}k1`} maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+    <path fill="#fff" d="M0 0H240V240H0Z"/>
+    <path d="M98.79 141.21L141.21 98.79" fill="none" stroke="#000" strokeWidth="54" strokeLinecap="round" strokeLinejoin="round"/>
+    </mask>
+    <g mask={`url(#${p}k1)`}>
+    <path d="M53.01 23.02A29 29 0 1 1 23.02 53.01" fill="none" stroke="currentColor" strokeWidth="23" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M74 74L166 166" fill="none" stroke="currentColor" strokeWidth="25" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="186" cy="186" r="25" fill="none" stroke="currentColor" strokeWidth="20"/>
+    </g>
+    <path d="M79.69 144.75L153.23 71.21L168.79 86.77L95.25 160.31Z" fill="currentColor" stroke="currentColor" strokeWidth="12" strokeLinejoin="round"/>
+    <path d="M168.79 55.65L185.76 38.68L201.32 54.24L184.35 71.21Z" fill="currentColor" stroke="currentColor" strokeWidth="12" strokeLinejoin="round"/>
+    <path d="M65.55 158.89L81.11 174.45L50.7 189.3Z" fill="currentColor" stroke="currentColor" strokeWidth="10" strokeLinejoin="round"/>
+    <circle cx="120" cy="30" r="12" fill="currentColor"/>
+    <circle cx="210" cy="120" r="12" fill="currentColor"/>
+    <circle cx="120" cy="210" r="12" fill="currentColor"/>
+    <circle cx="30" cy="120" r="12" fill="currentColor"/>
+  </>
+)
+
+const MTrophy = ({ p }) => (
+  <>
+    <path d="M80 94H56A19 19 0 0 0 56 132H94" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M160 94H184A19 19 0 0 1 184 132H146" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round"/>
+    <mask id={`${p}k1`} maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+    <path fill="#fff" d="M0 0H240V240H0Z"/>
+    <path d="M50 79L190 79" fill="none" stroke="#000" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="120" cy="112" r="12" fill="#000"/>
+    </mask>
+    <g mask={`url(#${p}k1)`}>
+    <path d="M82 66H158V104A38 38 0 0 1 82 104Z" fill="currentColor" stroke="currentColor" strokeWidth="22" strokeLinejoin="round"/>
+    </g>
+    <path d="M120 150L120 178" fill="none" stroke="currentColor" strokeWidth="20" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M94 183L146 183" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M70 214L170 214" fill="none" stroke="currentColor" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M120 34L120 20" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M82 36L76 22" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M46 44L36 32" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M158 36L164 22" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M194 44L204 32" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
+  </>
+)
+
+const MWaiting = ({ p }) => (
+  <>
+    <path d="M58 27H182M58 213H182" fill="none" stroke="currentColor" strokeWidth="30" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M68 64C68 98 96 102 96 120C96 138 68 142 68 176" fill="none" stroke="currentColor" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M172 64C172 98 144 102 144 120C144 138 172 142 172 176" fill="none" stroke="currentColor" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M98 80H142L120 101Z" fill="currentColor" stroke="currentColor" strokeWidth="10" strokeLinejoin="round"/>
+    <circle cx="120" cy="126" r="8" fill="currentColor"/>
+    <circle cx="120" cy="149" r="8" fill="currentColor"/>
+    <path d="M96 183A24 13 0 0 1 144 183Z" fill="currentColor" stroke="currentColor" strokeWidth="10" strokeLinejoin="round"/>
+  </>
+)
+
 const MInvestigator = ({ p }) => (
   <>
     <path d="M70 27L104 27" fill="none" stroke="currentColor" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/>
@@ -382,6 +586,22 @@ const MARKS = {
   'rule': MRule,
   'shipped': MPrototype,
   'users': MUsers,
+  'search': MSearch,
+  'layers': MLayers,
+  'methods': MMethods,
+  'annotate': MAnnotate,
+  'book': MBook,
+  'check': MCheck,
+  'consult': MConsult,
+  'cross': MCross,
+  'crowd': MCrowd,
+  'priority': MPriority,
+  'register': MRegister,
+  'strategies': MStrategies,
+  'target': MTarget,
+  'tools': MTools,
+  'trophy': MTrophy,
+  'waiting': MWaiting,
   'investigator': MInvestigator,
   'project-manager': MProjectManager,
   'data-manager': MDataManager,
