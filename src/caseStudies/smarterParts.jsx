@@ -106,8 +106,8 @@ export const Section = ({ label, title, lede }) => (
  *
  * Cutting a card to reach a round number is the other fix, and it is the right
  * one when the card is weak. Watch the figures when you cut: nav §02 lists six
- * problems beside a sheet that pins seven, and the seventh — the component's
- * name — is carried by the caption rather than left to be counted.
+ * problems beside a sheet that pins seven, and the seventh, the component's
+ * name, is carried by the caption rather than left to be counted.
  * See DESIGN.md §4.13.
  */
 const gridFit = (n) => {
@@ -356,6 +356,97 @@ export const Results = ({ items }) => (
           <Rich value={r.d} />
         </p>
         {r.quote && <p className="sm-result__quote">{r.quote}</p>}
+      </li>
+    ))}
+  </ol>
+)
+
+/**
+ * A provenance strip. Three or four stages, each a count, what it is, and
+ * whose work it was. Arrows between, because this one really is a sequence:
+ * the flows were drawn from the interviews.
+ *
+ * It exists to replace a paragraph. "The team had already interviewed six
+ * researchers, and I turned that into a flow for each of eight roles" is a
+ * sentence a reader skims; three cards with 6, 8 and 4 on them is a sentence
+ * they take in at a glance, and it shows where somebody else's work stops
+ * and Urvi's starts without having to say so twice.
+ */
+export const Trace = ({ items }) => (
+  <ol className="sm-trace">
+    {items.map((s, i) => (
+      <li className="sm-trace__step" key={s.t}>
+        <div className="sm-trace__card">
+          <DashFrame />
+          <span className="sm-trace__n">{s.n}</span>
+          <span className="sm-trace__t">{s.t}</span>
+          <span className="sm-trace__who">{s.who}</span>
+        </div>
+        {i < items.length - 1 && (
+          <span className="sm-trace__arrow" aria-hidden="true">
+            &#8594;
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+)
+
+/**
+ * One set of things, and the several surfaces it drives. Drawn as a card of
+ * items, a connector, and a bracketed list of surfaces.
+ *
+ * The connector is a rule and a bracket rather than curves, so it survives
+ * any width without distorting. Below the stacking breakpoint the bracket
+ * turns vertical, which CSS does on its own.
+ *
+ * This is the IA claim made visible: five domains, and the same five are the
+ * detail page's tabs, the comparison grid's row groups and the intake form's
+ * sections. Said in prose it is a claim the reader takes on trust.
+ */
+export const Spine = ({ label, items, surfacesLabel, surfaces }) => (
+  <div className="sm-spine">
+    <div className="sm-spine__set">
+      {label && <p className="sm-card__label">{label}</p>}
+      <ol className="sm-spine__items">
+        <DashFrame />
+        {items.map((d) => (
+          <li className="sm-spine__item" key={d}>
+            {d}
+          </li>
+        ))}
+      </ol>
+    </div>
+    <span className="sm-spine__link" aria-hidden="true" />
+    <div className="sm-spine__out">
+      {surfacesLabel && <p className="sm-card__label">{surfacesLabel}</p>}
+      <ul className="sm-spine__surfaces">
+        {surfaces.map((s) => (
+          <li className="sm-spine__surface" key={s}>
+            {s}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)
+
+/**
+ * A before and after, side by side. `fail` marks the side that did not work
+ * and takes the same red the zero-completion bar takes, so a reader who has
+ * just seen the 0% recognises it here.
+ */
+export const Swap = ({ items }) => (
+  <ol className="sm-swap">
+    {items.map((s) => (
+      <li className={s.fail ? 'sm-swap__side sm-swap__side--fail' : 'sm-swap__side'} key={s.t}>
+        <DashFrame />
+        <p className="sm-card__label">{s.label}</p>
+        <h3 className="sm-swap__t">{s.t}</h3>
+        {s.stat && <p className="sm-swap__stat">{s.stat}</p>}
+        <p className="sm-swap__d">
+          <Rich value={s.d} />
+        </p>
       </li>
     ))}
   </ol>

@@ -4902,6 +4902,211 @@ body:has(.project) {
   margin: 0 auto calc(12px * var(--sm-k));
 }
 
+/* ---------- three diagrams that stand in for paragraphs ----------------- */
+/* Urvi, 2026-12-29: "lighter on the words, more on visual artifacts". Each
+   of these replaced a paragraph that a reader skims. They are HTML and CSS
+   rather than drawn SVG, so they reflow, honour --sm-k, and the text in them
+   is selectable and reaches a screen reader. */
+
+/* THE PROVENANCE STRIP (§02). Counts with an arrow between, because this one
+   is a sequence. The arrow is the chip arrow, same glyph and same grey. */
+.sm-trace {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: calc(10px * var(--sm-k));
+  margin: calc(30px * var(--sm-k)) 0 0;
+  padding: 0;
+}
+
+.sm-trace__step {
+  display: flex;
+  align-items: center;
+  gap: calc(10px * var(--sm-k));
+  flex: 1 1 calc(180px * var(--sm-k));
+}
+
+.sm-trace__card {
+  position: relative;
+  flex: 1 1 auto;
+  padding: calc(22px * var(--sm-k)) calc(18px * var(--sm-k));
+  text-align: center;
+}
+
+.sm-trace__n {
+  display: block;
+  font-family: var(--sm-display);
+  font-size: max(12px, calc(44px * var(--sm-k)));
+  font-weight: var(--display-wght);
+  line-height: 1;
+  color: var(--sm-orange);
+}
+
+.sm-trace__t {
+  display: block;
+  margin-top: calc(6px * var(--sm-k));
+  font-size: max(12px, calc(20px * var(--sm-k)));
+  color: var(--sm-dark);
+}
+
+.sm-trace__who {
+  display: block;
+  margin-top: calc(4px * var(--sm-k));
+  font-family: var(--small);
+  font-size: max(12px, calc(15px * var(--sm-k)));
+  color: var(--sm-grey);
+}
+
+.sm-trace__arrow {
+  flex: none;
+  font-size: max(12px, calc(20px * var(--sm-k)));
+  color: var(--sm-rule);
+}
+
+/* The last step has no arrow, so without this the row's cards end up a
+   different width from each other. */
+.sm-trace__step:last-child {
+  flex-basis: calc(160px * var(--sm-k));
+}
+
+/* THE SPINE (§03). One set of things on the left, the surfaces it drives on
+   the right, joined by a rule and a bracket. A bracket rather than curves,
+   because a bracket survives any width without distorting. */
+.sm-spine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(44px * var(--sm-k)) minmax(0, 1fr);
+  align-items: center;
+  margin: calc(30px * var(--sm-k)) 0 calc(34px * var(--sm-k));
+}
+
+.sm-spine__set .sm-card__label,
+.sm-spine__out .sm-card__label {
+  margin-top: 0;
+}
+
+.sm-spine__items {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: calc(18px * var(--sm-k)) calc(20px * var(--sm-k));
+}
+
+.sm-spine__item {
+  font-size: max(12px, calc(20px * var(--sm-k)));
+  line-height: 1.7;
+  color: var(--sm-dark);
+}
+
+/* The rule between the two halves. */
+.sm-spine__link {
+  height: 1px;
+  background: var(--sm-rule);
+}
+
+/* The bracket: one vertical rule down the left of the surfaces, and a tick
+   out to each one. */
+.sm-spine__surfaces {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--sm-rule);
+}
+
+.sm-spine__surface {
+  position: relative;
+  padding: calc(7px * var(--sm-k)) 0 calc(7px * var(--sm-k)) calc(22px * var(--sm-k));
+  font-size: max(12px, calc(20px * var(--sm-k)));
+  color: var(--sm-dark);
+}
+
+.sm-spine__surface::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: calc(14px * var(--sm-k));
+  height: 1px;
+  background: var(--sm-rule);
+}
+
+/* Stacked, the bracket would point at nothing, so it turns into a rule above
+   the surfaces and the ticks come off. */
+@media (max-width: 760px) {
+  .sm-spine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sm-spine__link {
+    width: 1px;
+    height: calc(28px * var(--sm-k));
+    margin: calc(10px * var(--sm-k)) auto;
+  }
+
+  .sm-spine__surfaces {
+    border-left: 0;
+  }
+
+  .sm-spine__surface {
+    padding-left: calc(18px * var(--sm-k));
+  }
+
+  .sm-spine__surface::before {
+    width: calc(8px * var(--sm-k));
+  }
+}
+
+/* THE BEFORE AND AFTER (§09). Two dashed cards. The side that failed takes
+   the same red as the zero-completion bar, so a reader who has just seen the
+   0% recognises it without being told twice. */
+.sm-swap {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(260px * var(--sm-k)), 1fr));
+  gap: calc(16px * var(--sm-k));
+  margin: calc(30px * var(--sm-k)) 0 0;
+  padding: 0;
+}
+
+.sm-swap__side {
+  position: relative;
+  padding: calc(24px * var(--sm-k));
+}
+
+.sm-swap__side .sm-card__label {
+  margin-top: 0;
+}
+
+.sm-swap__t {
+  margin: 0;
+  font-family: var(--sm-display);
+  font-size: max(12px, calc(24px * var(--sm-k)));
+  font-weight: var(--display-wght);
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--sm-dark);
+}
+
+.sm-swap__stat {
+  margin: calc(10px * var(--sm-k)) 0 0;
+  font-family: var(--sm-display);
+  font-size: max(12px, calc(34px * var(--sm-k)));
+  font-weight: var(--display-wght);
+  line-height: 1;
+  color: var(--sm-orange);
+}
+
+.sm-swap__side--fail .sm-swap__stat {
+  color: var(--sm-red);
+}
+
+.sm-swap__d {
+  margin: calc(10px * var(--sm-k)) 0 0;
+  font-size: max(12px, calc(20px * var(--sm-k)));
+  line-height: 1.6;
+  color: var(--sm-blue);
+}
+
 /* ---------- the symbol's ring, round the case-study icons ---------------- */
 /* Urvi, 2026-12-29: "adapt my existing graphics to the new symbol based
    visual design ... i dont wanna get rid of the current graphics all

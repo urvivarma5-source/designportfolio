@@ -14,7 +14,7 @@ import { smarterLib } from './smarterLib'
 import { shots } from './smarterLibArt'
 import {
   Ask, Bullets, Cards, Chips, Hero, Metas, NCards, Probs, Pull, Results,
-  Section, Specs, Stats,
+  Section, Specs, Spine, Stats, Swap, Trace,
 } from './smarterParts'
 
 const Fig = ({ name, alt, cap }) => (
@@ -46,18 +46,29 @@ export default function SmarterLib() {
         <Probs items={challenge.jobs} />
       </section>
 
-      {/* The research was the team's; the requirements were mine. The chips
-          are the eight roles, the cards the four factors the interviews put
-          at the top. */}
+      {/* The research was the team's; the requirements were mine. `Trace`
+          says that in three cards so the prose does not have to say it
+          twice. Then the eight roles, then the four factors. */}
       <section className="sm-sec">
         <Section {...requirements} />
+        <Trace items={requirements.trace} />
         <Chips label={requirements.rolesLabel} items={requirements.roles} set />
         <Cards items={requirements.factors} />
       </section>
 
       <section className="sm-sec">
         <Section {...ia} />
-        <Chips label={ia.domainsLabel} items={ia.domains} set />
+        <Spine
+          label={ia.domainsLabel}
+          items={ia.domains}
+          surfacesLabel={ia.surfacesLabel}
+          surfaces={ia.surfaces}
+        />
+        {/* A `sm-lede` paragraph on its own, so the filter taxonomy's
+            aside reads at body weight rather than as a caption. */}
+        <div className="sm-lede">
+          <p>{ia.after}</p>
+        </div>
         <Specs items={ia.taxonomy} />
         {ia.shots.map((s) => (
           <Fig key={s.img} name={s.img} alt={s.alt} cap={s.cap} />
@@ -87,7 +98,6 @@ export default function SmarterLib() {
             rather than in §08, which is the library's. */}
         <Pull label={submit.testedLabel}>{submit.tested}</Pull>
         <Cards items={submit.decisions} />
-        <Fig name={submit.img} alt={submit.alt} cap={submit.cap} />
       </section>
 
       <section className="sm-sec">
@@ -111,6 +121,7 @@ export default function SmarterLib() {
           picture on the page that postdates the testing. */}
       <section className="sm-sec">
         <Section {...redesign} />
+        <Swap items={redesign.swap} />
         <NCards items={redesign.changes} />
         <Fig name={redesign.img} alt={redesign.alt} cap={redesign.cap} />
       </section>

@@ -1198,6 +1198,22 @@ tabs rather than steps. Both pass `set`, which adds `.sm-chips--set` and takes
 the arrows out. Reach for `set` whenever the items are a set: the default is
 the sequence, because that is the harder thing to draw.
 
+**Three diagrams that stand in for paragraphs.** Urvi, 2026-12-29: "lighter
+on the words, more on visual artifacts." Each of these exists because a claim
+was being made in a sentence that a reader skims, and the same claim fits in
+something they can see at a glance.
+
+| Component | Where | The paragraph it replaced |
+| --- | --- | --- |
+| `Trace` | lib §02 | 6 interviews, 8 role flows, 4 factors, each card saying whose work it was. The provenance was being explained twice in prose, because "the team's research, my requirements" is the one thing §02 has to land |
+| `Spine` | lib §03 | One set of five domains and the three surfaces it drives. In prose this is a claim the reader has to take on trust; drawn, it is checkable against the two figures below it |
+| `Swap` | lib §09 | The contribute route before and after, carrying the 0% across from §08. `fail` takes the same red as the zero bar, so the reader recognises it without being told twice |
+
+They are HTML and CSS, not drawn SVG, so they reflow, honour `--sm-k`, and
+their text is selectable and reaches a screen reader. `Spine`'s connector is
+a rule and a bracket rather than curves, because a bracket survives any width
+without distorting; under 760px it turns vertical on its own.
+
 **The icons wear the marks' ring.** Urvi, 2026-12-29: "adapt my existing
 graphics to the new symbol based visual design we have going on, i dont wanna
 get rid of the current graphics all together, just want to incorporate some
@@ -2544,6 +2560,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The sensor library study cut 27% and gained three diagrams.** Urvi, 2026-12-29: "the case study is verbose ... lighter on the words, more on visual artifacts", and "we dont need screenshots of the whole form". 1,655 reader-facing words down to about 1,210; `Trace`, `Spine` and `Swap` added to the kit and used in §02, §03 and §09; the intake form's full-page screenshot dropped. No figure moved and nothing true was cut (§4.13, §11e, `smarterLib.js`, `SmarterLibPage.jsx`, `smarterParts.jsx`, global.css) |
 | _pending_ | **The NGMA mockups get analytical captions.** Five full-bleed frames had `alt` text and nothing else, so a sighted reader was given no reason to look at any of them. The captions name the decision each frame shows and where it sits on the loud-to-quiet gradient, which is the only argument the study makes; they deliberately do NOT redescribe the picture, since the alt text already does that for somebody who cannot see it. From an audit against four published case-study rubrics, 2026-12-29: see §15 for the three gaps that need Urvi rather than me (`ngma.js`, `NgmaPage.jsx`, `.n-cap`) |
 | _pending_ | **The NGMA copy is rewritten.** It was the worst prose on the site and the clearest answer to Urvi's "the words shouldn't sound like AI": "digital realm", "tangible essence", "carefully curated", "captivating narrative", "transformative journey", "strikes a perfect balance", "cutting-edge", "a symphony of geometric shapes". Eight sections rewritten in plain sentences. **Not one fact changed**: same staircase, same motif set, same seven hex values and their sources, same two typefaces, same five pages. It was transcribed from Urvi's own Figma export, so the original is in git if any of it is wanted back (`ngma.js`) |
 | _pending_ | **Eight AI-shaped sentences out of the sensor library.** Not vocabulary this time, sentence SHAPE. The two worst were descending numeric tricolons used as headings, "Six interviews, eight roles, one set of requirements" and "Built, in internal use, and written up", which is the most recognisable generated-heading form there is. Also two perfectly mirrored antithesis pairs, one of which this file's own header already banned. The three job cards lost the invented verb "Judge" for the product's real words, Browse, Compare and Contribute, and their notes now carry a fact instead of restating the title (`smarterLib.js`) |
@@ -2993,6 +3010,35 @@ SMARTER. The sources are the design work itself:
 
 Each is read together with the decision record in the design sessions those
 folders came out of.
+
+### Length is a constraint on the sensor library, not a target
+
+Urvi, 2026-12-29: "the case study is verbose ... lighter on the words, more on
+visual artifacts." The first pass ran 1,655 words of reader-facing sentences
+across eleven sections, against 600 to 900 for a portfolio page. It now runs
+about 1,210, a 27% cut, with three diagrams added.
+
+The cut was made in this order, and the order matters if it is ever done
+again:
+
+1. **Move a claim into something visible.** The three diagrams in §4.13
+   each took a paragraph out, and each says its claim better than the
+   paragraph did.
+2. **Drop the second lede paragraph** wherever it only elaborated the first.
+   This is the single biggest change to how the page feels, because it halves
+   the block of text under a heading.
+3. **Cut card bodies to one clause.** A card is scanned, not read.
+4. **Then, and only then, tighten sentences.**
+
+Nothing true was dropped to reach the count, and no figure moved. If a future
+pass needs more room, take it from §10, which is the longest section and
+the one with no findings in it yet.
+
+**The intake form has no screenshot.** Urvi, same day: "we dont need
+screenshots of the whole form." A full-page capture of a long form shows a
+long form, and §06 is about three decisions taken inside it, which are in
+the text. `intake` is still in `smarterLibArt.js` and on disk; it is the one
+figure on the page that was removed rather than never made.
 
 ### The sensor library runs the whole process, in order
 
