@@ -4616,25 +4616,44 @@ body:has(.project) {
   /* Three levels, in this order (Urvi, 2026-09-25). The page used to put
      orange on every heading, label, number and icon, which read as an orange
      page with text on it rather than a balanced one. */
-  --sm-dark: #0f1419;   /* Primary Dark: body copy AND every heading */
+  --sm-dark: #0f1419;   /* Primary Dark: body copy. Was every heading too,
+                           until the teal below took the headings over */
+  /* Ink teal: every heading, h1 down to card title. Urvi, 2026-12-29: "the
+     styling and colours do not make a compelling case for someone to even
+     want to read the case study ... see the Guide case studies, see how I
+     have used colour there." The Guide runs navy headings over coral prose
+     inside green frames, so its headings are a colour rather than a weight.
+     This is the same move in SMARTER's own key: dark enough to read as a
+     heading at 13:1 on the sheet, teal enough to belong to the frames. */
+  --sm-head: #133b47;
   --sm-orange: #dc6b01; /* Orange: highlights only. The eyebrow label, the
                            step number, the numbered badge, inline emphasis */
   --sm-blue: #2c3957;   /* CTA Blue: tertiary. Notes, captions, sub-labels,
                            spec and table text */
   --sm-grey: #939598;   /* 50% Gray: captions and figure notes */
   --sm-line: #e2e4e6;   /* Salt Flat Gray: the solid card border */
-  /* 50% Gray. Every dashed frame, bar, bullet and chip arrow. It is the
-     complement orange needs here: a neutral that recedes, so the accent is
-     spent on headings alone. CTA Blue is the louder alternative if these ever
-     need more presence, and it is a one-token change. */
-  --sm-rule: #939598;
+  /* Deep teal: the structure. Every dashed frame, bar, bullet and chip
+     arrow, which is almost every line on the page. Teal is the editorial
+     partner for a burnt orange, and it does the job the Guide's green does:
+     it makes the frames part of the design instead of the grey scaffolding
+     they were. Not one of the five landing tints, deliberately, so a reader
+     never reads it as a project's identity colour. Green was tried first and
+     Urvi rejected it (2026-12-29). */
+  --sm-teal: #0f766e;
+  /* Every dashed frame, bar, bullet and chip arrow. It was 50% Gray on the
+     reasoning that a neutral recedes and spends the accent on headings
+     alone. That is true and it is also why the page did not invite anybody
+     in: almost every line on it was grey. It is now the teal above. */
+  --sm-rule: var(--sm-teal);
   --sm-red: #be0000;    /* Utah Red: the open-question label, nothing else */
   --sm-white: #ffffff;
 
-  /* Grounds rather than marks: the tint band is Salt Flat Gray at about a
-     quarter strength, and the sheet is the #FCFCFC the SMARTER spec sheets
-     are drawn on, so a rendered sheet meets its frame without a seam. */
-  --sm-band: #f4f5f6;
+  /* Grounds rather than marks: the tint band is the teal at about a
+     fifteenth strength, so a card's foot lifts off the sheet without
+     becoming a second colour, and the sheet is the #FCFCFC the SMARTER spec
+     sheets are drawn on, so a rendered sheet meets its frame without a
+     seam. */
+  --sm-band: #eef7f6;
   --sm-sheet: #fcfcfc;
 
   --sm-display: var(--display-cs);
@@ -4738,7 +4757,7 @@ body:has(.project) {
   font-weight: var(--display-wght);
   font-size: max(12px, calc(46px * var(--sm-k)));
   line-height: 1.12;
-  color: var(--sm-dark);
+  color: var(--sm-head);
   margin: 0;
 }
 
@@ -4785,9 +4804,11 @@ body:has(.project) {
   font-style: italic;
   font-size: max(12px, calc(28px * var(--sm-k)));
   line-height: 1.25;
-  /* Section titles are CTA Blue, the system's dark blue (Urvi, 2026-09-25).
-     Only this level: the h1 above and the card titles below stay black. */
-  color: var(--sm-blue);
+  /* Every heading on the page is the ink teal, h1 down to card title
+     (Urvi, 2026-12-29). It replaced two colours doing one job: section
+     titles were CTA Blue and card titles were the body's near-black, which
+     meant a card title was the same colour as the sentence under it. */
+  color: var(--sm-head);
   margin: 0 0 28px;
   text-wrap: balance;
 }
@@ -4858,7 +4879,7 @@ body:has(.project) {
   font-size: max(12px, calc(38px * var(--sm-k)));
   font-weight: var(--display-wght);
   line-height: 1;
-  color: var(--sm-dark);
+  color: var(--sm-head);
   margin-bottom: calc(14px * var(--sm-k));
 }
 
@@ -4955,7 +4976,11 @@ body:has(.project) {
   margin-top: calc(4px * var(--sm-k));
   font-family: var(--small);
   font-size: max(12px, calc(15px * var(--sm-k)));
-  color: var(--sm-grey);
+  /* CTA Blue, not 50% Gray. This line sits at the 12px floor, and the grey
+     is 2.93:1 on the sheet, which fails AA for text at any size. The blue is
+     11.19:1 and it is the palette's stated colour for a sub-label anyway.
+     The grey now has no consumer in the block. */
+  color: var(--sm-blue);
 }
 
 .sm-trace__arrow {
@@ -5084,7 +5109,7 @@ body:has(.project) {
   font-weight: var(--display-wght);
   font-style: italic;
   line-height: 1.3;
-  color: var(--sm-dark);
+  color: var(--sm-head);
 }
 
 .sm-swap__stat {
@@ -5154,7 +5179,7 @@ body:has(.project) {
 .sm-meta__title {
   font-size: max(12px, calc(28px * var(--sm-k)));
   font-weight: var(--display-wght);
-  color: var(--sm-dark);
+  color: var(--sm-head);
   margin-bottom: calc(10px * var(--sm-k));
 }
 
@@ -5223,7 +5248,7 @@ body:has(.project) {
   font-size: max(12px, calc(28px * var(--sm-k)));
   font-weight: var(--display-wght);
   line-height: 1.2;
-  color: var(--sm-dark);
+  color: var(--sm-head);
   padding: 0 calc(3px * var(--sm-k));
   margin: 0;
 }
@@ -5282,7 +5307,7 @@ body:has(.project) {
   font-size: max(12px, calc(28px * var(--sm-k)));
   font-weight: var(--display-wght);
   line-height: 1.2;
-  color: var(--sm-dark);
+  color: var(--sm-head);
   text-align: center;
   margin: 0;
 }
@@ -5743,7 +5768,7 @@ body:has(.project) {
   font-size: max(12px, calc(28px * var(--sm-k)));
   font-weight: var(--display-wght);
   line-height: 1.2;
-  color: var(--sm-dark);
+  color: var(--sm-head);
   margin: 0;
 }
 
@@ -5804,7 +5829,7 @@ body:has(.project) {
   letter-spacing: normal;
   font-size: max(12px, calc(28px * var(--sm-k)));
   font-weight: var(--display-wght);
-  color: var(--sm-dark);
+  color: var(--sm-head);
   margin: 0 0 calc(8px * var(--sm-k));
 }
 
@@ -5961,7 +5986,7 @@ body:has(.project) {
   letter-spacing: normal;
   font-size: max(12px, calc(24px * var(--sm-k)));
   font-weight: var(--display-wght);
-  color: var(--sm-dark);
+  color: var(--sm-head);
   margin: 0;
 }
 
@@ -5970,7 +5995,7 @@ body:has(.project) {
   font-size: max(12px, calc(26px * var(--sm-k)));
   font-weight: var(--display-wght);
   line-height: 1;
-  color: var(--sm-dark);
+  color: var(--sm-head);
 }
 
 .sm-result__track {

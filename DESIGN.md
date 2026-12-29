@@ -1300,22 +1300,57 @@ orange highlights, blue tertiary** (Urvi, 2026-09-25):
 | Token | Value | Role |
 | --- | --- | --- |
 | `--sm-orange` | `#dc6b01` | Orange: **highlights only**. The eyebrow label, the numbered disc, a step number, inline emphasis and the drawn icons. It is **not** the heading colour |
-| `--sm-blue` | `#2c3957` | CTA Blue: **section titles** (`.sm-title`, that level only), plus tertiary text: notes, captions, sub-labels, chips, spec and table text |
-| `--sm-rule` | `#939598` | 50% Gray: **every** dashed frame, rule, bullet and chip arrow |
-| `--sm-grey` | `#939598` | 50% Gray again, as type: captions, notes, card sub-lines |
+| `--sm-blue` | `#2c3957` | CTA Blue: tertiary text. Notes, captions, sub-labels, chips, spec and table text. It carried the section titles until 2026-12-29; `--sm-head` has them now |
+| `--sm-teal` | `#0f766e` | Deep teal: the **structure**. `--sm-rule` is an alias for it, so it is every dashed frame, rule, bar, bullet and chip arrow. Added 2026-12-29 |
+| `--sm-rule` | `var(--sm-teal)` | **Every** dashed frame, rule, bullet and chip arrow. Was `#939598` until 2026-12-29 |
+| `--sm-head` | `#133b47` | Ink teal: **every heading**, h1 down to card title, plus the stat figures and the task percentages. Added 2026-12-29 |
+| `--sm-grey` | `#939598` | 50% Gray. **No consumer as of 2026-12-29**: its last one was `.sm-trace__who`, at 2.93:1 on the sheet, which fails AA at any size. Do not reach for it for type |
 | `--sm-line` | `#e2e4e6` | Salt Flat Gray: the solid card border |
 | `--sm-red` | `#be0000` | Utah Red: the open-question aside, nothing else |
-| `--sm-band` | `#f4f5f6` | Salt Flat Gray at a quarter strength: the tint band |
+| `--sm-band` | `#eef7f6` | The teal at about a fifteenth strength: the tint band, and the track a result bar runs in. Was `#f4f5f6` until 2026-12-29 |
 | `--sm-sheet` | `#fcfcfc` | The ground the SMARTER spec sheets are drawn on |
-| `--sm-dark` | `#0f1419` | Primary Dark: **body copy, the h1, card titles**, the stat figures and the pull quote. Section titles are blue, not black |
+| `--sm-dark` | `#0f1419` | Primary Dark: **body copy**, and the pull quote. It carried the h1, the card titles and the stat figures until 2026-12-29; those are `--sm-head` now |
 
-**The dashes are grey, and that is load-bearing.** TCTD dashes its frames in
+**The dashes were grey, and the page paid for it.** TCTD dashes its frames in
 its coral accent, and doing the same here put orange on every frame, rule, bar
-and bullet on the page. Urvi's note was that the orange was too much for the
-dotted lines and that only headings should carry it. So `--sm-rule` takes all
-the line work and the accent is spent on headings alone. `--sm-rule` and
-`--sm-grey` are the same value with different jobs: one is line, one is type.
-Keep them separate, so the lines can be re-toned without touching the captions.
+and bullet. Urvi's note in Sept 2026 was that the orange was too much for the
+dotted lines and that only headings should carry it, so `--sm-rule` went to
+50% Gray and the accent was spent on headings alone.
+
+That reasoning held, and it is also why nobody wanted to read the page. Almost
+every line on a SMARTER page is a dashed frame, and all of them were grey, so
+the page read as grey scaffolding with black text in it. Urvi, 2026-12-29:
+"there is a legibility problem. the styling and colours do not make a
+compelling case for someone to even want to read the case study ... See the
+Guide case studies, see how I have used colour there ... Make people want to
+read it."
+
+**What the Guide does, and what was taken from it.** `.g` runs four colours
+with four jobs: `--g-green` on every dashed frame, `--g-band` as a pale tint
+inside the cards, `--g-navy` on the headings and `--g-coral` on the running
+prose. The structure is a colour there, not a neutral, and the heading is
+distinguished by hue as well as by face.
+
+Three of those four transferred. `--sm-teal` takes the frames, `--sm-band`
+becomes a pale teal instead of a pale grey, and `--sm-head` takes every
+heading. **The fourth did not**: SMARTER's running prose stays `--sm-dark` at
+18:1. The Guide can set prose in coral because its artwork is coral; here the
+complaint named legibility first, and lightening the body would have answered
+the second half of it by making the first half worse.
+
+**Teal, and why not green.** Green (`#00a860`, the landing's own green and the
+Guide's) was built and rejected by Urvi on sight the same day. Teal is the
+editorial partner for a burnt orange, and it is deliberately **not** one of
+the five landing tints, so a reader never mistakes the page's structure colour
+for a project's identity colour. Navy, plum and violet were built and compared
+on the real page at real size; navy read as dark grey at a 2px dash, plum's
+band read pink, violet is the station navigator's tint.
+
+**Contrast, measured on the shipped page.** Headings 11.73:1 on the sheet and
+11.05:1 on the band, body 18.04:1 and 16.99:1, captions 11.19:1. All clear of
+AAA. The teal itself is 5.33:1 and is **line work only**, never type: at the
+12px floor it would pass AA and fail AAA, which is why `.sm-trace__who` takes
+`--sm-blue` rather than the teal it sits inside.
 **Type and spacing are TCTD's, not this block's own** (Urvi, 2026-09-25). The
 three pages follow `.cs` to the pixel at the section head:
 
@@ -1396,8 +1431,8 @@ it. Black now carries the content, orange is spent on small marks, and blue
 drops to the quiet third level. **If a new element needs a colour, it is black
 unless it is a mark, and never orange because it is a heading.**
 
-CTA Blue is the louder alternative for `--sm-rule` if the frames ever need more
-presence, and it is a one-token change.
+`--sm-rule` is an alias for `--sm-teal`, so re-toning every line on all three
+SMARTER pages is one token.
 
 **Before adding orange to anything, check it is a heading.** The live test:
 every element computing to `rgb(220, 107, 1)` should be `.sm-h1`, `.sm-label`,
@@ -2560,6 +2595,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The SMARTER pages take a teal structure and ink-teal headings.** Urvi, 2026-12-29: "there is a legibility problem ... the styling and colours do not make a compelling case for someone to even want to read the case study", pointing at the Guide. `--sm-rule` grey to `--sm-teal` `#0f766e` (every dashed frame, rule, bar, bullet, chip arrow), `--sm-band` grey to a pale teal, and a new `--sm-head` `#133b47` taking every heading plus the stat figures off `--sm-dark`. Running prose is untouched at 18:1, because the complaint named legibility first. Green was built and rejected; navy, plum and violet were compared on the real page. Also fixed `.sm-trace__who`, which was 50% Gray at 2.93:1 and failed AA. All three SMARTER pages, since they are one palette (§4.13, global.css) |
 | _pending_ | **The sensor library study cut 27% and gained three diagrams.** Urvi, 2026-12-29: "the case study is verbose ... lighter on the words, more on visual artifacts", and "we dont need screenshots of the whole form". 1,655 reader-facing words down to about 1,210; `Trace`, `Spine` and `Swap` added to the kit and used in §02, §03 and §09; the intake form's full-page screenshot dropped. No figure moved and nothing true was cut (§4.13, §11e, `smarterLib.js`, `SmarterLibPage.jsx`, `smarterParts.jsx`, global.css) |
 | _pending_ | **The NGMA mockups get analytical captions.** Five full-bleed frames had `alt` text and nothing else, so a sighted reader was given no reason to look at any of them. The captions name the decision each frame shows and where it sits on the loud-to-quiet gradient, which is the only argument the study makes; they deliberately do NOT redescribe the picture, since the alt text already does that for somebody who cannot see it. From an audit against four published case-study rubrics, 2026-12-29: see §15 for the three gaps that need Urvi rather than me (`ngma.js`, `NgmaPage.jsx`, `.n-cap`) |
 | _pending_ | **The NGMA copy is rewritten.** It was the worst prose on the site and the clearest answer to Urvi's "the words shouldn't sound like AI": "digital realm", "tangible essence", "carefully curated", "captivating narrative", "transformative journey", "strikes a perfect balance", "cutting-edge", "a symphony of geometric shapes". Eight sections rewritten in plain sentences. **Not one fact changed**: same staircase, same motif set, same seven hex values and their sources, same two typefaces, same five pages. It was transcribed from Urvi's own Figma export, so the original is in git if any of it is wanted back (`ngma.js`) |
