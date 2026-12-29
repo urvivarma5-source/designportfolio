@@ -1301,13 +1301,13 @@ orange highlights, blue tertiary** (Urvi, 2026-09-25):
 | --- | --- | --- |
 | `--sm-orange` | `#dc6b01` | Orange: **highlights only**. The eyebrow label, the numbered disc, a step number, inline emphasis and the drawn icons. It is **not** the heading colour |
 | `--sm-blue` | `#2c3957` | CTA Blue: tertiary text. Notes, captions, sub-labels, chips, spec and table text. It carried the section titles until 2026-12-29; `--sm-head` has them now |
-| `--sm-teal` | `#0f766e` | Deep teal: the **structure**. `--sm-rule` is an alias for it, so it is every dashed frame, rule, bar, bullet and chip arrow. Added 2026-12-29 |
+| `--sm-teal` | `#0f6576` | Deep teal at 190 degrees, ten past cyan: the **structure**. `--sm-rule` is an alias for it, so it is every dashed frame, rule, bar, bullet and chip arrow. Added 2026-12-29 at `#0f766e` and taken bluer the same day |
 | `--sm-rule` | `var(--sm-teal)` | **Every** dashed frame, rule, bullet and chip arrow. Was `#939598` until 2026-12-29 |
 | `--sm-head` | `#133b47` | Ink teal: **every heading**, h1 down to card title, plus the stat figures and the task percentages. Added 2026-12-29 |
 | `--sm-grey` | `#939598` | 50% Gray. **No consumer as of 2026-12-29**: its last one was `.sm-trace__who`, at 2.93:1 on the sheet, which fails AA at any size. Do not reach for it for type |
 | `--sm-line` | `#e2e4e6` | Salt Flat Gray: the solid card border |
 | `--sm-red` | `#be0000` | Utah Red: the open-question aside, nothing else |
-| `--sm-band` | `#eef7f6` | The teal at about a fifteenth strength: the tint band, and the track a result bar runs in. Was `#f4f5f6` until 2026-12-29 |
+| `--sm-band` | `#edf4f8` | The teal at about a fifteenth strength: the tint band, and the track a result bar runs in. Was `#f4f5f6` until 2026-12-29 |
 | `--sm-sheet` | `#fcfcfc` | The ground the SMARTER spec sheets are drawn on |
 | `--sm-dark` | `#0f1419` | Primary Dark: **body copy**, and the pull quote. It carried the h1, the card titles and the stat figures until 2026-12-29; those are `--sm-head` now |
 
@@ -1346,11 +1346,19 @@ for a project's identity colour. Navy, plum and violet were built and compared
 on the real page at real size; navy read as dark grey at a 2px dash, plum's
 band read pink, violet is the station navigator's tint.
 
+**The hue is 190 degrees, and that was a second pass.** The first teal was
+`#0f766e` at 175 degrees, which is green of cyan, and Urvi asked for it
+"slightly more blue". 185, 190 and 195 were built on the page: 185 barely
+registered as a change, 195 left teal for a steel blue and pulled the band
+towards lavender. 190 is visibly bluer and still unmistakably teal, and it
+agrees with `--sm-head`, which was already sitting at 194. The bluer hue is
+also darker, so the teal went from 5.33:1 to 6.51:1 on the sheet.
+
 **Contrast, measured on the shipped page.** Headings 11.73:1 on the sheet and
-11.05:1 on the band, body 18.04:1 and 16.99:1, captions 11.19:1. All clear of
-AAA. The teal itself is 5.33:1 and is **line work only**, never type: at the
-12px floor it would pass AA and fail AAA, which is why `.sm-trace__who` takes
-`--sm-blue` rather than the teal it sits inside.
+10.83:1 on the band, body 18.04:1 and 16.66:1, captions 11.19:1 and 10.33:1.
+All clear of AAA. The teal itself is 6.51:1 and is **line work only**, never
+type: at the 12px floor it would pass AA and fail AAA, which is why
+`.sm-trace__who` takes `--sm-blue` rather than the teal it sits inside.
 **Type and spacing are TCTD's, not this block's own** (Urvi, 2026-09-25). The
 three pages follow `.cs` to the pixel at the section head:
 
@@ -2595,6 +2603,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The teal goes bluer, 175 degrees to 190.** Urvi, 2026-12-29: "the teal could be just a slightly more blue". `--sm-teal` `#0f766e` to `#0f6576` and `--sm-band` with it. 185 and 195 were built on the page and rejected: 185 did not register, 195 left teal for a steel blue. It now agrees with `--sm-head` at 194, and the darker hue lifts the teal's own contrast from 5.33:1 to 6.51:1 (§4.13, global.css) |
 | _pending_ | **The SMARTER pages take a teal structure and ink-teal headings.** Urvi, 2026-12-29: "there is a legibility problem ... the styling and colours do not make a compelling case for someone to even want to read the case study", pointing at the Guide. `--sm-rule` grey to `--sm-teal` `#0f766e` (every dashed frame, rule, bar, bullet, chip arrow), `--sm-band` grey to a pale teal, and a new `--sm-head` `#133b47` taking every heading plus the stat figures off `--sm-dark`. Running prose is untouched at 18:1, because the complaint named legibility first. Green was built and rejected; navy, plum and violet were compared on the real page. Also fixed `.sm-trace__who`, which was 50% Gray at 2.93:1 and failed AA. All three SMARTER pages, since they are one palette (§4.13, global.css) |
 | _pending_ | **The sensor library study cut 27% and gained three diagrams.** Urvi, 2026-12-29: "the case study is verbose ... lighter on the words, more on visual artifacts", and "we dont need screenshots of the whole form". 1,655 reader-facing words down to about 1,210; `Trace`, `Spine` and `Swap` added to the kit and used in §02, §03 and §09; the intake form's full-page screenshot dropped. No figure moved and nothing true was cut (§4.13, §11e, `smarterLib.js`, `SmarterLibPage.jsx`, `smarterParts.jsx`, global.css) |
 | _pending_ | **The NGMA mockups get analytical captions.** Five full-bleed frames had `alt` text and nothing else, so a sighted reader was given no reason to look at any of them. The captions name the decision each frame shows and where it sits on the loud-to-quiet gradient, which is the only argument the study makes; they deliberately do NOT redescribe the picture, since the alt text already does that for somebody who cannot see it. From an audit against four published case-study rubrics, 2026-12-29: see §15 for the three gaps that need Urvi rather than me (`ngma.js`, `NgmaPage.jsx`, `.n-cap`) |

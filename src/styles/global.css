@@ -4638,8 +4638,12 @@ body:has(.project) {
      it makes the frames part of the design instead of the grey scaffolding
      they were. Not one of the five landing tints, deliberately, so a reader
      never reads it as a project's identity colour. Green was tried first and
-     Urvi rejected it (2026-12-29). */
-  --sm-teal: #0f766e;
+     Urvi rejected it (2026-12-29), then #0f766e, which Urvi asked to take
+     bluer the same day. This is that hue: 190 degrees, ten past cyan, where
+     the first teal sat at 175 and read green of it. 195 was built too and
+     left teal for a steel blue, and took the band towards lavender with it.
+     It now agrees with --sm-head, which was already at 194. */
+  --sm-teal: #0f6576;
   /* Every dashed frame, bar, bullet and chip arrow. It was 50% Gray on the
      reasoning that a neutral recedes and spends the accent on headings
      alone. That is true and it is also why the page did not invite anybody
@@ -4653,7 +4657,7 @@ body:has(.project) {
      becoming a second colour, and the sheet is the #FCFCFC the SMARTER spec
      sheets are drawn on, so a rendered sheet meets its frame without a
      seam. */
-  --sm-band: #eef7f6;
+  --sm-band: #edf4f8;
   --sm-sheet: #fcfcfc;
 
   --sm-display: var(--display-cs);
