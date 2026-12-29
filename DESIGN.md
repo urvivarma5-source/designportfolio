@@ -2544,6 +2544,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The NGMA mockups get analytical captions.** Five full-bleed frames had `alt` text and nothing else, so a sighted reader was given no reason to look at any of them. The captions name the decision each frame shows and where it sits on the loud-to-quiet gradient, which is the only argument the study makes; they deliberately do NOT redescribe the picture, since the alt text already does that for somebody who cannot see it. From an audit against four published case-study rubrics, 2026-12-29: see §15 for the three gaps that need Urvi rather than me (`ngma.js`, `NgmaPage.jsx`, `.n-cap`) |
 | _pending_ | **The NGMA copy is rewritten.** It was the worst prose on the site and the clearest answer to Urvi's "the words shouldn't sound like AI": "digital realm", "tangible essence", "carefully curated", "captivating narrative", "transformative journey", "strikes a perfect balance", "cutting-edge", "a symphony of geometric shapes". Eight sections rewritten in plain sentences. **Not one fact changed**: same staircase, same motif set, same seven hex values and their sources, same two typefaces, same five pages. It was transcribed from Urvi's own Figma export, so the original is in git if any of it is wanted back (`ngma.js`) |
 | _pending_ | **Eight AI-shaped sentences out of the sensor library.** Not vocabulary this time, sentence SHAPE. The two worst were descending numeric tricolons used as headings, "Six interviews, eight roles, one set of requirements" and "Built, in internal use, and written up", which is the most recognisable generated-heading form there is. Also two perfectly mirrored antithesis pairs, one of which this file's own header already banned. The three job cards lost the invented verb "Judge" for the product's real words, Browse, Compare and Contribute, and their notes now carry a fact instead of restating the title (`smarterLib.js`) |
 | _pending_ | **Every case study is now white; only the landing page keeps the grey.** `body:has(.project)` joins `body:has(.about)` in overriding `--bg`. Overriding the TOKEN and not just `background` is the point: sections inside a case study tint themselves by mixing against `--bg`, so setting the background alone would leave those tints mixed against the old grey (§2.1) |
@@ -4339,6 +4340,29 @@ around, and a control that read `--m-ink` could paint itself invisible.
 ---
 
 ## 15. Open threads
+
+### 15.x Three gaps found by audit, 2026-12-29
+
+Urvi supplied five published case-study rubrics and asked what was worth
+taking from them. Four were readable (the fifth, mcpmarket, rate-limited
+twice). Where they agree, the studies here mostly already comply: decisions
+with losing options, a kept dead end, honest figures, a stated role. Three
+real gaps came out of it, and all three need Urvi, because filling them
+would mean inventing facts, which every one of those rubrics forbids.
+
+1. **NGMA states no role.** It is the only one of the seven with no "My
+   Role" block, so a reader cannot tell what Urvi did on it. The copy is
+   first person throughout, which reads as solo, but the team size, the
+   duration and whether it was commissioned or self-directed are not in any
+   source I have.
+2. **"Robust" is in two case-study titles.** Both reviewer rubrics name it a
+   buzzword. Titles are the highest-leverage copy on the site and these two
+   say nothing about what the projects did.
+3. **Guide part 1 has no dead end or losing option.** The other six studies
+   all have one, and it is the thing the rubrics most consistently reward.
+   It needs a real abandoned decision from the project, not a manufactured
+   one.
+
 
 - **Five of twelve project pages are still stubs.** "Filling Cabinets to
   Fingertips", the two Guide parts, the NGMA redesign and the three SMARTER

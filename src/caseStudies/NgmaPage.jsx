@@ -24,6 +24,7 @@ const Mock = ({ page }) => (
     <h2 className="n-h2 n-h2--band">{page.title}</h2>
     <img className="n-band" src={art.bandTriangles} alt="" aria-hidden="true" />
     <Shot name={page.img} alt={page.alt} className="n-shot n-shot--mock" />
+    {page.cap && <figcaption className="n-cap">{page.cap}</figcaption>}
   </figure>
 )
 

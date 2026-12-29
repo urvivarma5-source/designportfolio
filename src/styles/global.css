@@ -4322,6 +4322,19 @@ body {
   margin: var(--n-gap) 0 0;
 }
 
+/* The mockup caption. It carries the argument, so it is not shrunk to a
+   footnote: 14px, measure capped, and set apart from the frame rather than
+   tucked under its edge. `--small` because it is the site's small face, and
+   it is above the 12px floor without a `k` factor, so no `max()` is needed. */
+.n-cap {
+  max-width: 62ch;
+  margin: 14px 0 0;
+  font-family: var(--small);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--n-blue);
+}
+
 /* ---------- the opening pair, with the motif between them ---------------- */
 .n-open {
   display: grid;

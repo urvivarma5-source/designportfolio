@@ -46,7 +46,7 @@ export const ngma = {
 
   moodboard: {
     title: 'Moodboard',
-    body: 'The landing page is the street: heavy colour, big shapes, several things competing for you at once. It empties out the further in you go, until the collection pages are white with one burst of colour on them. I set that gradient on the moodboard before drawing a single page, so every later decision had somewhere to sit on it.',
+    body: 'The landing page is the street: heavy colour, big shapes, four things competing for you at once. It empties out the further in you go, until the collection pages are white with one burst of colour on them. I set that gradient on the moodboard before drawing a single page, so every later decision had somewhere to sit on it.',
     img: 'moodboard',
     alt: 'Moodboard: photographs of crowded Mumbai streets and markets on the left, a yellow double chevron, and calm white gallery interiors on the right.',
   },
@@ -99,31 +99,42 @@ export const ngma = {
   },
 
   // Each mockup is one rendered image of a Figma frame.
+  //
+  // THE CAPTIONS SAY WHAT TO NOTICE, not what is in the picture. The alt text
+  // already describes the frame for somebody who cannot see it; a caption
+  // repeating that is wasted. Each one names the decision the frame shows and
+  // where it sits on the loud-to-quiet gradient, which is the only argument
+  // this case study is making. Added 2026-12-29.
   pages: [
     {
       title: 'Landing Page',
       img: 'mock-landing',
       alt: 'The redesigned landing page: the gallery name over a painted background, then bold coloured bands announcing the collection and weekly events.',
+      cap: 'The loudest page in the set, on purpose. Mustard and the full motif bands do the work here because this is the street end of the gradient, and nothing after this point is allowed to be busier.',
     },
     {
       title: 'About Us Page',
       img: 'mock-about',
       alt: 'The About page, telling the gallery’s history in large numerals (1996, 1456 artworks, the 1950s) against photographs of the building.',
+      cap: 'History set as numerals rather than paragraphs. 1996, 1456 artworks, the 1950s: at that size the dates are the thing you read, and a visitor gets the gallery’s age without reading a history of it.',
     },
     {
       title: 'Exhibitions Page',
       img: 'mock-exhibitions',
       alt: 'The Exhibitions page: a featured show with ticket and virtual-tour buttons, then a grid of ongoing exhibitions.',
+      cap: 'One show takes the top of the page and carries both actions, tickets and the virtual tour. Everything else currently running sits below it in a grid, so the page has an obvious first thing to do.',
     },
     {
       title: 'Events Page',
       img: 'mock-events',
       alt: 'The Events page: a title block over a wave band, then a two-column grid of events with dates, venues and admission.',
+      cap: 'Date, venue and admission are on every card, because those three are what decide whether somebody can come. By this depth the wave band is the only decoration left.',
     },
     {
       title: 'Permanent Collection Page',
       img: 'mock-collection',
       alt: 'The Permanent Collection page: a long grid of artworks, each framed by coloured corner brackets drawn from the motif set.',
+      cap: 'The quiet end of the gradient. White ground, no bands, and the motif cut back to corner brackets so the artwork is the only thing on the page with colour in it.',
     },
   ],
 }
