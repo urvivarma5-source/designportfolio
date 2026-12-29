@@ -2492,6 +2492,8 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The scrawl is back, in black, on the header's three plain links.** Urvi asked for it on 2026-12-29, and this is the reference's own case: the recording the whole thing was measured against is the two26.studio nav pill, not a mark. One serpentine path in `src/scrawl.js`, drawn on by running `stroke-dashoffset` to zero over the measured 300ms, with `pathLength="100"` so the dash array is a percentage and survives edits to the path. The label is painted white under `mix-blend-mode: difference`, so it resolves to near-black over the page and to white over the ink and tracks the stroke as the stroke is drawn; a timed colour change cannot, because for 300ms half the label is over each. Two non-obvious requirements, both found by rendering: the link must carry the page's ground as a background or the blend has no backdrop and all three links vanish, and it must clip to its pill or the path's deliberate overshoot hangs out as loose ends. **The marks' "stroke over lane spacing under 1" rule is deliberately broken here (1.4)**: that rule is about line art, and a nav link is a solid box. Also corrects §13.12, which promised the deleted 2026-12-28 build was "in git". It never was: those files were created and deleted between commits (§13.12, `src/scrawl.js`, `src/components/Nav.jsx`, global.css THE SCRAWL) |
+| _pending_ | **The mobile nav fallback had never run.** Below 760px `.nav-links` is supposed to become a right-aligned wrapping cluster, and the media query sets `flex`, `gap`, `flex-wrap` and `justify-content` on it. All four were inert: above 760 the element is `display: contents` so it has no box of its own, and the query never changed that back. The links were being squeezed as flex items of `.nav` and spilling their boxes, invisible until the scrawl's `overflow: hidden` clipped "photography" to "photograpl". The query restores `display: flex` and gives the links `flex: none`. At 375 the nav now takes two rows with nothing clipped and no overflow; at 1440 the five gaps are still equal at 245 (§13.8, §13.12, global.css NAV — SPREAD VARIANT) |
 | _pending_ | **The case studies get their own heading face, and body goes Medium.** Urvi picked Zodiak from five pairings on 2026-12-29, each set against a real fragment of the sensor library study and compared at full size rather than by name. The split is now the system: `--display` (Clash Display) is the site's own voice, on the landing, the wordmark, section and project titles and the About page; `--display-cs` (Zodiak) is the case studies' and nothing else. It is from the same foundry as the other two, so it belongs without repeating either. It also fixes a defect the unified system introduced: every case study sets its section titles and pull quotes in italic and **Clash Display has no italic cut**, so those were a browser-faked slant; Zodiak ships a true one, confirmed by reading `document.fonts`. Body is `--body-wght: 500` on Urvi's "satoshi medium", because 400 went thin against the headings on `#f5f5f5`. The four rejected pairings are kept in §2.2 for their reasoning. Verified: `/about` renders Clash and no Zodiak, the case studies render Zodiak with a real italic, and no route has anything under 12px (§0.3, §2.2, §11b, `index.html`, global.css) |
 | _pending_ | **Three faces, and only three.** Urvi set the type system on 2026-12-29: Clash Display Medium for every heading, Satoshi for every body, Figtree for anything at the 12px floor. It replaced seven faces, each matched per page to its own Figma export under §11b's fidelity rule, which now governs colour only. `--display`, `--body`, `--small` and `--display-wght` live at `:root`, and every block token (`--cs-display`, `--g-display`, `--sm-display`, `--sm-small`, `--n-display`, `--n-body`) points at them, so there is one place to change a face. `--serif`, `--sans-copy`, `--cs-serif`, `--cs-slab`, `--g-slab`, `--sm-serif`, `--sm-slab` and `--deva` are gone rather than aliased; no rule names a family any more. All 45 heading rules take `var(--display-wght)` instead of the 400, 600 and 700 their old faces used, which is a real change in colour on the case studies. Verified on all 17 routes: three families render and nothing else, with Clash 500, Satoshi 400/600 and Figtree 500/700 all confirmed loaded rather than synthesised (§0.3, §2.2, §4.9, §4.10, §4.13, §11b, `index.html`, global.css throughout) |
 | _pending_ | **Nothing under 12px, except the landing.** Urvi, 2026-12-29. The floor is applied at each size's source: all **155** k-scaled case-study sizes are now `max(12px, calc(Npx * var(--k)))`, not swept once over the computed output, because `k` falls to 0.656 on `.cs` and `.sm` and 0.620 on `.g` at narrow widths, which is exactly where a one-time pass would have missed. A stylesheet audit found 14 offenders; the rendered pages held far more, because sizes inherit down `em` chains the CSS does not show. Nine non-scaled rules were raised by hand from 10 and 11px. Re-measured at 375 wide with `k` at its lowest: zero elements under 12px, zero overflow, zero clipped boxes on `.cs`, `.g` and `.sm`. The landing keeps its 10.5px labels and 11px foot, which come off Urvi's frame; all 26 remaining sub-12px nodes were confirmed to sit inside `.marks` (§0.3, §2.2, global.css throughout) |
@@ -4295,17 +4297,17 @@ foot baseline 852.
 - Strokes are not expanded to filled paths. Harmless while the files are
   generated, but anyone hand-editing one must not rescale it.
 
-### 13.12 The hover, and the scribble that is not there
+### 13.12 The hover, and the scrawl on the nav
 
-**The hover changes the mark's colour and nothing else.** It changes at once,
-over 140ms, which is what the reference Urvi recorded does. That is the whole
-behaviour. `Mark.jsx` draws the symbol once, `color` carries the tint, and the
-five `--m-hot-*` tokens are the only place a hover colour is written.
+Two different things, built six months of passes apart, and the rule that
+governs one is wrong for the other.
 
-The rest of this section is why there is nothing more to it, because six
-passes went into building something more and all six came out.
+#### The marks' hover changes colour and nothing else
 
-#### What was tried
+It changes at once, over 140ms. `Mark.jsx` draws the symbol once, `color`
+carries the tint, and the five `--m-hot-*` tokens are the only place a hover
+colour is written. That is the whole behaviour, and five builds that tried to
+make it scratchy came out.
 
 | | What it did |
 | --- | --- |
@@ -4316,41 +4318,86 @@ passes went into building something more and all six came out.
 | Hatch, two translucent crossing families | Readable as marker strokes. Still the wrong idea. |
 | Masked marker stroke | Right in principle. Did not run for Urvi, and came out on 2026-12-28. |
 
-The first five were all the same mistake: trying to make the *finished* state
-look scratchy. A hatch cannot be both visible as strokes and gapless, and the
-brief never asked for both at once. Urvi's recording of the two26.studio nav
-pill is what showed it. Measured frame by frame, sampling orange pixels at 20
-fps: first ink at 1.05s, solid at 1.35s. **The scribble is the way the colour
-arrives, not a texture that stays.**
+The first five were the same mistake: trying to make the *finished* state look
+scratchy. A hatch cannot be both visible as strokes and gapless. Urvi's
+recording of the two26.studio nav pill is what showed it. Measured frame by
+frame, sampling orange pixels at 20fps: **first ink at 1.05s, solid at 1.35s.**
+The scribble is the way the colour arrives, not a texture that stays.
 
-The sixth build did that correctly. `Mark.jsx` drew the symbol twice, the
-upper copy in the hot colour masked by one long marker stroke from
-`src/scrawl.js`, and `stroke-dashoffset` ran the mask on hover. It passed its
-own coverage check on all twelve marks. It is out anyway, because it did not
-run on Urvi's machine and a hover that works here and not there is not a
-feature. **Everything it needed is deleted**: `src/scrawl.js`,
-`tools/scrawl/`, the `scrawl:check` script, and before them `src/scribble.js`
-and `ScribbleDefs.jsx` with their five `--m-scribble` paint servers.
+**Two numbers govern a scribble over LINE ART, and neither is guessable.**
 
-#### If it is ever wanted back
-
-It is in git. Do **not** rebuild it from this description: two numbers govern
-it and neither is guessable.
-
-**Stroke over lane spacing must stay under 1.** At 0.86 each direction leaves
+*Stroke over lane spacing must stay under 1.* At 0.86 each direction leaves
 gaps about a seventh of a lane wide for the next to fill. Above 1 the first
 direction closes behind itself, the other three have nothing to do, and the
 whole thing reads as a wipe. Two builds died on this.
 
-**Coverage is measured against the ink, not the ink box.** A mark is line
-work: a ring 11 units thick inside a 160-unit box. A stroke wide enough to
-cover the box swallows that ring in two passes, so a box test passes while the
-scribble reads as a wipe, and a stroke thin enough to read leaves specks the
-box test cannot see. Three wrong answers came from checking the box.
+*Coverage is measured against the ink, not the ink box.* A mark is line work:
+a ring 11 units thick inside a 160-unit box. A stroke wide enough to cover the
+box swallows that ring in two passes, so a box test passes while the scribble
+reads as a wipe, and a stroke thin enough to read leaves specks the box test
+cannot see. Three wrong answers came from checking the box.
 
-Also, and separately from the scribble: **a mask id has to be unique per
-instance**, because a mark can be on the page twice at once, in the landing
-grid and on a work card.
+> **Correction, 2026-12-29.** This section used to say the sixth build "is in
+> git." **It is not.** `src/scrawl.js`, `tools/scrawl/`, `src/scribble.js` and
+> `ScribbleDefs.jsx` were all created and deleted between commits, so they
+> were never committed and `git log --diff-filter=D` finds nothing. The table
+> and the two numbers above are the only record. Do not promise a reader that
+> code is recoverable without checking that it is.
+
+#### The nav's hover IS a scrawl, since 2026-12-29
+
+Urvi asked for the scratch animation back, in black, on the header's three
+plain links. That is the reference's own case: the recording measured above is
+a **nav pill**, not a mark. `src/scrawl.js` holds the path, `.nav-scrawl`
+holds the paint, `Nav.jsx` puts one SVG behind each plain link's label.
+
+| | Value | Why |
+| --- | --- | --- |
+| Path | 5 traverses, y 28 to 1 on a 30-unit box | Lanes 5.5 units apart |
+| x range | -4 to 104 | Turns fall outside the box, so no corner is bald |
+| `pathLength` | `100` | Renames the path's length, so the dash array is a percentage and survives any edit to `d` |
+| Stroke | `8px`, `non-scaling-stroke` | The viewBox is stretched per link; the stroke must not stretch with it |
+| Ratio | **1.4, above 1** | See below |
+| Draw | `stroke-dashoffset` 100 to 0 over 300ms | The measured 1.05s to 1.35s |
+
+**The marks' "under 1" rule does not transfer, and this is the trap.** That
+rule exists because a mark is line art and a box-wide stroke swallows it. A
+nav link is not line art; it is a solid box, and the reference fills it solid.
+So here the ratio is deliberately **above** 1 and one direction covers. Carry
+either number across and you get the wrong answer in both directions.
+
+**The label inverts itself.** It is painted white under
+`mix-blend-mode: difference`, so against the page it resolves to near-black
+and against the ink it resolves to white, tracking the stroke exactly as the
+stroke is drawn. A timed colour change cannot do this: for the 300ms the ink
+takes to cross, part of the label is still over the page, and any single
+colour is wrong for one half or the other.
+
+Two things this needs that are not obvious, both found by rendering:
+
+1. **The link must carry the page's own ground as its background.** The blend
+   works against the backdrop inside the link's stacking context. With no
+   background that backdrop is transparent, difference against nothing leaves
+   the label its own white, and all three links vanish into the page. `--bg`
+   therefore moves with the page: it is `#f5f5f5` everywhere and `#ffffff`
+   under `body:has(.about)`.
+2. **The link must clip to its pill.** The path overshoots the box on purpose,
+   so without `overflow: hidden` the overshoot and the round caps hang out
+   either side as loose ends.
+
+**It also uncovered a bug that had been live for a day.** Below 760px the nav
+is supposed to fall back to a right-aligned wrapping cluster, and that media
+query sets `flex`, `gap`, `flex-wrap` and `justify-content` on `.nav-links`.
+None of them had ever applied: above 760 `.nav-links` is `display: contents`
+([§13.8](#138-the-landing-page--marks)) and the query never changed it back,
+so the wrapper had no box and every property was ignored. The links were
+squeezed as flex items of `.nav` and spilled their boxes, which nothing showed
+until `overflow: hidden` clipped "photography" to "photograpl". The query now
+restores `display: flex` and gives the links `flex: none`. At 375 the nav
+takes two rows and nothing is clipped.
+
+Also, and separately: **a mask id has to be unique per instance**, because a
+mark can be on the page twice at once, in the landing grid and on a work card.
 
 
 ## 14. Open threads

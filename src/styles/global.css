@@ -4401,8 +4401,11 @@ body {
    a 1180px centred column and would have painted a white stripe down a grey
    page. `Stub` shares the `.about` block, so Photography and Contact stay
    white with it, which is also how they were. */
+/* --bg moves with the page, not just the paint, because the nav links read it
+   to give their blend mode a backdrop. See THE SCRAWL. */
 body:has(.about) {
-  background: #ffffff;
+  --bg: #ffffff;
+  background: var(--bg);
 }
 
 .about {
@@ -7240,6 +7243,95 @@ html:has(.landing) {
   background: none;
 }
 
+/* ---------------------------------------------------------------------------
+   THE SCRAWL — the hover on the three plain nav links
+   ---------------------------------------------------------------------------
+   Urvi, 2026-12-29: the scratch animation, in black, on the header. The
+   reference is her recording of the two26.studio nav pill, where the colour
+   is scribbled on rather than switched on. src/scrawl.js carries the path and
+   the reasoning; DESIGN.md §13.12 carries the six passes that failed first.
+
+   The links get the pill's padding and radius AT REST, with nothing drawn, so
+   the ink has a box to fill and the four nav items are one height. The nav
+   still spaces them with `space-between`, so the gaps stay equal; they are
+   just measured between bigger boxes now.
+
+   --scrawl-w is 8px against lanes 5.5 units apart on a 30-unit box that
+   renders about 31px tall, so the lanes land about 5.7px apart and the ratio
+   is 1.4. ABOVE 1 on purpose: see the long note in src/scrawl.js for why the
+   marks' "under 1" rule does not transfer to a solid box.
+
+   THE LABEL INVERTS ITSELF rather than being swapped for a light copy. It is
+   painted white under `mix-blend-mode: difference`, so against the page it
+   resolves to near-black and against the ink it resolves to white, and it
+   tracks the stroke exactly as the stroke is drawn. A timed colour change
+   cannot do that: for the 300ms the ink takes to cross, part of the label is
+   still over the page, and any single colour is wrong for one half or the
+   other. There is deliberately no `isolation: isolate` here, because the
+   blend has to see the page behind the link, not a transparent group. */
+.nav--spread .nav-links a:not(.nav-pill) {
+  position: relative;
+  padding: 6.8px 15.3px;
+  border-radius: 14px;
+  /* THE LINK MUST CARRY THE PAGE'S OWN GROUND, even though it looks like
+     nothing. `mix-blend-mode` on the label blends against the backdrop inside
+     this link's stacking context, and with no background that backdrop is
+     transparent: difference against nothing leaves the label its own white
+     and the three links vanish into the page. Measured, not reasoned about,
+     after exactly that happened. --bg follows the page, which is #f5f5f5
+     everywhere but the About page. */
+  background: var(--bg);
+  /* Clips the stroke to the pill. The path overshoots the box on purpose so
+     no corner is left bald, and without this the overshoot and the round caps
+     hang out either side as loose ends. The reference fills a pill and stops
+     at its edge. */
+  overflow: hidden;
+}
+
+.nav-scrawl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+  fill: none;
+  stroke: var(--m-ink);
+  stroke-width: var(--scrawl-w, 8px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  /* pathLength="100" renames the path's length, so 100 is all of it. */
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 300ms cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+.nav--spread .nav-links a:not(.nav-pill):hover .nav-scrawl,
+.nav--spread .nav-links a:not(.nav-pill):focus-visible .nav-scrawl {
+  stroke-dashoffset: 0;
+}
+
+/* The label and the arrow both ride above the ink. The arrow is the link's
+   own ::after, which is why it needs its own z-index rather than inheriting
+   the span's. */
+.nav-label,
+.nav--spread .nav-links a:not(.nav-pill)::after {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+/* A stroke animating under text is the kind of motion that should stop when
+   asked. The fill still arrives, just at once. */
+@media (prefers-reduced-motion: reduce) {
+  .nav-scrawl {
+    transition: none;
+  }
+}
+
 /* Written as a.nav-pill, not .nav-pill: the rule above is (0,2,1) and would
    otherwise win on specificity and paint the label black on a black pill. */
 /* 70 x 28 at a radius of 14 in the frame, and no arrow: the three plain
@@ -7272,11 +7364,24 @@ html:has(.landing) {
    is the only thing that stays. */
 @media (max-width: 760px) {
   .nav--spread .nav-links {
+    /* GIVE THE WRAPPER ITS BOX BACK. Above this width `.nav-links` is
+       `display: contents` so one `space-between` on `.nav` can spread five
+       items evenly; with no box of its own, every property below was being
+       ignored and this fallback had never actually run. The links were
+       instead squeezed as flex items of `.nav` and spilled their boxes,
+       which was invisible until the scrawl's `overflow: hidden` started
+       clipping "photography" to "photograpl". */
+    display: flex;
+    align-items: center;
     flex: 0 1 auto;
     margin-left: auto;
     justify-content: flex-end;
     flex-wrap: wrap;
     gap: 8px 12px;
+  }
+  /* Nothing may shrink a link below its label now that it clips. */
+  .nav--spread .nav-links a {
+    flex: none;
   }
   .nav--spread .nav-links a::after,
   .nav--spread .nav-links a:hover::after {
