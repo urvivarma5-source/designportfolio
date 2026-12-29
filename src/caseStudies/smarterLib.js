@@ -265,29 +265,31 @@ export const smarterLib = {
       { icon: 'context', v: '6', k: 'Panelists, scoring 85 to 100' },
       { icon: 'clock', v: '45', k: 'Minutes per session' },
     ],
-    // `pct` is the completion rate, drawn as a bar rather than printed in a
-    // table cell: three at 100 and one at 0 is the finding, and a bar says it
-    // before the sentence does.
+    // `done` out of `panel`, drawn as a row of dots rather than as a
+    // percentage: the panel is six people, and "0 of 6" is a harder and more
+    // honest figure than "0%". Three tasks at six and one at nought is the
+    // finding, and the dots say it before the sentence does.
+    panel: 6,
     tasks: [
       {
         t: 'Find a sensor',
-        pct: 100,
+        done: 6,
         d: 'Indoor relative humidity, under $500, minimal participant interaction.',
         quote: '\u201CThe filters are really good. I really like this.\u201D',
       },
       {
         t: 'Vet it in detail',
-        pct: 100,
+        done: 6,
         d: 'Maintenance, quality grade, indoor suitability. People looked for \u201Cindoor\u201D in the tabs rather than the header.',
       },
       {
         t: 'Compare three sensors',
-        pct: 100,
+        done: 6,
         d: 'Side by side. They asked for sensor images and clickable links in that view.',
       },
       {
         t: 'Contribute missing data',
-        pct: 0,
+        done: 0,
         d: 'Adding a transmission frequency to an entry already in the catalogue.',
         quote: '\u201CI never saw that until you told me. Make it more prominent.\u201D',
       },

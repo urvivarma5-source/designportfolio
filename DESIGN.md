@@ -1367,7 +1367,7 @@ the row says otherwise:
 | --- | --- | --- |
 | label | `--sm-small` `700`, `20pt * k`, lh `1.4`, the block's `0.05em` (was Roboto Slab) | `.cs-num` |
 | label → title | `14px` | `.cs-num` margin-bottom |
-| title | `--sm-display` italic, **`44pt * k`**, lh `1.18`. Was `28pt`, lh `1.25` | **departs from `.cs-h2`**, see below |
+| title | `--sm-display` italic, **`38pt * k`**, lh `1.18`. Was `28pt`, lh `1.25` | **departs from `.cs-h2`**, see below |
 | title → lede | `28px` | `.cs-body` margin-top |
 | lede → content | `--sm-block` | `.cs-lead` margin-bottom |
 | block → block | `--sm-block` | `.cs-sec`'s internal rhythm |
@@ -1382,10 +1382,10 @@ Urvi holds up as working, found four things:
 
 | | SMARTER, before | Guide | Now |
 | --- | --- | --- | --- |
-| Section title ÷ body | **1.17x** | 2.0x | **1.83x** |
-| Body line-height | **1.25** | 1.34 | **1.5** |
+| Section title ÷ body | **1.17x** | 2.0x | **1.73x** |
+| Body line-height | **1.25** | 1.34 | **1.45** |
 | Measure at 1440 | **82 chars** | 33 to 76 | **68** |
-| Distinct sizes inside a 2px band | **four** (20, 19, 18, 15pt) | two | **two** (20, 18pt) |
+| Distinct sizes inside a 2px band | **four** (20, 19, 18, 15pt) | two | **two** |
 
 **The first one is the whole problem.** At `28pt` a section title was 1.17x
 the body, and `28pt` is *also* `.sm-card__title`, `.sm-prob__title` and
@@ -1395,25 +1395,63 @@ page had no hierarchy to read by. It came straight from TCTD's artwork, where
 pages are actually made of. §11e already records that the SMARTER pages are
 written rather than extracted; the type is the place that mattered most.
 
-`44pt` puts the section title at 1.83x the body and lands it at 30.8px at
-1024, which is where the Guide's own section heads sit (31.7px). Card titles
-stay at `28pt` and are now clearly subordinate. `.sm-h1` went `46pt` to
-`56pt`, because at `46pt` the page's one h1 was only 1.05x the heading
-repeated eleven times under it.
+The title went to `44pt` first, which fixed the ratio and overshot the
+absolute size: at the widest breakpoint (`k` 0.787) that is 34.6px of title
+over 18.9px of body, and Urvi came back the same day with "all the fonts are
+too big, it all looks very overwhelming and unreadable". **Every step then
+came down about 12%**, which keeps the ratios and calms the page:
 
-**Line-height 1.5 and the measure.** 1.25 on 16.8px prose across 82
-characters is a wall, and it is the other half of what "legibility problem"
-named. `.sm-lede` dropped from `980pt` to `820pt`, which is about 68
-characters.
+| | 56 | 44 | 38 | 34 | 30 | 28 | 24 | 22 | 20 | 18 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **now** | 48 | 38 | 33 | 29 | 26 | 25 | 22 | 20 | 18 | 16 |
+
+So the section title is `38pt`, 1.73x the body and 26.6px at 1024 against the
+Guide's 31.7px. Card titles are `25pt` and clearly subordinate. `.sm-h1` is
+`48pt`: it went up from `46pt` first, because at `46pt` the page's one h1 was
+only 1.05x the heading repeated eleven times under it, and then down with
+everything else.
+
+**The folds inflated the small end too**, which is part of what felt
+overwhelming: `19pt` into `20pt` raised captions, stat keys and card
+sub-lines, and `15pt` into `18pt` raised the provenance sub-line from 11.8px
+to 14.2px. The 12% pass took both back down.
+
+**Line-height and the measure.** 1.25 on 16.8px prose across 82 characters is
+a wall, and it is the other half of what "legibility problem" named. 1.5 was
+the first try and read airy once the scale came down, so it is `1.45`.
+`.sm-lede` went `980pt` to `820pt`, then to `750pt` when the narrower body
+pushed the line back out to 75 characters. It is about 68 again.
 
 **Two small steps, not four.** `19pt` folded into `20pt` and `15pt` into
-`18pt`, so the small end is `20pt` (14px, 99 uses) and `18pt` (12.6px, 38
-uses) instead of four steps inside 1.4px of each other, which read as
-inconsistency rather than as a scale. `26pt` was a single orphan on
-`.sm-result__pct` between 24 and 28, and is now `24pt`, matching the
-`.sm-result__t` it shares a line with. **Only font sizes moved**: the same
+`18pt` (now `18` and `16` after the 12% pass), instead of four steps inside
+1.4px of each other, which read as inconsistency rather than as a scale.
+`26pt` was a single orphan on the task percentage between 24 and 28 and went
+to match the title it shares a line with. **Only font sizes moved**: the same
 `calc()` values are used for padding and margin throughout the block and
 those are untouched.
+
+#### Two pieces that were not pulling their weight
+
+**The task bars are a dot array now.** Urvi, 2026-12-29: "improve the quality
+of the data visualization." `Results` drew a full-width bar per task, and
+with three of the four tasks at 100% that is three identical maxed-out bars
+carrying no information, while the zero, which is the finding the section
+turns on, was an empty outline and so got the least ink on the page. It is
+now six dots per task, one per panelist, filled for completed. That is a
+tenth of the width and it shows the denominator: **"0 of 6" is a harder and
+more honest figure than "0%"**, because six is a small panel and a reader is
+entitled to see it. The component takes `of` and each task takes `done`;
+`pct` is gone.
+
+**The eight roles are a `Roster`, not `Chips`.** Urvi, same day: it "looks
+like an afterthought there is nothing that makes it readable". Pills are
+right for three or four tags and wrong for eight things a reader is meant to
+take in: they wrap into a cramped block, each carries the same weight, and
+nothing tells you how many there are. `Roster` is a numbered grid, four
+across, a hairline above each cell. The index makes the count visible without
+the label claiming it, and the rules give the eye a line to run along. Two
+columns under 900px, one under 520px. `Chips` stays for real flows, which is
+now the nav page's §01 only.
 
 **There are exactly two gaps inside a section, and they are tokens.**
 
@@ -2645,6 +2683,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The scale comes down 12%, the task bars become a dot array, the roles become a roster.** Urvi, 2026-12-29: "improve the quality of the data visualization", the eight roles "looks like an afterthought", and "all the fonts are too big, it all looks very overwhelming and unreadable". Every type step down about 12% keeping the ratios, body leading `1.5` to `1.45`, measure `820pt` to `750pt`. `Results` draws six dots per task instead of a full-width bar and reports "n of 6". New `Roster` replaces `Chips` for the eight roles (§4.13, global.css, `smarterParts.jsx`, `smarterLib.js`) |
 | _pending_ | **The SMARTER type scale gets a hierarchy.** Urvi, 2026-12-29: "I'm unhappy with the CSS, the fonts, the sizing, none of it is seeming good to me." Section title `28pt` to `44pt` (it was 1.17x the body and the same size as three other heading levels), `.sm-h1` `46pt` to `56pt`, body line-height `1.25` to `1.5`, `.sm-lede` measure `980pt` to `820pt` (82 characters to 68), and the four small steps inside a 2px band folded to two. Measured against the Guide throughout. All three SMARTER pages (§4.13, global.css) |
 | _pending_ | **The teal goes bluer, 175 degrees to 190.** Urvi, 2026-12-29: "the teal could be just a slightly more blue". `--sm-teal` `#0f766e` to `#0f6576` and `--sm-band` with it. 185 and 195 were built on the page and rejected: 185 did not register, 195 left teal for a steel blue. It now agrees with `--sm-head` at 194, and the darker hue lifts the teal's own contrast from 5.33:1 to 6.51:1 (§4.13, global.css) |
 | _pending_ | **The SMARTER pages take a teal structure and ink-teal headings.** Urvi, 2026-12-29: "there is a legibility problem ... the styling and colours do not make a compelling case for someone to even want to read the case study", pointing at the Guide. `--sm-rule` grey to `--sm-teal` `#0f766e` (every dashed frame, rule, bar, bullet, chip arrow), `--sm-band` grey to a pale teal, and a new `--sm-head` `#133b47` taking every heading plus the stat figures off `--sm-dark`. Running prose is untouched at 18:1, because the complaint named legibility first. Green was built and rejected; navy, plum and violet were compared on the real page. Also fixed `.sm-trace__who`, which was 50% Gray at 2.93:1 and failed AA. All three SMARTER pages, since they are one palette (§4.13, global.css) |

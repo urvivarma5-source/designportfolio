@@ -341,16 +341,33 @@ export const Fig = ({ src, alt, cap, keys }) => (
  * The bar is `aria-hidden` and the figure is real text beside it, so the
  * number is never only a length.
  */
-export const Results = ({ items }) => (
+/**
+ * Task completion as a filled count out of the panel, not as a bar.
+ *
+ * It was four full-width bars and three of them sat at 100%. Three identical
+ * maxed-out bars carry no information, and the one that mattered, the zero,
+ * was drawn as an empty outline: the least ink on the page given to the
+ * finding the whole section turns on. Urvi, 2026-12-29: "improve the quality
+ * of the data visualization."
+ *
+ * Six dots say the same thing in a tenth of the width and show the
+ * denominator with it. "0 of 6" is a harder, more honest fact than "0%",
+ * because six is a small panel and a reader is entitled to see that.
+ */
+export const Results = ({ items, of }) => (
   <ol className="sm-results">
     {items.map((r) => (
-      <li className={r.pct ? 'sm-result' : 'sm-result sm-result--zero'} key={r.t}>
+      <li className={r.done ? 'sm-result' : 'sm-result sm-result--zero'} key={r.t}>
         <div className="sm-result__head">
           <h3 className="sm-result__t">{r.t}</h3>
-          <span className="sm-result__pct">{r.pct}%</span>
-        </div>
-        <div className="sm-result__track" aria-hidden="true">
-          <span className="sm-result__fill" style={{ width: `${r.pct}%` }} />
+          <span className="sm-result__dots" aria-hidden="true">
+            {Array.from({ length: of }, (_, i) => (
+              <span className={i < r.done ? 'sm-result__dot is-on' : 'sm-result__dot'} key={i} />
+            ))}
+          </span>
+          <span className="sm-result__n">
+            {r.done} of {of}
+          </span>
         </div>
         <p className="sm-result__d">
           <Rich value={r.d} />
@@ -361,6 +378,32 @@ export const Results = ({ items }) => (
   </ol>
 )
 
+/**
+ * A named set that is content rather than metadata.
+ *
+ * The eight roles were a row of small pills under a small-caps label, which
+ * Urvi read as "an afterthought, there is nothing that makes it readable"
+ * (2026-12-29). Pills are right for three or four tags and wrong for eight
+ * things a reader is meant to take in: they wrap into a cramped block, every
+ * one is the same weight, and nothing tells you how many there are.
+ *
+ * A numbered grid fixes all three. The index makes the count visible without
+ * the label having to claim it, the rule above each cell gives the eye a
+ * line to run along, and at four across the set reads as two tidy rows.
+ */
+export const Roster = ({ label, items }) => (
+  <div className="sm-roster">
+    {label && <p className="sm-card__label">{label}</p>}
+    <ol className="sm-roster__list">
+      {items.map((t, i) => (
+        <li className="sm-roster__item" key={t}>
+          <span className="sm-roster__n">{String(i + 1).padStart(2, '0')}</span>
+          <span className="sm-roster__t">{t}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+)
 /**
  * A provenance strip. Three or four stages, each a count, what it is, and
  * whose work it was. Arrows between, because this one really is a sequence:

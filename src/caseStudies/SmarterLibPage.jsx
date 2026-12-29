@@ -13,7 +13,7 @@
 import { smarterLib } from './smarterLib'
 import { shots } from './smarterLibArt'
 import {
-  Ask, Bullets, Cards, Chips, Hero, Metas, NCards, Probs, Pull, Results,
+  Ask, Bullets, Cards, Hero, Metas, NCards, Probs, Pull, Results, Roster,
   Section, Specs, Spine, Stats, Swap, Trace,
 } from './smarterParts'
 
@@ -52,7 +52,7 @@ export default function SmarterLib() {
       <section className="sm-sec">
         <Section {...requirements} />
         <Trace items={requirements.trace} />
-        <Chips label={requirements.rolesLabel} items={requirements.roles} set />
+        <Roster label={requirements.rolesLabel} items={requirements.roles} />
         <Cards items={requirements.factors} />
       </section>
 
@@ -112,7 +112,7 @@ export default function SmarterLib() {
       <section className="sm-sec">
         <Section {...testing} />
         <Stats items={testing.stats} />
-        <Results items={testing.tasks} />
+        <Results items={testing.tasks} of={testing.panel} />
         <p className="sm-card__label">{testing.strengthsLabel}</p>
         <Bullets items={testing.strengths} />
       </section>

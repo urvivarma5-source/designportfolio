@@ -4688,12 +4688,13 @@ body:has(.project) {
   font-family: var(--body);
   font-weight: var(--body-wght);
   /* TCTD's body setting: Source Sans 24/30, tracked. Both inherit. */
-  font-size: max(12px, calc(24px * var(--sm-k)));
-  /* 1.5, not the artwork's 1.25. TCTD's artwork sets 24/30, and that ratio
+  font-size: max(12px, calc(22px * var(--sm-k)));
+  /* 1.45, not the artwork's 1.25. TCTD's artwork sets 24/30, and that ratio
      is drawn for a caption column, not for the paragraphs these pages are
      actually made of. At 16.8px with an 80-character measure, 1.25 is a
-     wall. Urvi, 2026-12-29: "there is a legibility problem". */
-  line-height: 1.5;
+     wall. 1.5 was the first try and read as airy once the whole scale came
+     down 12% on the same day. */
+  line-height: 1.45;
   letter-spacing: 0.05em;
   color: var(--sm-dark);
 }
@@ -4766,7 +4767,7 @@ body:has(.project) {
   /* 56, up from 46. The section title went to 44, which left the page's
      one h1 only 1.05x bigger than the heading repeated eleven times under
      it. */
-  font-size: max(12px, calc(56px * var(--sm-k)));
+  font-size: max(12px, calc(48px * var(--sm-k)));
   line-height: 1.1;
   color: var(--sm-head);
   margin: 0;
@@ -4778,7 +4779,7 @@ body:has(.project) {
   position: relative;
   margin-top: calc(22px * var(--sm-k));
   padding: calc(14px * var(--sm-k)) 0;
-  font-size: max(12px, calc(30px * var(--sm-k)));
+  font-size: max(12px, calc(26px * var(--sm-k)));
   line-height: 1.42;
   color: var(--sm-blue);
 }
@@ -4801,7 +4802,7 @@ body:has(.project) {
    (0,1,0), so its `margin: 0` was cancelling the gap below every label. */
 .sm .sm-label {
   font-family: var(--sm-small);
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   font-weight: 700;
   line-height: 1.4;
   color: var(--sm-orange);
@@ -4820,7 +4821,7 @@ body:has(.project) {
      own section heads (31.7px at 1024; this lands at 30.8px there).
      Urvi, 2026-12-29: "the fonts, the sizing, none of it is seeming good".
      Card titles stay at 28 and are now clearly below this. */
-  font-size: max(12px, calc(44px * var(--sm-k)));
+  font-size: max(12px, calc(38px * var(--sm-k)));
   line-height: 1.18;
   /* Every heading on the page is the ink teal, h1 down to card title
      (Urvi, 2026-12-29). It replaced two colours doing one job: section
@@ -4833,11 +4834,13 @@ body:has(.project) {
 
 /* The measure. It was the artwork's ~980pt of a 1492pt content column, which
    put 82 characters on a line at 1440; 60 to 70 is the readable band and the
-   Guide runs 33 to 76. 820pt lands at about 68. Set in the artwork's points,
-   never in `ch`, which drifts with the face. See §4.9. */
+   Guide runs 33 to 76. 820pt landed at 68 until the whole scale came down
+   12% later the same day and the narrower body pushed it back to 75; 750pt
+   restores about 68. Set in the artwork's points, never in `ch`, which
+   drifts with the face. See §4.9. */
 /* TCTD's `.cs-lead` clears 34px before the section's own content. */
 .sm-lede {
-  max-width: calc(820px * var(--sm-k));
+  max-width: calc(750px * var(--sm-k));
   margin-bottom: var(--sm-block);
 }
 
@@ -4847,7 +4850,7 @@ body:has(.project) {
 
 .sm-note {
   margin-top: var(--sm-block);
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.35;
   color: var(--sm-blue);
   max-width: calc(980px * var(--sm-k));
@@ -4896,7 +4899,7 @@ body:has(.project) {
 
 .sm-stat__v {
   display: block;
-  font-size: max(12px, calc(38px * var(--sm-k)));
+  font-size: max(12px, calc(33px * var(--sm-k)));
   font-weight: var(--display-wght);
   line-height: 1;
   color: var(--sm-head);
@@ -4910,7 +4913,7 @@ body:has(.project) {
   position: relative;
   display: block;
   padding: calc(12px * var(--sm-k)) calc(12px * var(--sm-k)) calc(16px * var(--sm-k));
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.3;
   color: var(--sm-blue);
 }
@@ -4978,7 +4981,7 @@ body:has(.project) {
 .sm-trace__n {
   display: block;
   font-family: var(--sm-display);
-  font-size: max(12px, calc(44px * var(--sm-k)));
+  font-size: max(12px, calc(38px * var(--sm-k)));
   font-weight: var(--display-wght);
   line-height: 1;
   color: var(--sm-orange);
@@ -4987,7 +4990,7 @@ body:has(.project) {
 .sm-trace__t {
   display: block;
   margin-top: calc(6px * var(--sm-k));
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   color: var(--sm-dark);
 }
 
@@ -4995,7 +4998,7 @@ body:has(.project) {
   display: block;
   margin-top: calc(4px * var(--sm-k));
   font-family: var(--small);
-  font-size: max(12px, calc(18px * var(--sm-k)));
+  font-size: max(12px, calc(16px * var(--sm-k)));
   /* CTA Blue, not 50% Gray. This line sits at the 12px floor, and the grey
      is 2.93:1 on the sheet, which fails AA for text at any size. The blue is
      11.19:1 and it is the palette's stated colour for a sub-label anyway.
@@ -5005,7 +5008,7 @@ body:has(.project) {
 
 .sm-trace__arrow {
   flex: none;
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   color: var(--sm-rule);
 }
 
@@ -5042,7 +5045,7 @@ body:has(.project) {
 }
 
 .sm-spine__item {
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.7;
   color: var(--sm-dark);
 }
@@ -5065,7 +5068,7 @@ body:has(.project) {
 .sm-spine__surface {
   position: relative;
   padding: calc(7px * var(--sm-k)) 0 calc(7px * var(--sm-k)) calc(22px * var(--sm-k));
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   color: var(--sm-dark);
 }
 
@@ -5129,7 +5132,7 @@ body:has(.project) {
 .sm-swap__t {
   margin: 0;
   font-family: var(--sm-display);
-  font-size: max(12px, calc(24px * var(--sm-k)));
+  font-size: max(12px, calc(22px * var(--sm-k)));
   font-weight: var(--display-wght);
   font-style: italic;
   line-height: 1.3;
@@ -5139,7 +5142,7 @@ body:has(.project) {
 .sm-swap__stat {
   margin: calc(10px * var(--sm-k)) 0 0;
   font-family: var(--sm-display);
-  font-size: max(12px, calc(34px * var(--sm-k)));
+  font-size: max(12px, calc(29px * var(--sm-k)));
   font-weight: var(--display-wght);
   line-height: 1;
   color: var(--sm-orange);
@@ -5151,7 +5154,7 @@ body:has(.project) {
 
 .sm-swap__d {
   margin: calc(10px * var(--sm-k)) 0 0;
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.6;
   color: var(--sm-blue);
 }
@@ -5201,14 +5204,14 @@ body:has(.project) {
 }
 
 .sm-meta__title {
-  font-size: max(12px, calc(28px * var(--sm-k)));
+  font-size: max(12px, calc(25px * var(--sm-k)));
   font-weight: var(--display-wght);
   color: var(--sm-head);
   margin-bottom: calc(10px * var(--sm-k));
 }
 
 .sm-meta__v {
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.35;
   color: var(--sm-blue);
 }
@@ -5269,7 +5272,7 @@ body:has(.project) {
 }
 
 .sm-prob__title {
-  font-size: max(12px, calc(28px * var(--sm-k)));
+  font-size: max(12px, calc(25px * var(--sm-k)));
   font-weight: var(--display-wght);
   line-height: 1.2;
   color: var(--sm-head);
@@ -5279,7 +5282,7 @@ body:has(.project) {
 
 .sm-prob__note {
   margin: calc(6px * var(--sm-k)) 0 calc(30px * var(--sm-k));
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   color: var(--sm-blue);
 }
 
@@ -5290,7 +5293,7 @@ body:has(.project) {
   display: grid;
   align-content: center;
   padding: calc(20px * var(--sm-k)) calc(24px * var(--sm-k)) calc(24px * var(--sm-k));
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.4;
   color: var(--sm-blue);
 }
@@ -5328,7 +5331,7 @@ body:has(.project) {
 }
 
 .sm-card__title {
-  font-size: max(12px, calc(28px * var(--sm-k)));
+  font-size: max(12px, calc(25px * var(--sm-k)));
   font-weight: var(--display-wght);
   line-height: 1.2;
   color: var(--sm-head);
@@ -5339,14 +5342,14 @@ body:has(.project) {
 .sm-card__sub {
   margin-top: calc(6px * var(--sm-k));
   text-align: center;
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   color: var(--sm-blue);
 }
 
 /* The small caps label above a block inside a card. */
 .sm-card__label {
   margin: calc(26px * var(--sm-k)) 0 calc(12px * var(--sm-k));
-  font-size: max(12px, calc(18px * var(--sm-k)));
+  font-size: max(12px, calc(16px * var(--sm-k)));
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -5354,7 +5357,7 @@ body:has(.project) {
 }
 
 .sm-card__body {
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.4;
 }
 
@@ -5393,7 +5396,7 @@ body:has(.project) {
   border: 1px solid var(--sm-line);
   border-radius: calc(6px * var(--sm-k));
   padding: calc(6px * var(--sm-k)) calc(11px * var(--sm-k));
-  font-size: max(12px, calc(18px * var(--sm-k)));
+  font-size: max(12px, calc(16px * var(--sm-k)));
   color: var(--sm-blue);
   white-space: nowrap;
 }
@@ -5401,7 +5404,7 @@ body:has(.project) {
 .sm-chips li:not(:last-child)::after {
   content: '\2192';
   color: var(--sm-rule);
-  font-size: max(12px, calc(18px * var(--sm-k)));
+  font-size: max(12px, calc(16px * var(--sm-k)));
 }
 
 /* A SET, not a sequence. `Chips` draws an arrow between every pair, which is
@@ -5423,7 +5426,7 @@ body:has(.project) {
 .sm-bullets li {
   position: relative;
   padding-left: calc(20px * var(--sm-k));
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.38;
 }
 
@@ -5434,7 +5437,7 @@ body:has(.project) {
   top: calc(-2px * var(--sm-k));
   color: var(--sm-rule);
   font-weight: 700;
-  font-size: max(12px, calc(24px * var(--sm-k)));
+  font-size: max(12px, calc(22px * var(--sm-k)));
 }
 
 /* ---------- the redline list ---------------------------------------------- */
@@ -5463,7 +5466,7 @@ body:has(.project) {
 }
 
 .sm-spec__k {
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   font-weight: 700;
   color: var(--sm-blue);
 }
@@ -5471,14 +5474,14 @@ body:has(.project) {
 .sm-spec__v {
   font-family: var(--sm-display);
   letter-spacing: normal;
-  font-size: max(12px, calc(22px * var(--sm-k)));
+  font-size: max(12px, calc(20px * var(--sm-k)));
   font-weight: var(--display-wght);
   font-variant-numeric: tabular-nums;
   color: var(--sm-blue);
 }
 
 .sm-spec__note {
-  font-size: max(12px, calc(18px * var(--sm-k)));
+  font-size: max(12px, calc(16px * var(--sm-k)));
   line-height: 1.35;
   color: var(--sm-blue);
 }
@@ -5508,7 +5511,7 @@ body:has(.project) {
 }
 
 .sm-pull {
-  font-size: max(12px, calc(28px * var(--sm-k)));
+  font-size: max(12px, calc(25px * var(--sm-k)));
   font-style: italic;
   font-weight: var(--display-wght);
   line-height: 1.34;
@@ -5532,7 +5535,7 @@ body:has(.project) {
 }
 
 .sm-ask__label {
-  font-size: max(12px, calc(18px * var(--sm-k)));
+  font-size: max(12px, calc(16px * var(--sm-k)));
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -5542,7 +5545,7 @@ body:has(.project) {
 
 .sm-ask__after {
   margin-top: calc(12px * var(--sm-k)) !important;
-  font-size: max(12px, calc(18px * var(--sm-k)));
+  font-size: max(12px, calc(16px * var(--sm-k)));
   color: var(--sm-blue);
 }
 
@@ -5569,7 +5572,7 @@ body:has(.project) {
 
 .sm-fig figcaption {
   margin-top: calc(12px * var(--sm-k));
-  font-size: max(12px, calc(18px * var(--sm-k)));
+  font-size: max(12px, calc(16px * var(--sm-k)));
   line-height: 1.35;
   color: var(--sm-blue);
 }
@@ -5608,7 +5611,7 @@ body:has(.project) {
   border-radius: 50%;
   background: var(--sm-orange);
   color: var(--sm-white);
-  font-size: max(12px, calc(18px * var(--sm-k)));
+  font-size: max(12px, calc(16px * var(--sm-k)));
   font-weight: 700;
   /* The badge is one line tall and the note beside it may be three, so it is
      nudged onto the note's first baseline rather than its box. */
@@ -5616,7 +5619,7 @@ body:has(.project) {
 }
 
 .sm-figkey__d {
-  font-size: max(12px, calc(18px * var(--sm-k)));
+  font-size: max(12px, calc(16px * var(--sm-k)));
   line-height: 1.4;
   color: var(--sm-blue);
   text-wrap: pretty;
@@ -5789,7 +5792,7 @@ body:has(.project) {
 .sm-ncard__title {
   font-family: var(--sm-display);
   letter-spacing: normal;
-  font-size: max(12px, calc(28px * var(--sm-k)));
+  font-size: max(12px, calc(25px * var(--sm-k)));
   font-weight: var(--display-wght);
   line-height: 1.2;
   color: var(--sm-head);
@@ -5808,13 +5811,13 @@ body:has(.project) {
   color: var(--sm-white);
   font-family: var(--sm-display);
   letter-spacing: normal;
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   font-weight: var(--display-wght);
 }
 
 .sm-ncard__body {
   margin-top: calc(16px * var(--sm-k));
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.42;
   color: var(--sm-blue);
 }
@@ -5842,7 +5845,7 @@ body:has(.project) {
   display: block;
   font-family: var(--sm-display);
   letter-spacing: normal;
-  font-size: max(12px, calc(22px * var(--sm-k)));
+  font-size: max(12px, calc(20px * var(--sm-k)));
   font-weight: var(--display-wght);
   color: var(--sm-orange);
   margin-bottom: calc(6px * var(--sm-k));
@@ -5851,14 +5854,14 @@ body:has(.project) {
 .sm-step__t {
   font-family: var(--sm-display);
   letter-spacing: normal;
-  font-size: max(12px, calc(28px * var(--sm-k)));
+  font-size: max(12px, calc(25px * var(--sm-k)));
   font-weight: var(--display-wght);
   color: var(--sm-head);
   margin: 0 0 calc(8px * var(--sm-k));
 }
 
 .sm-step__d {
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.38;
   color: var(--sm-blue);
 }
@@ -5888,7 +5891,7 @@ body:has(.project) {
   align-items: center;
   gap: calc(12px * var(--sm-k));
   font-family: var(--sm-small);
-  font-size: max(12px, calc(18px * var(--sm-k)));
+  font-size: max(12px, calc(16px * var(--sm-k)));
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -5941,7 +5944,7 @@ body:has(.project) {
   background: var(--sm-band);
   font-family: var(--body);
   font-weight: var(--body-wght);
-  font-size: max(12px, calc(18px * var(--sm-k)));
+  font-size: max(12px, calc(16px * var(--sm-k)));
   font-weight: 600;
   line-height: 1.2;
   color: var(--sm-dark);
@@ -5955,7 +5958,7 @@ body:has(.project) {
   padding: calc(6px * var(--sm-k)) calc(12px * var(--sm-k));
   border: 1px dashed var(--sm-rule);
   border-radius: calc(8px * var(--sm-k));
-  font-size: max(12px, calc(18px * var(--sm-k)));
+  font-size: max(12px, calc(16px * var(--sm-k)));
   font-weight: 600;
   line-height: 1.2;
   color: var(--sm-blue);
@@ -5964,12 +5967,12 @@ body:has(.project) {
 /* One glyph, so it takes a square cap rather than collapsing to its width. */
 .sm-key--glyph {
   min-width: calc(40px * var(--sm-k));
-  font-size: max(12px, calc(22px * var(--sm-k)));
+  font-size: max(12px, calc(20px * var(--sm-k)));
 }
 
 .sm-keyrow__d {
   margin: 0;
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.4;
   color: var(--sm-blue);
 }
@@ -6008,52 +6011,109 @@ body:has(.project) {
 .sm-result__t {
   font-family: var(--sm-display);
   letter-spacing: normal;
-  font-size: max(12px, calc(24px * var(--sm-k)));
+  font-size: max(12px, calc(22px * var(--sm-k)));
   font-weight: var(--display-wght);
   color: var(--sm-head);
   margin: 0;
 }
 
-.sm-result__pct {
-  font-family: var(--sm-display);
-  /* 24, matching .sm-result__t. They sit on one line as a pair and 26 was
-     the only step on the page between 24 and 28, so the figure read as a
-     slightly-wrong size rather than a deliberate one. */
-  font-size: max(12px, calc(24px * var(--sm-k)));
-  font-weight: var(--display-wght);
-  line-height: 1;
+/* The completion count, right of the dots. */
+.sm-result__n {
+  font-family: var(--small);
+  font-size: max(12px, calc(16px * var(--sm-k)));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
   color: var(--sm-head);
 }
 
-.sm-result__track {
-  height: calc(14px * var(--sm-k));
-  border-radius: 999px;
-  background: var(--sm-band);
-  overflow: hidden;
+/* Six dots, one per panelist: filled got through, hollow did not. It was a
+   full-width bar, and with three of the four tasks at 100% that meant three
+   identical maxed-out bars carrying no information, while the zero, which is
+   what the section is about, was drawn as an empty outline and so got the
+   least ink on the page. The dots also show the denominator, and "0 of 6" is
+   a harder fact than "0%": six is a small panel and the reader should see
+   that. Urvi, 2026-12-29: "improve the quality of the data visualization." */
+.sm-result__dots {
+  display: flex;
+  align-items: center;
+  gap: calc(6px * var(--sm-k));
+  margin-left: auto;
 }
 
-.sm-result__fill {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
+.sm-result__dot {
+  width: calc(13px * var(--sm-k));
+  height: calc(13px * var(--sm-k));
+  border-radius: 50%;
+  /* Hollow keeps a ring rather than disappearing, so an empty dot still
+     reads as a panelist who was there and did not get through. */
+  box-shadow: inset 0 0 0 1.5px var(--sm-rule);
+}
+
+.sm-result__dot.is-on {
   background: var(--sm-orange);
+  box-shadow: none;
 }
 
-/* A zero is not a short bar, it is an empty one, so the track carries the
-   colour instead and the figure goes red: this is the row the section is
-   about. */
-.sm-result--zero .sm-result__track {
-  box-shadow: inset 0 0 0 1px var(--sm-red);
-  background: transparent;
+/* The zero is the finding, so it is the one row in the warning colour. */
+.sm-result--zero .sm-result__dot {
+  box-shadow: inset 0 0 0 1.5px var(--sm-red);
 }
 
-.sm-result--zero .sm-result__pct {
+.sm-result--zero .sm-result__n {
   color: var(--sm-red);
+}
+
+/* ---------- a named set, as content rather than as tags ----------------- */
+/* Urvi, 2026-12-29: the eight roles "looks like an afterthought there is
+   nothing that makes it readable". Pills are right for three or four tags
+   and wrong for eight things a reader is meant to take in: they wrap into a
+   cramped block, each one carries the same weight, and nothing tells you how
+   many there are. The index does that, and the rule above each cell gives
+   the eye a line to run along. */
+.sm-roster__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 calc(22px * var(--sm-k));
+  margin: 0;
+  padding: 0;
+}
+
+.sm-roster__item {
+  display: flex;
+  align-items: baseline;
+  gap: calc(9px * var(--sm-k));
+  padding: calc(11px * var(--sm-k)) 0;
+  border-top: 1px solid var(--sm-rule);
+}
+
+.sm-roster__n {
+  flex: none;
+  font-family: var(--small);
+  font-size: max(12px, calc(14px * var(--sm-k)));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sm-teal);
+}
+
+.sm-roster__t {
+  font-size: max(12px, calc(18px * var(--sm-k)));
+  line-height: 1.3;
+  color: var(--sm-dark);
+}
+
+@media (max-width: 900px) {
+  .sm-roster__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .sm-roster__list { grid-template-columns: minmax(0, 1fr); }
 }
 
 .sm-result__d {
   margin: calc(12px * var(--sm-k)) 0 0;
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   line-height: 1.4;
   color: var(--sm-blue);
 }
@@ -6062,7 +6122,7 @@ body:has(.project) {
   margin: calc(10px * var(--sm-k)) 0 0;
   padding-left: calc(16px * var(--sm-k));
   border-left: 2px solid var(--sm-rule);
-  font-size: max(12px, calc(20px * var(--sm-k)));
+  font-size: max(12px, calc(18px * var(--sm-k)));
   font-style: italic;
   line-height: 1.4;
   color: var(--sm-dark);
@@ -6140,7 +6200,7 @@ body:has(.project) {
   .sm-key,
   .sm-keygroup__head,
   .sm-spec__note {
-    font-size: max(12px, calc(18px * var(--sm-k)));
+    font-size: max(12px, calc(16px * var(--sm-k)));
   }
 
   /* The badge is `aria-hidden` and the list carries the number anyway, but a
@@ -6150,7 +6210,7 @@ body:has(.project) {
   .sm-figkey__n {
     width: max(22px, calc(26px * var(--sm-k)));
     height: max(22px, calc(26px * var(--sm-k)));
-    font-size: max(12px, calc(18px * var(--sm-k)));
+    font-size: max(12px, calc(16px * var(--sm-k)));
   }
 }
 
