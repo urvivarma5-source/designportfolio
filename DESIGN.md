@@ -1498,6 +1498,52 @@ more honest figure than "0%"**, because six is a small panel and a reader is
 entitled to see it. The component takes `of` and each task takes `done`;
 `pct` is gone.
 
+**The hero is the project's own symbol, and the ring is gone.** Two
+instructions on 2026-12-29: "i dont want circles around the icons, leave
+them as is, but the size of the circle", and "replace the graphic of the
+woman in the header with the icon from the landing page with the same
+colour changing hover".
+
+*The ring.* It had lasted a day. It was a 74pt circle (66pt on the metas)
+with a 3pt border and 11pt of padding, built to tie the old Streamline
+pictograms to the landing marks. Once the icons BECAME the landing set it
+was solving a problem that no longer existed. Removing it is not only
+deleting the rule: the border and padding meant the artwork drew at 46pt,
+so dropping the ring alone would leave a 46pt mark adrift in a 74pt space.
+The base rules already state `74pt` and `66pt`, which were the rings' outer
+sizes, so the marks now fill exactly the circle that used to surround them.
+`.sm--symbol-icons` is gone from the markup; it had no rules left.
+
+*The hero.* `art-nav/lib/ehie.svg` were Streamline illustrations, a third
+hand on the page next to the marks and the icon set, and a generic figure
+at a laptop said nothing about the project. `Hero` now takes `mark` and
+draws the same `components/Mark` the landing grid, the work card and the
+scroll-to-top button use, so a reader arrives on the thing they clicked.
+`Project.jsx` passes `markFor(slug)` down. `smarterArt.js` is deleted, now
+that nothing imports it; `src/assets/smarter/art-*.svg` stay on disk,
+Urvi's licensed files.
+
+**The mark measures the frame and must not push it.** Sized at 100% of both
+axes inside a column the grid stretches, it matches the dashed frame's
+height exactly, with `preserveAspectRatio` fitting a wide mark by its width
+instead. But the two columns will size each other if you let them: the
+symbol is square, so at 100% of a 380px column it asks for 380px of height,
+the stretched row grows, and the frame inflates with a band of empty space
+under the text. Measured at 1211px: the frame went 310px to **384px**. So
+the symbol is `position: absolute; inset: 0`, contributing nothing back to
+the row. `.sm-hero__art`'s `min-height` is deliberately low (120px): it is
+only there so a page with no mark keeps two columns, and above any real
+frame it starts driving the row again. On one column it is the floor, which
+is what keeps a 330px mark off a 375px screen.
+
+**Sensor Library and the Research Data Workflow swapped tints.** Urvi:
+"change the hover to the orange we're using and switch another orange one
+with this green on the homepage." The library goes green to orange and the
+process map orange to green, which holds the landing grid at three of each
+and keeps row 1 from carrying two oranges side by side. A tint is one
+value in `content.js` and reaches the landing mark, the work card, the
+hero and the scroll-to-top button together.
+
 **All three SMARTER pages draw from the locked set.** Urvi, 2026-12-29:
 "icons are almost commited in the other chat, once they are, use the
 appropriate ones in this study." They landed in `0ae9282`, and the fifteen
@@ -2863,6 +2909,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The hero takes the project's symbol, the icon ring comes off, and two tints swap.** Urvi, 2026-12-29. `Hero` draws `components/Mark` from `markFor(slug)`; `smarterArt.js` deleted. The ring's 74pt/66pt outer sizes become the marks' own. Sensor Library goes orange and the process map green (§4.13, global.css, `smarterParts.jsx`, `content.js`, `Project.jsx`, the three SMARTER pages) |
 | _pending_ | **All three SMARTER pages draw from the locked icon set.** Urvi, 2026-12-29: "use the appropriate ones in this study." New `tools/gen-smarter-marks.mjs` generates `smarterMarks.jsx` from `art/icons/v3`; the fifteen Streamline `<img>` slots retire (files kept, unreferenced). Ids unique per instance via `useId`, fixing 8 duplicate mask ids on the navigator. `users` replaces `context` on the two people counts (§4.13, global.css, `smarterParts.jsx`, `smarterArt.js`, `smarterLib.js`) |
 | _pending_ | **The roles become a grid of marks.** Urvi, 2026-12-29: "roles should be in this format, big icon and role below, remove the intermediate strokes ... I dont want any circles around the icons ... increase the size a bit, I want the aesthetic to be in sync with the landing page." Centred column per role, icon `40pt` to `66pt`, the per-cell hairline and the index number dropped, no ring. Two across below 600px (§4.13, global.css, `smarterParts.jsx`) |
 | _pending_ | **The case-study icon set is in the repo: 49 icons, locked.** Urvi, 2026-12-29: "Thick, bold, slightly abstracted", and on the last four, "Use all A". `tools/icons/kit-v3.mjs` draws `art/icons/v3`, and `tools/figma-icons/` takes it to Figma and back. Nothing on the site changes: only the eight roles use it, from their own copy (new §13.14, §11e, the file map) |

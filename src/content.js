@@ -87,8 +87,8 @@ export const content = {
     // two marks that touch, across or down, take the same one.
     items: [
       { sym: 'station-navigator', slug: 'smarter-station-navigator', label: 'Sensor Station Navigator', tint: 'violet' },
-      { sym: 'sensor-library', slug: 'smarter-sensor-library', label: 'Sensor Library', tint: 'green' },
-      { sym: 'process-map', slug: 'smarter-ehie-process-map', label: 'Research Data Workflow', tint: 'orange' },
+      { sym: 'sensor-library', slug: 'smarter-sensor-library', label: 'Sensor Library', tint: 'orange' },
+      { sym: 'process-map', slug: 'smarter-ehie-process-map', label: 'Research Data Workflow', tint: 'green' },
       { sym: 'guide-search', slug: 'search-experience-for-guide', label: 'Search for Guide', tint: 'pink' },
       { sym: 'adhd-codesign', slug: 'co-design-with-students-with-adhd', label: 'Co-Design for ADHD', tint: 'amber' },
       { sym: 'filling-cabinets', slug: 'filling-cabinets-to-fingertips', label: 'Cabinets to Fingertips', tint: 'green' },

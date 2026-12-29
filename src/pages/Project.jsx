@@ -89,7 +89,7 @@ export default function Project() {
                 section counts and their own scroll-linked art; reusing the
                 tree between them leaves the second showing the first's
                 measurements. */}
-            <CaseStudy key={shown ? shown.slug : slug} />
+            <CaseStudy key={shown ? shown.slug : slug} mark={mark} />
           </div>
         ) : (
           <>

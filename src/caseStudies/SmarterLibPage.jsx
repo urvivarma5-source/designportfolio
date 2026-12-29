@@ -24,17 +24,13 @@ const Fig = ({ name, alt, cap }) => (
   </figure>
 )
 
-export default function SmarterLib() {
+export default function SmarterLib({ mark }) {
   const { hero, stats, metas, challenge, requirements, ia, browse, compare,
     submit, system, testing, redesign, booth, open } = smarterLib
 
-  // `sm--symbol-icons` puts the marks' ring round the icon set, so the
-  // pictograms Urvi drew read as the same family as the landing symbols
-  // without being replaced. Sensor library only for now, at Urvi's
-  // instruction (2026-12-29); see DESIGN.md §4.13.
   return (
-    <article className="sm sm--symbol-icons">
-      <Hero drawing="lib" hero={hero} />
+    <article className="sm">
+      <Hero mark={mark} hero={hero} />
 
       <section className="sm-sec">
         <Stats items={stats} />

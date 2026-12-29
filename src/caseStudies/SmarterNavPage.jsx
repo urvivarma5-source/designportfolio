@@ -21,13 +21,13 @@ import {
   Pull, Section, Specs, Stats, Steps,
 } from './smarterParts'
 
-export default function SmarterNav() {
+export default function SmarterNav({ mark }) {
   const { hero, stats, metas, challenge, first, rule, click, states, rules, scope, situ, why, open } =
     smarterNav
 
   return (
     <article className="sm">
-      <Hero drawing="nav" hero={hero} />
+      <Hero mark={mark} hero={hero} />
 
       <section className="sm-sec">
         <Stats items={stats} />

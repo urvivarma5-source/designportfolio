@@ -24,13 +24,13 @@ const Diagram = ({ shot }) => (
   </figure>
 )
 
-export default function SmarterEhie() {
+export default function SmarterEhie({ mark }) {
   const { hero, stats, metas, challenge, method, guide, diagrams, calls, disagreement, open } =
     smarterEhie
 
   return (
     <article className="sm">
-      <Hero drawing="ehie" hero={hero} />
+      <Hero mark={mark} hero={hero} />
 
       <section className="sm-sec">
         <Stats items={stats} />

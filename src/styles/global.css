@@ -4744,18 +4744,76 @@ body:has(.project) {
 /* ---------- hero ---------------------------------------------------------- */
 /* TCTD's: the line art in a narrow column, the title in a dashed frame beside
    it with the sub on a tint band that overhangs the frame. */
+/* `stretch`, not `center`: the mark is sized to the dashed frame beside it
+   (Urvi, 2026-12-29: "make the icon on the header bigger should be size of
+   the text thing on the right"), and it can only measure that frame if the
+   grid hands both columns the same height. The mark centres itself inside
+   its half. */
 .sm-hero {
   display: grid;
   grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
-  align-items: center;
+  align-items: stretch;
   gap: clamp(24px, 4vw, 60px);
 }
 
+/* THE PROJECT'S OWN SYMBOL, NOT AN ILLUSTRATION. Urvi, 2026-12-29:
+   "replace the graphic of the woman in the header with the icon from the
+   landing page with the same colour changing hover."
+
+   It is sized against the column rather than given a fixed width, so it
+   holds its share of the two-column hero at every width, and capped so it
+   does not become a billboard on a wide screen. The marks are drawn to one
+   ink height, not one box (see §13.9), so a tall mark and a wide one both
+   land at the same optical weight here. */
+/* THE MARK MEASURES THE FRAME, AND MUST NOT PUSH IT. These two columns size
+   each other if you let them: the symbol is square, so at 100% of a 380px
+   column it asks for 380px of height, the stretched row grows to fit, and
+   the dashed frame beside it inflates with a band of empty space under the
+   text. Measured at 1211px: the frame went from 310px to 384px.
+
+   So the symbol is taken out of the height calculation entirely. This box
+   stretches to whatever the frame decides the row is, and the symbol is
+   absolutely positioned inside it, contributing nothing back. The floor is
+   deliberately low: it is only there so a page with no mark keeps two
+   columns, and it must stay well under any real frame or it starts driving
+   the row again. */
 .sm-hero__art {
+  position: relative;
+  width: 100%;
+  min-height: 120px;
+}
+
+/* 100% of BOTH axes, which is how it ends up the frame's height without
+   anyone having to guess a number. The box is the stretched column, so the
+   height is the frame's; `preserveAspectRatio` then fits the drawing inside
+   it, so a wide mark is held by the width instead and nothing is squashed.
+   The marks are drawn to one ink height rather than one box (§13.9), so
+   each project's symbol lands at the same optical weight here. */
+.sm-hero__sym {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  color: var(--m-ink);
+  /* Instant, like every other mark on the site. The landing grid's hover
+     does not animate and this one must not either. */
+  transition: none;
 }
+
+/* The same colour change as the landing page, reached the same way: the
+   tint class sets `--m-hot` and the hover reads it. Hovering the block, not
+   the glyph, so the whole hero column is the target rather than the exact
+   ink of the symbol. */
+.sm-hero__art:hover .sm-hero__sym {
+  color: var(--m-hot);
+}
+
+.sm-hero__art--violet { --m-hot: var(--m-hot-violet); }
+.sm-hero__art--green { --m-hot: var(--m-hot-green); }
+.sm-hero__art--orange { --m-hot: var(--m-hot-orange); }
+.sm-hero__art--pink { --m-hot: var(--m-hot-pink); }
+.sm-hero__art--amber { --m-hot: var(--m-hot-amber); }
 
 .sm-hero__frame {
   position: relative;
@@ -4890,10 +4948,11 @@ body:has(.project) {
   margin-top: auto;
 }
 
-/* Inline <svg>, so `color` tints it and the width must be stated: `auto`
-   resolves square from the viewBox, but `.sm--symbol-icons` below sets
-   width and `box-sizing: border-box`, and a stated width is what keeps the
-   content box square inside the ring. */
+/* Inline <svg>, so `color` tints it. The width is stated rather than left
+   `auto`: `auto` happens to resolve square from the viewBox, but this 74pt
+   is load-bearing. It was the outer size of the ring these marks used to
+   sit inside, and it is what keeps the section's rhythm where it was when
+   the ring came off. */
 .sm-stat__icon {
   display: block;
   height: calc(74px * var(--sm-k));
@@ -5236,48 +5295,26 @@ body:has(.project) {
 }
 
 /* ---------- the symbol's ring, round the case-study icons ---------------- */
-/* Urvi, 2026-12-29: "adapt my existing graphics to the new symbol based
-   visual design ... i dont wanna get rid of the current graphics all
-   together, just want to incorporate some elements for cohesion."
+/* THE RING IS GONE, AND THE SIZE IT ENCLOSED IS NOT. Urvi, 2026-12-29: "i
+   dont want circles around the icons, leave them as is, but the size of the
+   circle."
 
-   The landing marks are built from two shapes and two only: a solid disc and
-   a ring (§13.8). The ring is the one that transfers. It encloses a
-   pictogram without touching it, so the fifteen icons Urvi drew survive
-   exactly as drawn and the page still reads as the same family as the marks
-   on the landing grid and the work cards.
+   The stat, problem and meta marks wore an orange ring for one day: a 74pt
+   circle (66pt on the metas) with a 3pt border and 11pt of padding, hung
+   off `.sm--symbol-icons` on the sensor library's article. It was built to
+   tie the old Streamline pictograms to the landing marks without replacing
+   them. The icons have since BECOME the landing set, so the ring was
+   solving a problem that no longer existed and was boxing in the marks it
+   was meant to introduce.
 
-   Four other treatments were built and rendered into a real card at real
-   size before this one was picked. A solid disc with the icon knocked out
-   was closest to the marks and lost the pictogram's detail at 58px. A ring
-   with four orbiting dots was the most literal borrow and read as a
-   crosshair. A dot cluster under the icon read as an afterthought. Simply
-   thickening the strokes did not connect to the marks at all.
+   Removing it is not just deleting the rule. The ring's padding and border
+   meant the artwork inside drew at 46pt, and dropping the ring alone would
+   have left a 46pt mark adrift in a 74pt space. The base rules already
+   state `74pt` and `66pt`, which were the rings' OUTER sizes, so the marks
+   now fill exactly the circle that used to surround them. That is the
+   "but the size of the circle" half of the instruction.
 
-   WHY IT IS PURE CSS. The icons are <img>, so nothing inside them can be
-   restyled, but a ring needs nothing inside them: it is a border on the
-   element and padding to hold the artwork off it. Nothing in
-   src/assets/smarter/ changes and the treatment comes off in one block.
-
-   THE SIZE DOES NOT MOVE. `border-box` keeps the icon's outer box at the
-   74px and 66px the rhythm is built on; the pictogram inside goes to ~0.62
-   of it, which is the ratio the prototype was judged at.
-
-   SCOPED TO ONE PAGE, deliberately. Urvi asked for the sensor library
-   first, so this hangs off `.sm--symbol-icons`, set on that page's article.
-   Rolling it out to the navigator and the EHIE map is adding the one class
-   to each. */
-.sm--symbol-icons :is(.sm-stat__icon, .sm-prob__icon, .sm-meta__icon) {
-  box-sizing: border-box;
-  width: calc(74px * var(--sm-k));
-  border: calc(3px * var(--sm-k)) solid var(--sm-orange);
-  border-radius: 50%;
-  padding: calc(11px * var(--sm-k));
-}
-
-.sm--symbol-icons .sm-meta__icon {
-  width: calc(66px * var(--sm-k));
-  padding: calc(9.5px * var(--sm-k));
-}
+   `.sm--symbol-icons` is gone from the markup too: it had no rules left. */
 
 .sm-meta__title {
   font-size: max(12px, calc(25px * var(--sm-k)));
@@ -6166,9 +6203,9 @@ body:has(.project) {
    the work of telling one row from the next, which is what both the rules
    and the index number were compensating for.
 
-   NOT the stat row's ring. `.sm--symbol-icons` draws that round
-   `.sm-stat__icon`, `.sm-prob__icon` and `.sm-meta__icon`, and it must not
-   be extended to `.sm-roster__icon`: these marks are shown as drawn. */
+   No ring, here or anywhere on these pages now. The stat, problem and meta
+   marks wore one for a day; it came off on Urvi's instruction the same day
+   this grid was built, and the note above `.sm-stat__icon` records why. */
 .sm-roster__list {
   list-style: none;
   display: grid;

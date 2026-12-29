@@ -10,7 +10,11 @@
 // See DESIGN.md §4.13.
 
 import Rich from '../lib/rich'
-import { art } from './smarterArt'
+// Two different "marks" meet in this file, so they are named apart:
+//   SiteMark  the landing page's project symbol (takes `sym`), shared with
+//             the work cards and the scroll-to-top button
+//   Mark      one drawing from the case-study icon set (takes `name`)
+import SiteMark from '../components/Mark'
 import Mark from './smarterMarks'
 
 /**
@@ -42,9 +46,25 @@ export const DashFrame = ({ radius = 9 }) => (
 export const Icon = ({ name, className }) => <Mark name={name} className={className} />
 
 /** The hero: line art in a narrow column, the title in a dashed frame. */
-export const Hero = ({ drawing, hero }) => (
+/**
+ * The hero: the project's own landing symbol, the title in a dashed frame.
+ *
+ * It was a Streamline illustration (`art[drawing]`) until 2026-12-29. Urvi:
+ * "replace the graphic of the woman in the header with the icon from the
+ * landing page with the same colour changing hover." Those drawings were a
+ * third hand on the page, next to the marks and the case-study set, and a
+ * generic figure at a laptop said nothing about the project. The landing
+ * symbol does, and it is the same mark the work card and the scroll-to-top
+ * button already draw, so a reader arrives on the thing they clicked.
+ *
+ * `mark` comes from `markFor(slug)` in Project.jsx. A page rendered without
+ * one keeps its space rather than collapsing the two-column grid.
+ */
+export const Hero = ({ mark, hero }) => (
   <header className="sm-hero">
-    <img className="sm-hero__art" src={art[drawing]} alt="" aria-hidden="true" />
+    <div className={mark ? `sm-hero__art sm-hero__art--${mark.tint}` : 'sm-hero__art'}>
+      {mark && <SiteMark sym={mark.sym} className="sm-hero__sym" />}
+    </div>
     <div className="sm-hero__frame">
       <DashFrame radius={10} />
       <h1 className="sm-h1">{hero.title}</h1>
