@@ -1359,19 +1359,61 @@ also darker, so the teal went from 5.33:1 to 6.51:1 on the sheet.
 All clear of AAA. The teal itself is 6.51:1 and is **line work only**, never
 type: at the 12px floor it would pass AA and fail AAA, which is why
 `.sm-trace__who` takes `--sm-blue` rather than the teal it sits inside.
-**Type and spacing are TCTD's, not this block's own** (Urvi, 2026-09-25). The
-three pages follow `.cs` to the pixel at the section head:
+**Spacing is TCTD's; the type is not any more** (Urvi, 2026-09-25, amended
+2026-12-29). The three pages follow `.cs` at the section head except where
+the row says otherwise:
 
 | | Value | Matches |
 | --- | --- | --- |
 | label | `--sm-small` `700`, `20pt * k`, lh `1.4`, the block's `0.05em` (was Roboto Slab) | `.cs-num` |
 | label → title | `14px` | `.cs-num` margin-bottom |
-| title | `--sm-display` italic, `28pt * k`, lh `1.25` (was Roboto Serif bold) | `.cs-h2` |
+| title | `--sm-display` italic, **`44pt * k`**, lh `1.18`. Was `28pt`, lh `1.25` | **departs from `.cs-h2`**, see below |
 | title → lede | `28px` | `.cs-body` margin-top |
 | lede → content | `--sm-block` | `.cs-lead` margin-bottom |
 | block → block | `--sm-block` | `.cs-sec`'s internal rhythm |
 | around a pull quote | `--sm-block-lg` | `.cs-pull` |
 | section rhythm | `clamp(104px, 15vw, 212px)` | `.cs-sec` |
+
+#### The type scale was the artwork's, and the artwork had no hierarchy
+
+Urvi, 2026-12-29: "I'm unhappy with the CSS, the fonts, the sizing, none of it
+is seeming good to me." Measuring the page against the Guide, which is the one
+Urvi holds up as working, found four things:
+
+| | SMARTER, before | Guide | Now |
+| --- | --- | --- | --- |
+| Section title ÷ body | **1.17x** | 2.0x | **1.83x** |
+| Body line-height | **1.25** | 1.34 | **1.5** |
+| Measure at 1440 | **82 chars** | 33 to 76 | **68** |
+| Distinct sizes inside a 2px band | **four** (20, 19, 18, 15pt) | two | **two** (20, 18pt) |
+
+**The first one is the whole problem.** At `28pt` a section title was 1.17x
+the body, and `28pt` is *also* `.sm-card__title`, `.sm-prob__title` and
+`.sm-meta__title`. Four different levels of heading were the same size, so the
+page had no hierarchy to read by. It came straight from TCTD's artwork, where
+28 over 24 is drawn for a caption column rather than for the paragraphs these
+pages are actually made of. §11e already records that the SMARTER pages are
+written rather than extracted; the type is the place that mattered most.
+
+`44pt` puts the section title at 1.83x the body and lands it at 30.8px at
+1024, which is where the Guide's own section heads sit (31.7px). Card titles
+stay at `28pt` and are now clearly subordinate. `.sm-h1` went `46pt` to
+`56pt`, because at `46pt` the page's one h1 was only 1.05x the heading
+repeated eleven times under it.
+
+**Line-height 1.5 and the measure.** 1.25 on 16.8px prose across 82
+characters is a wall, and it is the other half of what "legibility problem"
+named. `.sm-lede` dropped from `980pt` to `820pt`, which is about 68
+characters.
+
+**Two small steps, not four.** `19pt` folded into `20pt` and `15pt` into
+`18pt`, so the small end is `20pt` (14px, 99 uses) and `18pt` (12.6px, 38
+uses) instead of four steps inside 1.4px of each other, which read as
+inconsistency rather than as a scale. `26pt` was a single orphan on
+`.sm-result__pct` between 24 and 28, and is now `24pt`, matching the
+`.sm-result__t` it shares a line with. **Only font sizes moved**: the same
+`calc()` values are used for padding and margin throughout the block and
+those are untouched.
 
 **There are exactly two gaps inside a section, and they are tokens.**
 
@@ -2603,6 +2645,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The SMARTER type scale gets a hierarchy.** Urvi, 2026-12-29: "I'm unhappy with the CSS, the fonts, the sizing, none of it is seeming good to me." Section title `28pt` to `44pt` (it was 1.17x the body and the same size as three other heading levels), `.sm-h1` `46pt` to `56pt`, body line-height `1.25` to `1.5`, `.sm-lede` measure `980pt` to `820pt` (82 characters to 68), and the four small steps inside a 2px band folded to two. Measured against the Guide throughout. All three SMARTER pages (§4.13, global.css) |
 | _pending_ | **The teal goes bluer, 175 degrees to 190.** Urvi, 2026-12-29: "the teal could be just a slightly more blue". `--sm-teal` `#0f766e` to `#0f6576` and `--sm-band` with it. 185 and 195 were built on the page and rejected: 185 did not register, 195 left teal for a steel blue. It now agrees with `--sm-head` at 194, and the darker hue lifts the teal's own contrast from 5.33:1 to 6.51:1 (§4.13, global.css) |
 | _pending_ | **The SMARTER pages take a teal structure and ink-teal headings.** Urvi, 2026-12-29: "there is a legibility problem ... the styling and colours do not make a compelling case for someone to even want to read the case study", pointing at the Guide. `--sm-rule` grey to `--sm-teal` `#0f766e` (every dashed frame, rule, bar, bullet, chip arrow), `--sm-band` grey to a pale teal, and a new `--sm-head` `#133b47` taking every heading plus the stat figures off `--sm-dark`. Running prose is untouched at 18:1, because the complaint named legibility first. Green was built and rejected; navy, plum and violet were compared on the real page. Also fixed `.sm-trace__who`, which was 50% Gray at 2.93:1 and failed AA. All three SMARTER pages, since they are one palette (§4.13, global.css) |
 | _pending_ | **The sensor library study cut 27% and gained three diagrams.** Urvi, 2026-12-29: "the case study is verbose ... lighter on the words, more on visual artifacts", and "we dont need screenshots of the whole form". 1,655 reader-facing words down to about 1,210; `Trace`, `Spine` and `Swap` added to the kit and used in §02, §03 and §09; the intake form's full-page screenshot dropped. No figure moved and nothing true was cut (§4.13, §11e, `smarterLib.js`, `SmarterLibPage.jsx`, `smarterParts.jsx`, global.css) |
