@@ -4790,22 +4790,46 @@ body:has(.project) {
    The marks are drawn to one ink height rather than one box (§13.9), so
    each project's symbol lands at the same optical weight here. */
 .sm-hero__sym {
+  /* Stretched top to bottom so the frame still sets the height, but `auto`
+     on the width so the box is the DRAWING's box and not the column's. The
+     column is wider than most marks, and at `inset: 0` that left a band of
+     empty column either side which still answered to the cursor. Measured
+     at 1211px: a 384px-wide target around 264px of ink. */
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
   display: block;
-  width: 100%;
+  /* `height: 100%` is stated, not left to `top: 0; bottom: 0`. An
+     absolutely positioned REPLACED element (which an <svg> is) takes its
+     intrinsic height when `height` is auto and ignores `bottom` as
+     over-constrained, so the insets alone dropped this from 264px to
+     192px. With the height stated, `width: auto` resolves from the
+     viewBox and the box is the drawing's box. */
   height: 100%;
+  width: auto;
+  max-width: 100%;
   color: var(--m-ink);
-  /* Instant, like every other mark on the site. The landing grid's hover
-     does not animate and this one must not either. */
-  transition: none;
+  /* The landing page's own figure, not a guess: `.marks__svg` carries
+     `transition: color 140ms ease-out`. Urvi, 2026-12-29: the hover is "too
+     sudden on the header make it more subtle like the landing page". It was
+     `none` here, written on the mistaken belief that the grid changed
+     colour instantly; the prose above that rule says "at once" and the rule
+     underneath it does not. 140ms reads as immediate without snapping, and
+     this mark is many times the area of a grid one, so the difference is
+     far more visible here. */
+  transition: color 140ms ease-out;
 }
 
 /* The same colour change as the landing page, reached the same way: the
-   tint class sets `--m-hot` and the hover reads it. Hovering the block, not
-   the glyph, so the whole hero column is the target rather than the exact
-   ink of the symbol. */
-.sm-hero__art:hover .sm-hero__sym {
+   tint class sets `--m-hot` and the hover reads it.
+
+   On the symbol, not on the column. The <svg> is a replaced element, so
+   this answers across its whole box rather than only on painted ink, which
+   keeps the gaps inside a mark live without making the target the width of
+   the hero. Pairs with the `width: auto` above: shrink one without the
+   other and the target goes back to the full column. */
+.sm-hero__sym:hover {
   color: var(--m-hot);
 }
 

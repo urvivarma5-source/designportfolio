@@ -1523,6 +1523,32 @@ scroll-to-top button use, so a reader arrives on the thing they clicked.
 that nothing imports it; `src/assets/smarter/art-*.svg` stay on disk,
 Urvi's licensed files.
 
+**The hero mark's hover is the landing page's, 140ms.** Urvi, 2026-12-29:
+"the hover is too sudden on the header make it more subtle like the landing
+page". It was `transition: none`, written here on the mistaken belief that
+the landing grid changes colour instantly. It does not: `.marks__svg`
+carries `transition: color 140ms ease-out`. The prose in the shared hover
+block says the colour "changes at once", and the rule underneath it
+disagrees, which is how the wrong value got copied. **Read the rule, not
+the paragraph above it.** The hero mark is many times the area of a grid
+one, so the same abruptness is far more visible here.
+
+**The hover target is the drawing's box, not the column.** Urvi, same day:
+"reduce the hover radius a bit". The symbol stretched `inset: 0` across a
+column wider than any mark, so 60 to 86px of empty column each side still
+answered to the cursor. It is now `width: auto` with `height: 100%`,
+centred, so its box is the drawing's, and the hover sits on
+`.sm-hero__sym` rather than on `.sm-hero__art`. An `<svg>` is a replaced
+element, so `:hover` answers across its whole box and the gaps inside a
+mark stay live.
+
+Two traps here, both measured. `height: 100%` must be STATED: an
+absolutely positioned replaced element takes its intrinsic height when
+`height` is auto and ignores `bottom` as over-constrained, so `top: 0;
+bottom: 0` alone silently dropped the mark from 264px to **192px**. And
+the width and the hover selector are a pair: shrink one without the other
+and the target goes straight back to the full column.
+
 **The mark measures the frame and must not push it.** Sized at 100% of both
 axes inside a column the grid stretches, it matches the dashed frame's
 height exactly, with `preserveAspectRatio` fitting a wide mark by its width
@@ -2909,6 +2935,8 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The hero mark's hover softens to the landing page's 140ms and its target shrinks to the drawing.** Urvi, 2026-12-29: "the hover is too sudden on the header make it more subtle like the landing page ... reduce the hover radius a bit." `transition: none` was wrong about `.marks__svg`, which has always been `140ms ease-out`. `width: auto` + stated `height: 100%`, hover moved to `.sm-hero__sym` (§4.13, global.css) |
+| _pending_ | **The icon board in Figma is final.** Urvi, 2026-12-29: "make final changes to the icon board, whatever you have committed". The plugin draws one board, "Case-study icons": the locked 49, with no versions or options left on it. It says when earlier boards can be deleted, its messages fit Figma's 100 characters, and the role captions lose the index numbers the page lost. No drawing changes. §13.14 and §11e now say which icons are on the site (`tools/figma-icons/`, `map.json`, `kit-v3.mjs`) |
 | _pending_ | **The hero takes the project's symbol, the icon ring comes off, and two tints swap.** Urvi, 2026-12-29. `Hero` draws `components/Mark` from `markFor(slug)`; `smarterArt.js` deleted. The ring's 74pt/66pt outer sizes become the marks' own. Sensor Library goes orange and the process map green (§4.13, global.css, `smarterParts.jsx`, `content.js`, `Project.jsx`, the three SMARTER pages) |
 | _pending_ | **All three SMARTER pages draw from the locked icon set.** Urvi, 2026-12-29: "use the appropriate ones in this study." New `tools/gen-smarter-marks.mjs` generates `smarterMarks.jsx` from `art/icons/v3`; the fifteen Streamline `<img>` slots retire (files kept, unreferenced). Ids unique per instance via `useId`, fixing 8 duplicate mask ids on the navigator. `users` replaces `context` on the two people counts (§4.13, global.css, `smarterParts.jsx`, `smarterArt.js`, `smarterLib.js`) |
 | _pending_ | **The roles become a grid of marks.** Urvi, 2026-12-29: "roles should be in this format, big icon and role below, remove the intermediate strokes ... I dont want any circles around the icons ... increase the size a bit, I want the aesthetic to be in sync with the landing page." Centred column per role, icon `40pt` to `66pt`, the per-cell hairline and the index number dropped, no ring. Two across below 600px (§4.13, global.css, `smarterParts.jsx`) |
@@ -3591,9 +3619,12 @@ An earlier version of this block held icons I drew to match. They were close
 but not the real thing, and there is no reason to imitate a set Urvi owns. **If
 a slot needs a new icon, take it from that folder rather than drawing one.**
 `smarterArt.js` records which source file fills each slot, so the mapping
-survives a re-copy. The eight roles are the exception. They come from the
-drawn set in [§13.14](#1314-the-case-study-icons), and whether the rest of it
-replaces these icons is Urvi's call.
+survives a re-copy.
+
+**Both sets came off the pages on 2026-12-29, and that rule with them.** The
+icons now come from the locked set in [§13.14](#1314-the-case-study-icons), so
+look there first for a new slot, and the hero shows the project's mark (§4.13).
+The old files are kept, but nothing imports them and `smarterArt.js` is gone.
 
 Both sets ship as monochrome `fill="black"`, and they render through an `<img>`
 which cannot reach `currentColor`, so **colour is baked in on copy**: icons
@@ -4603,10 +4634,15 @@ this. Thick, bold, slightly abstracted."* It took three rounds, and **v3 is
 locked**: one drawing of each, picked icon by icon, and closed with *"Use all
 A"* on the last four. Change one only when Urvi asks.
 
-**Only the eight roles are on the site.** They are in the sensor library's
-roster (§4.13), which keeps its own copy, so a change to one of those has to
-be made in both places. The other 41 would replace 61 of the old files, and
-`tools/icons/map.json` says which. Urvi chose to leave the site as it is.
+**24 of the 49 are on the site**, all on the three SMARTER pages (§4.13).
+`tools/gen-smarter-marks.mjs` writes them into `smarterMarks.jsx` from
+`art/icons/v3`, so run it after any change to a drawing. The guide and clinic
+pages still use their old icons, 46 files, and `tools/icons/map.json` says
+which drawing would replace each one.
+
+**In Figma the set is one board, "Case-study icons", and it is final**: the
+same 49, with no versions or options left on it. Urvi draws it by running the
+plugin. Every earlier board is superseded and can be deleted.
 
 **What makes one belong.** One solid mass, a dashed line, few holes, and an
 object you can name. The first two rounds were cleverer and less clear, and
