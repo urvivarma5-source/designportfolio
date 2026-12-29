@@ -1,0 +1,13 @@
+{
+  "name": "Urvi Varma · Icons",
+  "id": "urvivarma-case-study-icons",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] },
+  "menu": [
+    { "name": "Draw the icon board", "command": "draw" },
+    { "name": "Save my edits", "command": "save" }
+  ]
+}
