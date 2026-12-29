@@ -1430,6 +1430,21 @@ to match the title it shares a line with. **Only font sizes moved**: the same
 `calc()` values are used for padding and margin throughout the block and
 those are untouched.
 
+#### Captions were sitting on the 12px floor
+
+Urvi, 2026-12-29: "text under images is too small." `.sm-fig figcaption` was
+`16pt`, and 16 times `k` is 12.6 at the widest breakpoint and 11.2 at 1024,
+so `max(12px, ...)` was doing all the work and a caption rendered at exactly
+12px at every width the site is used at. A caption is read, not skimmed
+past; it is `20pt` now, which is 14px, with the leading up from 1.35 to
+1.45.
+
+The same pass removed `max-height: 760px; object-fit: cover` from
+`.sm-pair .sm-fig img`. That cropped the image a *second* time, after the
+crop spec had already framed it, and the browser's cut lands wherever 760px
+happens to fall. Anything that will not fit its column needs a tighter crop,
+not a `max-height`.
+
 #### The spine became a matrix, because a diagram should be checkable
 
 Urvi, 2026-12-29: "improve these graphics, why are they so poor." §03 drew a
@@ -2645,6 +2660,49 @@ root.
 
 ---
 
+### 9.25 `sips -c` crops from the centre, and a figure can end mid-card
+
+Two separate traps, found together on 2026-12-29 while trimming the SMARTER
+figures. Urvi: "gaps are too huge they look unintentional and erronious."
+
+**A figure that stops mid-card reads as a layout bug, not a crop.** The
+section rhythm was a uniform 92px and perfectly correct; what made it look
+broken was the image directly above ending halfway through a card, so the
+normal gap underneath looked like a hole. Three assets were doing it:
+`detail` ran 3333px and stopped a card and a half into the page, `browse`
+ran 99px into its next sensor card, and `filter` was a 7113px export that
+CSS then sliced. **Every figure must end on background**, and that is
+checkable rather than a matter of taste: see §10.
+
+**`sips -c <h> <w> --cropOffset <top> <left>` does not crop from the top.**
+It takes a *centred* window, and `--cropOffset` did not move it in the cases
+tried here. Every trim made with it silently lost content from the top as
+well as the bottom, which is why four successive attempts at the same
+boundary each reported a different answer: each measurement was taken on a
+differently shifted image. **Crop through `tools/crop_png_shots.mjs`**,
+which positions the source with explicit CSS offsets inside a clipping box,
+or the numbers will not mean what they say.
+
+**Find the boundary in a canvas, not by eye.** Draw the rendered asset into
+a `<canvas>`, read the page background from a top corner, and look for rows
+that are background right the way across. Two refinements matter:
+
+- A *single column* scan is useless. Sampled down the centre it reads the
+  inside of a card as background and finds boundaries that are not there.
+  Sample across the full width.
+- On a screen with a sidebar, such as the browse listing, there is never a
+  full-width background row at all. Restrict the scan to the card column,
+  about 26% to 97% of the width.
+
+**The source of record is not always in `~/Desktop/UU`.** `detail.webp` has
+no matching export: `02 Sensor Detail Page.png` is branded **MDR**, the name
+the product had before SMARTER, and its measurement cards are expanded where
+the asset's are collapsed. It happens to crop to the same 2400x3333, which
+makes it look like the right source until you read the logo. The asset is
+therefore trimmed from the committed `.webp` itself, decoded to PNG and put
+back through the crop tool, and it carries no entry in
+`tools/smarter-lib-png-regions.json`. Do not add one pointing at that export.
+
 ## 10. Verification protocol
 
 **Screenshots of the particle field are not evidence.** The preview pane
@@ -2721,6 +2779,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **Captions off the 12px floor, three figures recropped, the matrix note moved beside the table.** Urvi, 2026-12-29: "too much white space", "text under images is too small and gaps are too huge they look unintentional and erronious." Caption `16pt` to `20pt`; `max-height`/`cover` dropped from `.sm-pair` images; `filter` 7113px to 2016, `detail` 3333 to 2516, `browse` 1850 to 1740, each cut on a measured background row; the matrix note now sits in the empty half beside the table. New §9.25 on `sips -c` centring and on finding a crop boundary in a canvas (§4.13, §9.25, global.css, `smarter-lib-png-regions.json`) |
 | _pending_ | **§03's spine becomes a coverage matrix.** Urvi, 2026-12-29: "improve these graphics, why are they so poor." The dashed box, connector line and bracket are replaced by a seven-row table checked cell by cell against the shipped screens, which turned up that each surface adds what only it needs (Community on the detail page, Manufacturer on the intake form, cost and quality split in two there). `Spine` and `.sm-spine` are gone. `.sm-mx__cell` carries `position: relative` to stop the hidden `.sm-sr` spans dragging the page to 407px at 375 (§4.13, global.css, `smarterParts.jsx`, `smarterLib.js`) |
 | _pending_ | **The scale comes down 12%, the task bars become a dot array, the roles become a roster.** Urvi, 2026-12-29: "improve the quality of the data visualization", the eight roles "looks like an afterthought", and "all the fonts are too big, it all looks very overwhelming and unreadable". Every type step down about 12% keeping the ratios, body leading `1.5` to `1.45`, measure `820pt` to `750pt`. `Results` draws six dots per task instead of a full-width bar and reports "n of 6". New `Roster` replaces `Chips` for the eight roles (§4.13, global.css, `smarterParts.jsx`, `smarterLib.js`) |
 | _pending_ | **The SMARTER type scale gets a hierarchy.** Urvi, 2026-12-29: "I'm unhappy with the CSS, the fonts, the sizing, none of it is seeming good to me." Section title `28pt` to `44pt` (it was 1.17x the body and the same size as three other heading levels), `.sm-h1` `46pt` to `56pt`, body line-height `1.25` to `1.5`, `.sm-lede` measure `980pt` to `820pt` (82 characters to 68), and the four small steps inside a 2px band folded to two. Measured against the Guide throughout. All three SMARTER pages (§4.13, global.css) |

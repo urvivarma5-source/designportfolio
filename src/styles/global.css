@@ -5026,7 +5026,16 @@ body:has(.project) {
    a relationship without showing one; and it spent the page's full width to
    say "five, then three", which is the sentence above it. A matrix says the
    same thing and can be checked against the shipped screens. */
+/* Table and note side by side. The table hugs its content at about 450px,
+   so left-aligned on its own it left half the page blank and the section
+   read as unfinished. Urvi, 2026-12-29: "too much white space." The note
+   explains the exceptions the table shows, so it is the right thing to put
+   in that space. */
 .sm-mx {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0 calc(54px * var(--sm-k));
+  align-items: start;
   margin: calc(26px * var(--sm-k)) 0 calc(30px * var(--sm-k));
 }
 
@@ -5119,10 +5128,12 @@ body:has(.project) {
 }
 
 .sm-mx__note {
-  margin: calc(16px * var(--sm-k)) 0 0;
-  max-width: calc(620px * var(--sm-k));
-  font-size: max(12px, calc(16px * var(--sm-k)));
-  line-height: 1.45;
+  /* Aligned to the first band label, not to the top of the table, so the
+     two columns start on the same line. */
+  margin: calc(34px * var(--sm-k)) 0 0;
+  max-width: calc(420px * var(--sm-k));
+  font-size: max(12px, calc(18px * var(--sm-k)));
+  line-height: 1.5;
   color: var(--sm-blue);
 }
 
@@ -5140,10 +5151,26 @@ body:has(.project) {
   border: 0;
 }
 
+/* Under about 900px the note has no room beside the table, so it goes back
+   underneath. The table keeps its own column. */
+@media (max-width: 900px) {
+  .sm-mx {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .sm-mx__note {
+    margin-top: calc(18px * var(--sm-k));
+    max-width: calc(620px * var(--sm-k));
+  }
+}
+
 @media (max-width: 620px) {
   /* Below this the three columns and the longest row label stop fitting.
-     Scrolling beats stacking, because reading across the row is the point. */
-  .sm-mx {
+     The table scrolls on its own rather than the page doing it, because
+     reading across the row is the point. */
+  .sm-mx__t {
+    display: block;
     overflow-x: auto;
   }
 
@@ -5614,9 +5641,14 @@ body:has(.project) {
 }
 
 .sm-fig figcaption {
-  margin-top: calc(12px * var(--sm-k));
-  font-size: max(12px, calc(16px * var(--sm-k)));
-  line-height: 1.35;
+  margin-top: calc(14px * var(--sm-k));
+  /* 20pt, not 16. At 16 the clamp was doing all the work: 16 * 0.787 is
+     12.6 and 16 * 0.70 is 11.2, so a caption sat on the 12px floor at every
+     width the site actually gets used at. Urvi, 2026-12-29: "text under
+     images is too small." A caption is read, not skimmed past, so it takes
+     the same step as the page's other secondary prose. */
+  font-size: max(12px, calc(20px * var(--sm-k)));
+  line-height: 1.45;
   color: var(--sm-blue);
 }
 
@@ -5693,10 +5725,16 @@ body:has(.project) {
   margin-top: 0;
 }
 
+/* No `max-height` and no `cover`. Those cropped the image a second time,
+   after the crop spec had already framed it, and the browser's cut lands
+   wherever 760px happens to fall: the filter drawer was a 7113px export
+   sliced through the middle of a list, which is why the figure looked
+   truncated rather than composed. Both assets are now cut on blank rows in
+   tools/smarter-lib-png-regions.json, so they are shown whole. Anything that
+   still will not fit a column belongs in a tighter crop, not under a
+   `max-height`. */
 .sm-pair .sm-fig img {
-  max-height: 760px;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: fill;
 }
 
 /* The BPMN diagrams are 2300 to 5800pt wide. Fitted to the column their labels

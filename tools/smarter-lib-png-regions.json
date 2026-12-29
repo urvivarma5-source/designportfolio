@@ -16,13 +16,20 @@
       0,
       0,
       1440,
-      1850
+      1740
     ],
-    "w": 1440
+    "w": 1440,
+    "_why": "1740 is the gap between two sensor cards in the listing column (rows 1729-1751). At 1850 the crop ran 99px into the next card, so the figure ended on a half-drawn card. There is no full-width blank row on this screen because of the sidebar, so the boundary has to be measured across the card column only, x from 26% to 97%."
   },
   "filter": {
     "src": "/Users/urvi-admin/Desktop/UU/01 SMARTER Product/Design Screens/High Fidelity Screens/Filter/Default.png",
-    "w": 1200
+    "crop": [
+      0,
+      276,
+      720,
+      1008
+    ],
+    "_why": "Two complete groups, a measurement list and Collection Method, cut on blank rows at y=276 and y=1284 of the 720x4268 source. Uncropped it is the whole 4268px drawer, which object-fit then sliced mid-list. No `w`: the source is 720 wide and upscaling adds nothing."
   },
   "intake": {
     "src": "/Users/urvi-admin/Desktop/UU/01 SMARTER Product/Design Screens/High Fidelity Screens/Intake Form/For Dev.png",
@@ -41,16 +48,6 @@
       0,
       5760,
       4500
-    ],
-    "w": 2400
-  },
-  "detail": {
-    "src": "/Users/urvi-admin/Desktop/UU/01 SMARTER Product/Design Screens/UPDATED UI SCREENSHOTS/High Fidelity Screens/02 Sensor Detail Page.png",
-    "crop": [
-      0,
-      0,
-      4320,
-      6000
     ],
     "w": 2400
   },
