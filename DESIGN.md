@@ -1160,8 +1160,8 @@ content wearing one costume:
 | was | is | why |
 | --- | --- | --- |
 | nav §06, nine interaction rules | `Keymap` | Four of the nine are arrow keys. An arrow drawn as a key cap is recognised as a shape; "Right" in bold has to be read |
-| lib §09, four task results | `Results` | Three at 100% and one at 0% is the finding. A row of bars says it before the sentences do |
-| lib §03, five selection rules | `NCards` | Rules with reasons, which is what the numbered card already was |
+| lib §08, four task results | `Results` | Three at 100% and one at 0% is the finding. A row of bars says it before the sentences do |
+| lib §05, four selection rules | `NCards` | Rules with reasons, which is what the numbered card already was |
 
 `Keymap` groups by what you are touching, and the grouping carries a
 distinction the table could not: a key cap (`<kbd>`, tint face, heavier bottom
@@ -1179,6 +1179,14 @@ very small bar reads as a rounding error instead of the finding it is.
 **The bar is only honest because the figure is measured.** `pct` comes from the
 expert panel round and nothing else. Do not add a bar to anything the research
 did not count.
+
+**An arrow between chips is a claim.** `Chips` draws `\2192` between every
+pair, which is correct for a flow and wrong for a list of peers. The library's
+§02 lists the eight role types the requirements were drawn against, and those
+do not happen in an order; its §03 lists the five metadata domains, which are
+tabs rather than steps. Both pass `set`, which adds `.sm-chips--set` and takes
+the arrows out. Reach for `set` whenever the items are a set: the default is
+the sequence, because that is the harder thing to draw.
 
 **No card is ever left alone in a row.** Urvi's rule, 2026-09-26: "never have
 overflow items like this. all case studies should be presentation ready." A
@@ -2499,6 +2507,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The sensor library study runs the whole process now.** Urvi's brief on 2026-12-29: show the role and the process from formal requirements out of previously conducted research, through information architecture, design, testing, redesign and the public demo at a conference, with the testing numbers and the real impact. The page did none of the four stages at either end: it opened at the design and closed on open questions. Rebuilt as eleven sections in process order, sourced against `~/Desktop/UU` rather than written from the design files alone. **§02 is new** and credits the research correctly: the six role-based interviews (Nelson et al., 7–26 Feb 2025, HITREF) were the team's, and the requirements and the eight role flows drawn from them were Urvi's. **§03 is new**, the five metadata domains and the sitemap engineering built from. **§09 is new** and is a checkable before and after: the version the panel tested is on disk as an annotated walkthrough and contains no Community tab, Contribute control, Sensor Component field or Derived / Calculated label, all four of which answer a numbered finding. **§10 is reframed** from a round with no results into what it was, a lightning talk, poster #20 and a live demo at ASIC 2026 in Los Angeles, with the manufacturer interviews inside it and their analysis still honestly marked as not in. **§11 is new**: built, internal use only, handed to engineering, first-author paper. Old §03 and §07 merged into §05 and §07 to keep it crisp. **SUS corrected to 90.4** from the per-participant scores; the AMIA abstract's 90.0 is a rounding. The comparison figure is **regenerated from the filled export**, so the grid carries four real sensors and the dashed difference marks instead of cells reading "Value"; `community.webp` and `ia.webp` are new, and **`browse.webp` moved to the Apr 2026 Home Page export**: the older one is populated with invented sensors (AirGuard, DustGuard, Pollution Tracker, all from fictional manufacturers) and repeats the same six twice, where the new one is real instruments with real photographs. Prose was swept for the paradox and antithesis constructions Urvi has rejected twice (§4.13, §11e, `src/caseStudies/smarterLib.js`, `SmarterLibPage.jsx`, `smarterLibArt.js`, `smarterParts.jsx`, `src/projects.js`, `tools/smarter-lib-png-regions.json`, global.css) |
 | _pending_ | **The scrawl fills the pill now.** Urvi: "there is too much white space ... the end state should be more filled". The first build was guessed from the recording; this one was read off two26.studio's own `.stroke-fill` markup, which settles the construction in a minute: six **tall loops**, a stroke of **24 on a 36-unit box** (0.65 of the link's height), and a **solid** end state. The old path was five horizontal traverses at an 8px stroke, a quarter of the height, and it rendered as a pointed lozenge with bare corners and white slashes through it. Horizontal lanes cannot fill the ends of a pill however many you add, and a quarter-height stroke cannot close the gaps between them. Replaced with 11 leaning near-vertical lanes on a 100 x 36 box at an 18px stroke, turns overshooting to y -12/48 and x -12/112 so no cap shows as a taper. The lean is what makes the ink arrive diagonally, as the reference does: checked at 25/50/75/100% and the leading edge is a slant at every stage, with the end state solid edge to edge on both grounds and at 375. Lane count is set by the widest link, since the viewBox stretches and the stroke does not. The geometry is **generated**: `tools/scrawl/gen.mjs`, verified to reproduce the shipped string byte for byte (§13.12, `src/scrawl.js`, `tools/scrawl/gen.mjs`, global.css THE SCRAWL) |
 | _pending_ | **The four parked landing-page directions are deleted.** Urvi's call on 2026-12-29, having kept them reachable but unlinked since they were built: the pixel living room, the shelf strip, the scatter and the 3D object field. Out with them: `src/pages/Lab.jsx` and the six components, `src/three/`, `src/voxels.json`, three generated manifests, `tools/room/`, `tools/three/`, `tools/pixel-art/`, three `public/` sprite folders, the four `art:*` scripts, the `three` / `@react-three/fiber` / `@react-three/drei` dependencies, Space Grotesk (nothing else used it), `--room-label`, and 883 lines of CSS. The 984kB Lab chunk is gone and the bundle is one 577kB file; `Suspense` and `lazy` came out of `App.jsx` with the last lazy route. The `/lab/*` paths now fall through to the catch-all and render "Not found", verified. **§12 is condensed from 535 lines to 80**, keeping only what the work taught: render and look every time (the rule that produced the marks), the four codixel failure modes that raise no error, what the 64px grid would not allow, and why Urvi dropped the whole direction. The code is in git history (§12, §1 file map, `src/App.jsx`, `index.html`, `package.json`) |
 | _pending_ | **The scrawl is back, in black, on the header's three plain links.** Urvi asked for it on 2026-12-29, and this is the reference's own case: the recording the whole thing was measured against is the two26.studio nav pill, not a mark. One serpentine path in `src/scrawl.js`, drawn on by running `stroke-dashoffset` to zero over the measured 300ms, with `pathLength="100"` so the dash array is a percentage and survives edits to the path. The label is painted white under `mix-blend-mode: difference`, so it resolves to near-black over the page and to white over the ink and tracks the stroke as the stroke is drawn; a timed colour change cannot, because for 300ms half the label is over each. Two non-obvious requirements, both found by rendering: the link must carry the page's ground as a background or the blend has no backdrop and all three links vanish, and it must clip to its pill or the path's deliberate overshoot hangs out as loose ends. **The marks' "stroke over lane spacing under 1" rule is deliberately broken here (1.4)**: that rule is about line art, and a nav link is a solid box. Also corrects §13.12, which promised the deleted 2026-12-28 build was "in git". It never was: those files were created and deleted between commits (§13.12, `src/scrawl.js`, `src/components/Nav.jsx`, global.css THE SCRAWL) |
@@ -2930,11 +2939,59 @@ SMARTER. The sources are the design work itself:
 | Page | Source |
 | --- | --- |
 | Station Navigator | **`art/smarter-nav/`**, in this repository: six sheets, copied in from Urvi's design folder so a figure can be re-cropped without them |
-| Sensor library | `~/Desktop/UU/01 SMARTER Product/Design Screens/High Fidelity Screens/`: the high-fidelity screens, plus `Instrument Tree/04 New Components.svg` and the prototype in `Prototype & Code/CLAUDE PROTOTYPE/html/` |
+| Sensor library | `~/Desktop/UU/01 SMARTER Product/Design Screens/UPDATED UI SCREENSHOTS/High Fidelity Screens/` (Apr 2026, and the current set), plus `Instrument Tree/04 New Components.svg`, `Flows & IA/Information Architecture.pdf`, `02 User Testing/Testing Report.pdf` and the paper in `04 Papers & Writing/` |
 | EHIE process map | `~/Desktop/UU/03 Aim 1 & Aim 4 Process Mapping/Aim 4/BPMN revised/`: nine BPMN files, the plain-language guide, the open-questions register |
 
 Each is read together with the decision record in the design sessions those
 folders came out of.
+
+### The sensor library runs the whole process, in order
+
+Urvi's brief on 2026-12-29: the study must show the process and the role
+**from formulating formal user requirements out of previously conducted
+research, through information architecture, design, testing, redesign, and
+the public demo at a conference**, with the testing numbers and the real
+impact. Before that rewrite the page opened at the design and closed on open
+questions, so four of the six stages were not on it at all.
+
+The eleven sections are that arc. **They are not reorderable**, and §09 only
+reads as a redesign because §08 sits directly above it:
+
+| § | Stage | What it rests on |
+| --- | --- | --- |
+| 01 | The problem | The paper's introduction: metadata scattered across manufacturer sites, datasheets and peer networks |
+| 02 | Requirements | Nelson et al., six interviews 7–26 Feb 2025, HITREF content analysis, eight role types. **Not Urvi's study.** Urvi turned it into requirements and a flow per role, which is what the section claims and all it claims |
+| 03 | Information architecture | `Information Architecture.pdf`, the five metadata domains, the browse taxonomy in the expert-panel UI doc |
+| 04–07 | Design and handover | The high-fidelity screens and the component sheet |
+| 08 | Testing | `Testing Report.pdf` |
+| 09 | Redesign | The Apr 2026 screens, confirmed by Urvi as the fix |
+| 10 | Public demo | ASIC 2026, 5 May 2026, Los Angeles |
+| 11 | Impact | Urvi, 2026-12-29: built, internal use only |
+
+**SUS is 90.4, not 90.0.** The AMIA abstract says 90.0; the testing report's
+per-participant scores are 90, 100, 85, 90, 92.5 and 85, whose mean is 90.4.
+The measured figure wins over the rounded one in the draft.
+
+**§09 is a real before and after, and the evidence is on disk.** The version
+the panel tested is `02 User Testing/UI Documentation for Expert Panel
+Meeting.pdf`, an annotated walkthrough. It contains no Community tab, no
+Contribute control, no Sensor Component field and no Derived / Calculated
+label. All four are in the Apr 2026 screens, and each answers a numbered
+finding in the testing report. Check that document before adding anything
+else to §09's list of changes.
+
+**Tooltips are not in §09.** Panelists asked for in-context definitions and
+there is no tooltip artefact in the design folder, so that stays in §11 as
+still open. The paper's future-work line agrees.
+
+**The ASIC interviews have no findings yet.** `SMARTER_Interview_Notes.xlsx`
+is still the empty template, so §10 gives the method and says plainly that
+the analysis is not in. Do not fill it from the panel round: different
+population, different questions.
+
+**The panelists stay anonymous.** They are named in the test folder and they
+are senior people in the field. Urvi's instruction (2026-12-29) is P5 to P10,
+the same rule the EHIE page follows.
 
 **The Desktop paths above have moved once already.** They used to read
 `Desktop/High Fidelity Screens/…`, and the folder was reorganised, which broke

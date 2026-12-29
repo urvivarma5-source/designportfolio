@@ -1,24 +1,31 @@
 {
+  "_README": [
+    "Crop spec for tools/crop_png_shots.mjs, for the sensor library study.",
+    "  node tools/crop_png_shots.mjs src/assets/smarterLib tools/smarter-lib-png-regions.json",
+    "Paths were ~/Desktop/High Fidelity Screens/... until 2026-12-29 and had",
+    "been dead since that folder was reorganised into ~/Desktop/UU. They point",
+    "at the live files now. Note the two folders: the Apr 2026 set lives under",
+    "UPDATED UI SCREENSHOTS and is the current design; browse, filter and the",
+    "intake form have no Apr 2026 export and still come from the older set.",
+    "`ia` is not here: it is a pdftoppm render, see tools/smarter-lib-ia.sh.",
+    "`browse` moved to the Apr 2026 Home Page export on 2026-12-29: the older Browse by/Air Quality.png is populated with invented sensors (AirGuard, DustGuard, Pollution Tracker) and repeats the same six twice. The new one is real instruments with real photographs."
+  ],
   "browse": {
-    "src": "/Users/urvi-admin/Desktop/High Fidelity Screens/Browse by/Measured Entity/Air Quality.png",
-    "w": 2400
-  },
-  "filter": {
-    "src": "/Users/urvi-admin/Desktop/High Fidelity Screens/Filter/Default.png",
-    "w": 1200
-  },
-  "compare": {
-    "src": "/Users/urvi-admin/Desktop/High Fidelity Screens/03 Comparison Dashboard Filled_ Technical.png",
+    "src": "/Users/urvi-admin/Desktop/UU/01 SMARTER Product/Design Screens/UPDATED UI SCREENSHOTS/High Fidelity Screens/Home Page.png",
     "crop": [
       0,
       0,
-      5760,
-      3400
+      1440,
+      1850
     ],
-    "w": 2400
+    "w": 1440
+  },
+  "filter": {
+    "src": "/Users/urvi-admin/Desktop/UU/01 SMARTER Product/Design Screens/High Fidelity Screens/Filter/Default.png",
+    "w": 1200
   },
   "intake": {
-    "src": "/Users/urvi-admin/Desktop/High Fidelity Screens/Intake Form/For Dev.png",
+    "src": "/Users/urvi-admin/Desktop/UU/01 SMARTER Product/Design Screens/High Fidelity Screens/Intake Form/For Dev.png",
     "crop": [
       0,
       0,
@@ -27,8 +34,18 @@
     ],
     "w": 2400
   },
+  "compare": {
+    "src": "/Users/urvi-admin/Desktop/UU/01 SMARTER Product/Design Screens/UPDATED UI SCREENSHOTS/High Fidelity Screens/03 Comparison Dashboard Filled_ Technical.png",
+    "crop": [
+      0,
+      0,
+      5760,
+      4500
+    ],
+    "w": 2400
+  },
   "detail": {
-    "src": "/Users/urvi-admin/Desktop/High Fidelity Screens/02 Sensor Detail Page.png",
+    "src": "/Users/urvi-admin/Desktop/UU/01 SMARTER Product/Design Screens/UPDATED UI SCREENSHOTS/High Fidelity Screens/02 Sensor Detail Page.png",
     "crop": [
       0,
       0,
@@ -37,8 +54,18 @@
     ],
     "w": 2400
   },
+  "community": {
+    "src": "/Users/urvi-admin/Desktop/UU/01 SMARTER Product/Design Screens/UPDATED UI SCREENSHOTS/High Fidelity Screens/02 Sensor Detail Page_ Community.png",
+    "crop": [
+      0,
+      950,
+      2880,
+      2800
+    ],
+    "w": 2400
+  },
   "thumb": {
-    "src": "/Users/urvi-admin/Desktop/High Fidelity Screens/03 Comparison Dashboard Filled_ Technical.png",
+    "src": "/Users/urvi-admin/Desktop/UU/01 SMARTER Product/Design Screens/UPDATED UI SCREENSHOTS/High Fidelity Screens/03 Comparison Dashboard Filled_ Technical.png",
     "crop": [
       0,
       700,

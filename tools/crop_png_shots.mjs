@@ -37,6 +37,9 @@ const size = (p) => {
 }
 
 for (const [name, e] of Object.entries(spec)) {
+  // JSON has no comments, so a spec may carry notes under keys starting with
+  // an underscore. Skip them rather than try to crop them.
+  if (name.startsWith('_')) continue
   const src = resolve(e.src)
   const [nw, nh] = size(src)
   const [x, y, cw, ch] = e.crop || [0, 0, nw, nh]

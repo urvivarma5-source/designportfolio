@@ -188,11 +188,15 @@ export const Specs = ({ items }) => (
   </div>
 )
 
-/** A flow set as chips with arrows between, never as a sentence. */
-export const Chips = ({ label, items }) => (
+/**
+ * A flow set as chips with arrows between, never as a sentence. Pass
+ * `set` for a list of peers rather than a sequence: it drops the arrows,
+ * which otherwise claim an order that is not there.
+ */
+export const Chips = ({ label, items, set = false }) => (
   <div className="sm-flow">
     {label && <p className="sm-card__label">{label}</p>}
-    <ul className="sm-chips">
+    <ul className={set ? 'sm-chips sm-chips--set' : 'sm-chips'}>
       {items.map((c) => (
         <li key={c}>
           <span className="sm-chip">{c}</span>

@@ -4985,6 +4985,14 @@ body:has(.about) {
   font-size: max(12px, calc(18px * var(--sm-k)));
 }
 
+/* A SET, not a sequence. `Chips` draws an arrow between every pair, which is
+   right for a flow and wrong for a list of peers: the eight role types in the
+   sensor library's §02 do not happen in an order, and an arrow claims they do.
+   This modifier takes the arrows out and leaves the chips. */
+.sm-chips--set li:not(:last-child)::after {
+  content: none;
+}
+
 .sm-bullets {
   list-style: none;
   margin: var(--sm-block) 0 0;

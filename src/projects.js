@@ -50,13 +50,14 @@ export const categories = [
         title: 'A Library You Can Compare Sensors In',
         note: 'SMARTER',
         desc: 'Ninety sensors, and a researcher who has to pick four. Browse, filter and compare, built on one component library and a filter that never dead-ends.',
-        tags: ['Design systems', 'Usability testing', 'Search & compare'],
+        tags: ['Information architecture', 'Usability testing', 'Design systems'],
         outcome:
-          'Ninety environmental sensors, and researchers who need to shortlist four. Browse, filters that cannot dead-end and side-by-side comparison were designed as three jobs on one component library, then tested across three rounds: the internal team, a six-person expert panel, and sensor manufacturers at a conference booth.',
+          'Requirements out of six role-based interviews, then information architecture, design and four rounds of testing. A six-person expert panel scored it 90.4 on the System Usability Scale. The one task nobody completed set the redesign, and the library demoed at ASIC 2026 in Los Angeles.',
         // The only SMARTER project with figures, because it is the only one
-        // that has been tested. Both come from the expert panel round; see
-        // smarterLib.js §08 and §09. The 0% is real and stays: it is the
-        // finding that mattered most.
+        // that has been tested. 90.4 is the expert panel's mean SUS; see
+        // smarterLib.js §08. The 0% on Contribute is real and stays, and it
+        // is now the hinge of the study rather than a footnote: §09 is the
+        // redesign it forced.
       },
       {
         slug: 'smarter-ehie-process-map',
