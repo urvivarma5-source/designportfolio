@@ -1496,6 +1496,31 @@ more honest figure than "0%"**, because six is a small panel and a reader is
 entitled to see it. The component takes `of` and each task takes `done`;
 `pct` is gone.
 
+**The eight roles carry their icons.** Urvi, 2026-12-29: "the roles- use the
+icons we made in the other chat." They come from `art/icons/v3`, the set
+drawn in the landing marks' hand, and `smarterRoleIcons.jsx` inlines them.
+
+Three things about that file, all of which bite if it is hand-edited:
+
+- **Inlined, not `<img src={...}>`.** Every path is `currentColor`, so one
+  CSS rule tints all eight with the section's structure. An `<img>` resolves
+  `currentColor` against the SVG's own root and renders them black, the trap
+  §11b records for `icons.js`.
+- **Every id is namespaced with its slug.** Five of the eight carry a mask
+  and all five ship it as `id="k1"`. Inlined together those ids collide,
+  every masked icon resolves to the first `k1` in the document, and four
+  draw the wrong shape. The file is generated so the rename cannot be
+  forgotten: regenerate rather than edit.
+- **`#fff` and `#000` inside a `<mask>` are luminance, not colour.** Swapping
+  them for `currentColor` turns the mask off. Only paths outside the mask
+  are tinted.
+
+They are `40pt`, which is 28px at 1024. The strokes are drawn heavy on a 240
+unit grid and start to fill in below about 22px, which `30pt` (21px) did.
+The index number went with them: it was there to give each row something of
+its own, an icon does that better than `01` does, the count is already in
+the label, and two markers in one narrow cell is one too many.
+
 **The eight roles are a `Roster`, not `Chips`.** Urvi, same day: it "looks
 like an afterthought there is nothing that makes it readable". Pills are
 right for three or four tags and wrong for eight things a reader is meant to
@@ -2779,6 +2804,7 @@ Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
 | --- | --- |
+| _pending_ | **The eight roles carry their icons.** Urvi, 2026-12-29: "the roles- use the icons we made in the other chat." New `smarterRoleIcons.jsx` inlines the eight from `art/icons/v3` so `currentColor` tints them with the section; mask ids namespaced per slug because all five masked icons ship as `id="k1"` and would collide. `40pt`, and the index number dropped (§4.13, global.css, `smarterParts.jsx`, `smarterLib.js`) |
 | _pending_ | **Captions off the 12px floor, three figures recropped, the matrix note moved beside the table.** Urvi, 2026-12-29: "too much white space", "text under images is too small and gaps are too huge they look unintentional and erronious." Caption `16pt` to `20pt`; `max-height`/`cover` dropped from `.sm-pair` images; `filter` 7113px to 2016, `detail` 3333 to 2516, `browse` 1850 to 1740, each cut on a measured background row; the matrix note now sits in the empty half beside the table. New §9.25 on `sips -c` centring and on finding a crop boundary in a canvas (§4.13, §9.25, global.css, `smarter-lib-png-regions.json`) |
 | _pending_ | **§03's spine becomes a coverage matrix.** Urvi, 2026-12-29: "improve these graphics, why are they so poor." The dashed box, connector line and bracket are replaced by a seven-row table checked cell by cell against the shipped screens, which turned up that each surface adds what only it needs (Community on the detail page, Manufacturer on the intake form, cost and quality split in two there). `Spine` and `.sm-spine` are gone. `.sm-mx__cell` carries `position: relative` to stop the hidden `.sm-sr` spans dragging the page to 407px at 375 (§4.13, global.css, `smarterParts.jsx`, `smarterLib.js`) |
 | _pending_ | **The scale comes down 12%, the task bars become a dot array, the roles become a roster.** Urvi, 2026-12-29: "improve the quality of the data visualization", the eight roles "looks like an afterthought", and "all the fonts are too big, it all looks very overwhelming and unreadable". Every type step down about 12% keeping the ratios, body leading `1.5` to `1.45`, measure `820pt` to `750pt`. `Results` draws six dots per task instead of a full-width bar and reports "n of 6". New `Roster` replaces `Chips` for the eight roles (§4.13, global.css, `smarterParts.jsx`, `smarterLib.js`) |

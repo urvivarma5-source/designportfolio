@@ -11,6 +11,7 @@
 
 import Rich from '../lib/rich'
 import { icons, art } from './smarterArt'
+import RoleIcon from './smarterRoleIcons'
 
 /**
  * The dashed frame, drawn rather than bordered. CSS `border-style: dashed`
@@ -387,21 +388,26 @@ export const Results = ({ items, of }) => (
  * things a reader is meant to take in: they wrap into a cramped block, every
  * one is the same weight, and nothing tells you how many there are.
  *
- * A numbered grid fixes all three. The index makes the count visible without
- * the label having to claim it, the rule above each cell gives the eye a
- * line to run along, and at four across the set reads as two tidy rows.
+ * A grid fixes all three. The rule above each cell gives the eye a line to
+ * run along, and at four across the set reads as two tidy rows.
+ *
+ * It carried an index number until the icons arrived (Urvi, 2026-12-29: "the
+ * roles- use the icons we made in the other chat"). The number was there to
+ * give each row something of its own, and an icon does that better than 01
+ * does; the count is already in the label. Two markers competing in one
+ * narrow cell is one too many, so the number went.
  */
 export const Roster = ({ label, items }) => (
   <div className="sm-roster">
     {label && <p className="sm-card__label">{label}</p>}
-    <ol className="sm-roster__list">
-      {items.map((t, i) => (
-        <li className="sm-roster__item" key={t}>
-          <span className="sm-roster__n">{String(i + 1).padStart(2, '0')}</span>
-          <span className="sm-roster__t">{t}</span>
+    <ul className="sm-roster__list">
+      {items.map((r) => (
+        <li className="sm-roster__item" key={r.t}>
+          <RoleIcon slug={r.icon} className="sm-roster__icon" />
+          <span className="sm-roster__t">{r.t}</span>
         </li>
       ))}
-    </ol>
+    </ul>
   </div>
 )
 /**

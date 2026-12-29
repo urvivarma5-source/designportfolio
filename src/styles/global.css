@@ -6163,18 +6163,23 @@ body:has(.project) {
 
 .sm-roster__item {
   display: flex;
-  align-items: baseline;
-  gap: calc(9px * var(--sm-k));
-  padding: calc(11px * var(--sm-k)) 0;
+  align-items: center;
+  gap: calc(12px * var(--sm-k));
+  padding: calc(12px * var(--sm-k)) 0;
   border-top: 1px solid var(--sm-rule);
 }
 
-.sm-roster__n {
+/* The icon replaced the index number. It is `currentColor` all the way
+   down, so this one rule tints all eight with the section's structure. The
+   strokes are drawn heavy on a 240 unit grid, so they stay legible small;
+   anything under about 22px starts to fill in. */
+.sm-roster__icon {
   flex: none;
-  font-family: var(--small);
-  font-size: max(12px, calc(14px * var(--sm-k)));
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  width: calc(40px * var(--sm-k));
+  height: calc(40px * var(--sm-k));
+  /* Optically centred on the text rather than sitting on its baseline: the
+     glyphs are drawn to the full height of the box. */
+  align-self: center;
   color: var(--sm-teal);
 }
 
