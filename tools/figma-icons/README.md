@@ -14,13 +14,18 @@ Figma desktop app only.
    icon board**.
 
 Each run adds a new board to the right of what is there. It never touches an
-existing one, so edits are safe.
+existing one, so edits are safe. If earlier boards are on the page, it says how
+many can be deleted.
 
 ## The board
 
-"Icons v3, as picked": the locked set, 49 icons in seven rows of seven, one
-drawing of each. The last eight are the roles in the sensor library's
-requirements section.
+"Case-study icons" is the final board: the locked set, 49 icons in seven rows
+of seven, one drawing of each. The last eight are the roles in the sensor
+library's requirements section.
+
+It takes the place of every earlier one: "Icons", "Icons v2", "Icons v1 and
+v2", "Icons v3" and "Icons v3, as picked". What was picked or edited on those is
+in it, so they can be deleted.
 
 ## Edit
 

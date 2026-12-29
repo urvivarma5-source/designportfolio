@@ -40,12 +40,12 @@
  "walk": ["Walk the list", "Queue, before: every hour", ["tctd/mock-clerk"]],
  "specialist": ["Specialist", "Specialists shadowed", ["tctd/stat-caduceus"]],
  "trophy": ["Trophy", "Faster record retrieval", ["tctd/stat-trophy"]],
- "investigator": ["Investigator", "Sensor library, role 01", []],
- "project-manager": ["Project manager", "Sensor library, role 02", []],
- "data-manager": ["Data manager", "Sensor library, role 03", []],
- "statistician": ["Statistician", "Sensor library, role 04", []],
- "sensor-developer": ["Sensor developer", "Sensor library, role 05", []],
- "biomedical-informatician": ["Biomedical informatician", "Sensor library, role 06", []],
- "deployment-specialist": ["Deployment specialist", "Sensor library, role 07", []],
- "study-sponsor": ["Study sponsor", "Sensor library, role 08", []]
+ "investigator": ["Investigator", "Sensor library", []],
+ "project-manager": ["Project manager", "Sensor library", []],
+ "data-manager": ["Data manager", "Sensor library", []],
+ "statistician": ["Statistician", "Sensor library", []],
+ "sensor-developer": ["Sensor developer", "Sensor library", []],
+ "biomedical-informatician": ["Biomedical informatician", "Sensor library", []],
+ "deployment-specialist": ["Deployment specialist", "Sensor library", []],
+ "study-sponsor": ["Study sponsor", "Sensor library", []]
 }

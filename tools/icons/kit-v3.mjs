@@ -2,9 +2,9 @@
 // each, picked by Urvi icon by icon from v1 and v2. Change one only when Urvi
 // asks.
 //
-// On the site so far: the eight roles, and nothing else. The sensor library has
-// its own copy of those, in src/caseStudies/smarterRoleIcons.jsx, so a change to
-// one here has to be carried over there.
+// On the site: 24 of them, on the three SMARTER pages. After a change to a
+// drawing, run tools/gen-smarter-marks.mjs to carry it to the pages and
+// tools/figma-icons/sync-icons.mjs to carry it to the Figma plugin.
 //
 //   from v1, unchanged   filter question keyboard diagram preferences priority
 //   Urvi's own edits     folder and layers (from v2), strategies (from v1)
