@@ -4700,49 +4700,81 @@ body:has(.project) {
 }
 
 /* ---------------------------------------------------------------------------
-   THE STATION NAVIGATOR'S OWN PALETTE
-   Urvi, 2026-12-30: "use a different colour palette that incorporates
-   4730FF", scoped to this one study and not to the other two. The three
-   SMARTER pages otherwise share the `--sm-` tokens above, so the override
-   lives on the page's own class and changes nothing the library or the EHIE
-   guide renders.
+   THE STATION NAVIGATOR'S OWN PALETTE: OXBLOOD
+   Urvi, 2026-12-30, giving the five: #FAF3F2 #F3CFD3 #7A1836 #4730FF #210D15.
+   Scoped to this one study on `.sm--nav`; the library and the EHIE guide keep
+   the teal above and are not touched.
 
-   Indigo leads and orange recedes. #4730FF takes BOTH jobs the teal and the
-   orange used to split: the rules, frames and chip arrows, and the eyebrow
-   labels and accents on top of them. Orange is not deleted, because all
-   eight of this study's figures carry it (#e07000 sampled off the artwork,
-   which is --sm-orange as rendered); it simply stops appearing in the page
-   chrome, so the only warm thing on screen is inside a figure.
+   #7A1836 is the accent and does every job the teal and the orange used to
+   split: rules, dashed frames, chip arrows, eyebrow labels, stat figures.
+   #210D15 is the ink, headings and body both, so the page is warm all the way
+   down rather than wine headings over a cool black paragraph.
 
-   Why these four and not a wholesale swap: --sm-dark stays, because body ink
-   is not a palette decision; --sm-red stays, because nothing on this page
-   uses it since §05 lost its open-question block; --sm-sheet and --sm-line
-   stay, because a rendered SMARTER spec sheet has to meet its frame without
-   a seam whatever the accent is.
+   #4730FF IS DELIBERATELY RARE. Urvi: "it should not be as prominent as it is
+   now, it's just to maintain consistency with the icon colour hover colour
+   from the landing page." An earlier version of this block made it the accent
+   and it ran the whole page. It now appears in exactly one state, the hover on
+   a rail mark, and it is not even written as a hex: it reads
+   `--m-hot-violet` (§2.1), the landing page's own violet, so the two can never
+   drift apart. Violet is also this study's card tint on the landing grid, so
+   the mark a reader hovers here answers in the colour its card answered in.
+
+   #FAF3F2 IS NOT USED. It was the page ground for about ten minutes. Urvi,
+   2026-12-30: "background of the page should be pure white." So the ground
+   below is #FFF, and the warm paper has no role left: it cannot be
+   `--sm-sheet` either, because the eight figures are rendered on #FDFDFD,
+   sampled off the artwork, and a sheet token at #FAF3F2 would ring every one
+   of them with a faint warm seam.
 --------------------------------------------------------------------------- */
 .sm--nav {
-  /* The accent. One hue now does the work two used to. */
-  --sm-teal: #4730ff;
+  /* The accent. One hue now does the work two used to. 10.44:1 on white. */
+  --sm-teal: #7a1836;
   /* --sm-rule resolves at computed-value time, so redefining --sm-teal alone
      would leave every dashed frame on the old colour. It has to be restated. */
-  --sm-rule: #4730ff;
-  --sm-orange: #4730ff;
-  /* Headings: an indigo-black, so they read as the same family as the accent
-     rather than as a neutral that happens to sit near it. */
-  --sm-head: #0d0b2b;
-  /* Notes, captions, spec keys and step bodies. Off the blue entirely, so the
-     indigo has no cooler neighbour competing with it. */
-  --sm-blue: #4a4a5a;
-  /* The band is the accent at roughly a fifteenth strength, as the teal band
-     was, so a card's foot still lifts off the sheet. */
-  --sm-band: #f2f1ff;
+  --sm-rule: #7a1836;
+  --sm-orange: #7a1836;
+  /* Ink, both weights. 18.54:1 on white. */
+  --sm-head: #210d15;
+  --sm-dark: #210d15;
+  /* Notes, captions, spec keys, step bodies: the ink desaturated, not a
+     neutral grey, so nothing on the page reads cool. 8.24:1 on white. */
+  --sm-blue: #5c4a4f;
+  --sm-band: #f3cfd3;
 }
 
-/* --sm-blue carries the focus ring as well as body notes, and the grey above
-   is too quiet for one. This page is partly ABOUT driving a tree from the
-   keyboard, so its focus ring takes the accent. */
+/* PURE WHITE, FULL BLEED, on Urvi's ask (2026-12-30). The site's own ground
+   is #F5F5F5, so this has to paint over it rather than simply not paint. A
+   plain background on the article would lay a 1180px white column with hard
+   edges down a grey page; `clip-path` and `box-shadow: 0 0 0 100vmax` are the
+   usual tricks for bleeding one out and both are wrong here, because clipping
+   an ancestor of the rail would clip the rail, which is fixed. A fixed
+   pseudo-element behind the content costs nothing and cannot affect layout. */
+.sm--nav::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #ffffff;
+  pointer-events: none;
+}
+
+/* --sm-blue carries the focus ring as well as body notes, and the warm grey
+   above is too quiet for one. This page is partly ABOUT driving a tree from
+   the keyboard, so its focus ring takes the accent. */
 .sm--nav .sm-pan:focus-visible {
-  outline-color: #4730ff;
+  outline-color: #7a1836;
+}
+
+/* THE ONE PLACE THE VIOLET APPEARS. Hover only: the current mark stays
+   oxblood, so the rail still answers "where you are" in the page's own
+   colour and "what you are pointing at" in the landing page's. */
+@media (min-width: 1360px) {
+  .sm--nav .sm-toc__link:hover,
+  .sm--nav .sm-toc__link:focus-visible,
+  .sm--nav .sm-toc__link:hover .sm-toc__icon,
+  .sm--nav .sm-toc__link:focus-visible .sm-toc__icon {
+    color: var(--m-hot-violet);
+  }
 }
 
 /* The serif is set solid, so every serif element resets the tracking. */
