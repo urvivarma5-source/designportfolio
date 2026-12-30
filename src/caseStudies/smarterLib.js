@@ -403,11 +403,5 @@ export const smarterLib = {
       { k: 'Handover', v: 'Done', note: 'Component library and interaction contract with engineering' },
       { k: 'Paper', v: 'First author', note: '\u201CDesigning and Evaluating a Sensor Library for Translational Exposure Health: A User-Centered Approach\u201D' },
     ],
-    itemsLabel: 'What the next round has to answer',
-    items: [
-      'Whether moving Contribute into the page fixes it, or whether people do not expect a catalogue to be editable at all. That needs its own round.',
-      'Whether four is the right cap. It is the number the grid draws well, which is not the number researchers asked for.',
-      'What manufacturers will actually share. The ASIC round was built to answer exactly this.',
-    ],
   },
 }

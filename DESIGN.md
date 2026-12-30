@@ -1310,6 +1310,7 @@ orange highlights, blue tertiary** (Urvi, 2026-09-25):
 | `--sm-line` | `#e2e4e6` | Salt Flat Gray: the solid card border |
 | `--sm-red` | `#be0000` | Utah Red: the open-question aside, nothing else |
 | `--sm-band` | `#edf4f8` | The teal at about a fifteenth strength: the tint band, and the track a result bar runs in. Was `#f4f5f6` until 2026-12-29 |
+| `--sm-band-2` | `#d4e3e6` | The teal at about an eighth. The second ground, for the one place two tinted levels must be told apart: the IA figure's top-level areas against its sub-groups. Not for cards or sections |
 | `--sm-sheet` | `#fcfcfc` | The ground the SMARTER spec sheets are drawn on |
 | `--sm-dark` | `#0f1419` | Primary Dark: **body copy**, and the pull quote. It carried the h1, the card titles and the stat figures until 2026-12-29; those are `--sm-head` now |
 
@@ -1422,7 +1423,14 @@ to 14.2px. The 12% pass took both back down.
 a wall, and it is the other half of what "legibility problem" named. 1.5 was
 the first try and read airy once the scale came down, so it is `1.45`.
 `.sm-lede` went `980pt` to `820pt`, then to `750pt` when the narrower body
-pushed the line back out to 75 characters. It is about 68 again.
+pushed the line back out to 75 characters.
+
+It is `1130pt` now, which is 889px and about 100 characters. Urvi drew the
+line she wanted it to reach on 2026-12-30. That is past any editorial
+measure, and the measure was not what was wrong: at `750pt` the lede was 590
+of the column's 1180, so every section opened with a half-width paragraph
+stranded above cards and figures that ran the full width. The page reads as
+one column again.
 
 **Two small steps, not four.** `19pt` folded into `20pt` and `15pt` into
 `18pt` (now `18` and `16` after the 12% pass), instead of four steps inside
@@ -1844,6 +1852,42 @@ figure, and the difference is where the annotation lives:
 | `.sm-figkey` gap | `16pt / 36pt` | |
 | `.sm-figkey__n` | `26pt` disc, `15pt` bold, `--sm-orange` on white | matched to the drawn pin, which is a 22pt disc and lands at 20.6px in this column |
 | `.sm-figkey__d` | `18pt`, `--sm-blue` | the same size as `figcaption`, floored at 12px on a phone |
+
+#### The IA figure is recoloured, not redrawn
+
+Urvi, 2026-12-30: "make the IA diagram in our colours and styles." The
+sitemap in §03 was a flat rasterisation of the Figma file, in its violets
+and bright blue, and it was the one graphic on these pages that belonged to
+another design.
+
+`tools/smarter-lib-ia.sh` now runs the PDF through `pdftocairo -svg` and
+`tools/recolour-ia-svg.mjs`. **Nothing is retyped.** The labels stay the
+artwork's own outlined glyphs, so they cannot drift from the source of
+record, which is what the fidelity rule in §11e asks for. Redrawing would
+have meant transcribing 106 boxes and about 250 labels, and `pdftotext`
+cannot be trusted for it: the PDF splits words mid-glyph, so "Sticky
+Headers" comes out as "Stic" + "k" + "y" + "Headers", and the columns bleed
+into one another.
+
+Every fill in the source is one of nine flat values, and each is a level of
+the hierarchy. The counts are the check that the reading was right:
+
+| was | count | what it is | now |
+| --- | --- | --- | --- |
+| `#0d99ff` | 1 | the root node | `--sm-head` |
+| `#bde3ff` | 7 | the seven top-level areas | `--sm-band-2` |
+| `#615dff` | 19 | the named screens, white type on them | `--sm-teal` |
+| `#c9c1ff` | 47 | the dashed content boxes | `--sm-teal` |
+| `#dccdff` | 26 | sub-group headers | `--sm-band` |
+| `#bec0e2` | 25 | every connector | `--sm-teal` |
+| `#ffc943` | 2 | two highlighted nodes | `--sm-orange` |
+| `#000000` | 3788 | all type not reversed out | `--sm-blue` |
+| `#ffffff` | 20 | reversed type, leaf grounds | unchanged |
+
+Teal at full strength on the dashed boxes is deliberate: the case study's
+frames are dashed teal throughout, so the diagram's own dashed boxes now
+match them. The tool fails rather than writing a half-recoloured file if it
+meets a colour the table does not cover.
 
 #### The jump-to-section rail
 
@@ -2872,7 +2916,26 @@ root.
 
 ---
 
-### 9.26 An `<svg>` has no pseudo-elements, and the rule just vanishes
+### 9.26 Chrome is gone, so `crop_png_shots.mjs` cannot run here
+
+`tools/crop_png_shots.mjs` shells out to
+`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`, and Chrome
+is no longer installed on this machine. Every figure tool that routes
+through it is dead on this checkout; the committed WebP files are all that
+is left of those pipelines until Chrome is back or the tool is ported.
+
+`qlmanage` is QuickLook, which is WebKit, and it renders SVG. Two things to
+know before using it as the replacement:
+
+- **It fits to the WIDTH and clips what falls below the box.** A portrait
+  diagram loses its bottom. Pad the artwork to a square first, which makes
+  fit-to-width the same as fit-to-height.
+- **The padding that leaves is symmetrical**, which is the one crop
+  `sips -c` does correctly, since it crops from the centre (§9.25).
+
+`tools/smarter-lib-ia.sh` does both and is the worked example.
+
+### 9.26b An `<svg>` has no pseudo-elements, and the rule just vanishes
 
 The rail's current-section marker was a `::before` on `.sm-toc__n`, which is
 a `<span>`, and it worked. When the number became a drawing the selector
@@ -3026,6 +3089,9 @@ escapes.
 Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
+| _pending_ | **The IA figure is in the case study's palette.** Urvi, 2026-12-30: "make the IA diagram in our colours and styles." `tools/recolour-ia-svg.mjs` maps the Figma file's nine flat colours onto the tokens that do the same job here, and `tools/smarter-lib-ia.sh` rebuilds the WebP through `pdftocairo -svg` and WebKit. The labels are never retyped, so nothing can drift from the source of record. One new token, `--sm-band-2` (§2.1, §4.13, §9.26) |
+| _pending_ | **The lede runs to three quarters of the column, not half.** Urvi drew the line, 2026-12-30. `750pt` to `1130pt`, 590px to 889px. Past an editorial measure, and the balance of the page was what was wrong: every section opened with a half-width paragraph above full-width cards (§4.13) |
+| _pending_ | The library's "What the next round has to answer" block is deleted, data and render, on Urvi's ask (2026-12-30). §11 is the status table alone (`smarterLib.js`, `SmarterLibPage.jsx`) |
 | _pending_ | **A jump-to-section rail, marked with the icon set.** `SmarterToc.jsx`, sticky on the left of all three SMARTER studies, from 1360px. Sections get `id="sec-NN"` from their numbered label, so a reworded title cannot break a saved link. Each section names a drawing from the locked v3 set in `tocIcon`, and the rail shows the mark in place of the number: 11, 10 and 7 of them, all distinct. The rail only expands to show titles from 1584px, the width at which the margin beside the 1180px column can hold the 225px panel; below that the marks carry it and the titles are tooltips, so the rail never covers a word at any width. Scroll-spy reads rects on a coalesced scroll handler, not an IntersectionObserver (§9.27), and the last section lights at the foot of the page where it cannot reach the line. Verified 11/11 and 10/10 sections, 0 overlap at 1420 and 1700, hidden at 1300 and on a phone (§4.13, §9.26, §9.27) |
 | _pending_ | **"Instead of" and "rather than" are out of the copy.** Twenty across the three SMARTER studies, rewritten to say the thing and stop. Urvi: "language like this reads very much like AI." Added to the voice rules in §11e |
 | _pending_ | The mark generator keys components by drawing, not by slot, so `search`/`problem`, `layers`/`states` and `methods`/`gears` resolve to one component each. Keyed by slot it emitted `const MSearch` twice and the build failed (§4.13) |

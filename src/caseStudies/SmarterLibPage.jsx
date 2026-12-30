@@ -148,8 +148,6 @@ export default function SmarterLib({ mark }) {
       <section className="sm-sec" id={secId(open)}>
         <Section {...open} />
         <Specs items={open.status} />
-        <p className="sm-card__label">{open.itemsLabel}</p>
-        <Bullets items={open.items} />
       </section>
     </article>
   )

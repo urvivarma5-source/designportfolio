@@ -4658,6 +4658,12 @@ body:has(.project) {
      sheets are drawn on, so a rendered sheet meets its frame without a
      seam. */
   --sm-band: #edf4f8;
+  /* The second ground: the same teal at about an eighth, for the one place
+     two tinted levels have to be told apart. The IA figure (§4.13) stacks
+     four levels, and its top-level areas and its sub-groups would otherwise
+     both be --sm-band and read as one rank. Not for cards or sections,
+     which have one ground and should keep it. */
+  --sm-band-2: #d4e3e6;
   --sm-sheet: #fcfcfc;
 
   --sm-display: var(--display-cs);
@@ -4921,8 +4927,14 @@ body:has(.project) {
    restores about 68. Set in the artwork's points, never in `ch`, which
    drifts with the face. See §4.9. */
 /* TCTD's `.cs-lead` clears 34px before the section's own content. */
+/* THE LEDE RUNS TO THREE QUARTERS OF THE COLUMN, NOT HALF.
+   Urvi, 2026-12-30, marking the line she wanted it to reach: at 750pt the
+   lede was 590px against an 1180px column, so every section opened with a
+   half-width paragraph stranded above full-width cards. 1130pt is 889px,
+   which is where the mark was. Longer than the 65 characters an editorial
+   measure would ask for, and the balance of the page is what was wrong. */
 .sm-lede {
-  max-width: calc(750px * var(--sm-k));
+  max-width: calc(1130px * var(--sm-k));
   margin-bottom: var(--sm-block);
 }
 
