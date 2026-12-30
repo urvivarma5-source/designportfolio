@@ -4699,6 +4699,52 @@ body:has(.project) {
   color: var(--sm-dark);
 }
 
+/* ---------------------------------------------------------------------------
+   THE STATION NAVIGATOR'S OWN PALETTE
+   Urvi, 2026-12-30: "use a different colour palette that incorporates
+   4730FF", scoped to this one study and not to the other two. The three
+   SMARTER pages otherwise share the `--sm-` tokens above, so the override
+   lives on the page's own class and changes nothing the library or the EHIE
+   guide renders.
+
+   Indigo leads and orange recedes. #4730FF takes BOTH jobs the teal and the
+   orange used to split: the rules, frames and chip arrows, and the eyebrow
+   labels and accents on top of them. Orange is not deleted, because all
+   eight of this study's figures carry it (#e07000 sampled off the artwork,
+   which is --sm-orange as rendered); it simply stops appearing in the page
+   chrome, so the only warm thing on screen is inside a figure.
+
+   Why these four and not a wholesale swap: --sm-dark stays, because body ink
+   is not a palette decision; --sm-red stays, because nothing on this page
+   uses it since §05 lost its open-question block; --sm-sheet and --sm-line
+   stay, because a rendered SMARTER spec sheet has to meet its frame without
+   a seam whatever the accent is.
+--------------------------------------------------------------------------- */
+.sm--nav {
+  /* The accent. One hue now does the work two used to. */
+  --sm-teal: #4730ff;
+  /* --sm-rule resolves at computed-value time, so redefining --sm-teal alone
+     would leave every dashed frame on the old colour. It has to be restated. */
+  --sm-rule: #4730ff;
+  --sm-orange: #4730ff;
+  /* Headings: an indigo-black, so they read as the same family as the accent
+     rather than as a neutral that happens to sit near it. */
+  --sm-head: #0d0b2b;
+  /* Notes, captions, spec keys and step bodies. Off the blue entirely, so the
+     indigo has no cooler neighbour competing with it. */
+  --sm-blue: #4a4a5a;
+  /* The band is the accent at roughly a fifteenth strength, as the teal band
+     was, so a card's foot still lifts off the sheet. */
+  --sm-band: #f2f1ff;
+}
+
+/* --sm-blue carries the focus ring as well as body notes, and the grey above
+   is too quiet for one. This page is partly ABOUT driving a tree from the
+   keyboard, so its focus ring takes the accent. */
+.sm--nav .sm-pan:focus-visible {
+  outline-color: #4730ff;
+}
+
 /* The serif is set solid, so every serif element resets the tracking. */
 .sm-title,
 .sm-h1,

@@ -1310,6 +1310,28 @@ orange highlights, blue tertiary** (Urvi, 2026-09-25):
 | `--sm-line` | `#e2e4e6` | Salt Flat Gray: the solid card border |
 | `--sm-red` | `#be0000` | Utah Red: the open-question aside, nothing else |
 | `--sm-band` | `#edf4f8` | The teal at about a fifteenth strength: the tint band, and the track a result bar runs in. Was `#f4f5f6` until 2026-12-29 |
+
+**The station navigator overrides five of these.** It is the one SMARTER page
+with a palette of its own, on the class `.sm--nav`; the library and the EHIE
+guide are unchanged. Urvi, 2026-12-30: "use a different colour palette that
+incorporates 4730FF". Indigo leads and orange recedes, so one hue does both
+jobs the teal and the orange used to split.
+
+| Token on `.sm--nav` | Value | Role, and what it displaces |
+|---|---|---|
+| `--sm-teal` | `#4730ff` | The accent Urvi named. 6.70:1 on white, so it passes AA as body text and AAA as large text |
+| `--sm-rule` | `#4730ff` | Restated, not inherited. `--sm-rule: var(--sm-teal)` on `.sm` resolves at computed-value time, so overriding `--sm-teal` alone would leave every dashed frame teal |
+| `--sm-orange` | `#4730ff` | Orange leaves the page chrome. It is NOT deleted: all eight of the study's figures carry `#e07000`, sampled off the artwork, so warmth now lives only inside a figure |
+| `--sm-head` | `#0d0b2b` | Indigo-black headings, so they read as the accent's family. 19.09:1 |
+| `--sm-blue` | `#4a4a5a` | Notes, captions, spec keys, step bodies. Off blue entirely, so nothing cool competes with the indigo. 8.68:1 |
+| `--sm-band` | `#f2f1ff` | The accent at about a fifteenth strength, as the teal band was |
+
+`--sm-dark`, `--sm-red`, `--sm-line` and `--sm-sheet` are deliberately left
+alone: body ink is not a palette decision, nothing on the page uses the red
+since §05 lost its open-question block, and a rendered SMARTER spec sheet has
+to meet its frame without a seam whatever the accent is. One extra rule gives
+`.sm--nav .sm-pan:focus-visible` the accent, because `--sm-blue` carries the
+focus ring and `#4a4a5a` is too quiet for one on a page about keyboard use.
 | `--sm-sheet` | `#fcfcfc` | The ground the SMARTER spec sheets are drawn on |
 | `--sm-dark` | `#0f1419` | Primary Dark: **body copy**, and the pull quote. It carried the h1, the card titles and the stat figures until 2026-12-29; those are `--sm-head` now |
 
@@ -3053,6 +3075,8 @@ escapes.
 Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
+| _pending_ | **The station navigator gets its own palette, built on `#4730FF`.** Urvi, 2026-12-30: "use a different colour palette that incorporates 4730FF". Scoped to that one study on `.sm--nav`, chosen over re-toning all three SMARTER pages so the library and the EHIE guide keep the teal. Indigo takes both the teal's structure role and the orange's label role; orange stays in the palette but only appears inside figures, which all eight of this study's carry. See §2.1 for the six tokens and the contrast figures (`global.css`, `SmarterNavPage.jsx`) |
+| _pending_ | **Urvi built the navigator's page; it was not inherited.** The study opened "I inherited a page drawn around one instrument", which was wrong. Urvi, 2026-12-30: "I didnt inherit it, I built it but then was givven an additional use case." §01 now says Urvi designed the sensor detail page, then got the station use case, and explains why it matters: most air quality research runs off a station rather than one sensor, so a page that holds one instrument cannot describe what people actually deploy. Also names the SMARTER project website as what this is part of, and says in a line that the study is about the navigation for that use case. Four grander phrasings came down with it, on "it's not that complex, you're making it sound like more than it is" (`smarterNav.js`) |
 | _pending_ | **The navigator study is cut 12%, 1594 reading words to 1409.** Urvi, 2026-12-30: "similar way make it concise, readable ... no mistakes, high quality with polish." Sentence-level tightening across all ten sections, no section dropped and no fact changed. Benchmarked against the library, whose sections run a median of 129 words and top out at 184. Nine of ten are now at or under that; §07 Scope is 243 and cannot reach it by tightening alone, because it carries two decision cards, an escalated question and an annotated figure. Figures untouched, on Urvi's instruction (`smarterNav.js`) |
 | _pending_ | **The navigator study drops to eight sections and loses 15% of its words.** Urvi, 2026-12-30: "all of the copy and language still sounds very severely like AI ... many phrases and statements have no context ... it doesnt have to follow the exact format that we have for everything else." Run through the `ux-case-study-reviewer` skill's `/tight`. Three structural cuts: §03 Design Strategy absorbs §04 What a Click Does (a split you cannot see is not a split, so the demonstration belongs with the idea); §04 The Component absorbs the row spec and the interaction table, which were one handover in two sections; §07 Scope loses its escalated question, which said the same thing as the first item of §10 Still Open. §09 Why These Choices drops from six principles to four. The redline table drops Icon and Corner radius, and §06 drops one of four long-content keys: handover detail carried as narrative was most of what read as inflated. 1531 words to 1297, ten sections to eight (`smarterNav.js`, `SmarterNavPage.jsx`) |
 | _pending_ | **Every noun in the navigator study is now introduced before it is used.** Urvi, 2026-12-30, quoting the copy back: "The old card shipped with a Tree Key to explain it. The new one does not need one, so there is not one ... they are confusing and make no sense." Five terms appeared cold. The Tree Key is now named in §02 as part of the old card, which is the only place it has context, and the circular principle that referred to it is gone. "Platform" was the category word printed in one screenshot row and is out of the prose; the levels are station, module and sensor throughout. "The path" is defined where §03 first shows one. "The objection the review raised" now states the objection, in both places it bears on. A card titled "Skip to a section, never filter one out" whose body was about a dropdown is retitled to what the body says. Also fixes a six-against-seven contradiction: the stat said 7 problems, the grid listed 6, §03 said "all six" and the caption said the seventh was in the caption. The grid now carries all seven, matching the seven pins on the sheet (`smarterNav.js`, `SmarterNavPage.jsx`) |

@@ -73,16 +73,17 @@ export const smarterNav = {
   challenge: {
     label: '01. The Challenge',
     tocIcon: 'search',
-    title: 'Built for one sensor, used for a whole station',
+    title: 'I built it for one sensor, then it had to hold a station',
     lede: [
-      'SMARTER is a catalogue of environmental sensors. A researcher planning a study uses this page to choose what to measure with.',
+      'The SMARTER project website is a catalogue of environmental sensors. A researcher planning a study browses it to choose what to measure with, and the sensor detail page is where they decide. I designed that page.',
       [
-        'I inherited a page drawn around ',
+        'I drew it around ',
         { em: 'one instrument' },
-        ': a header, a row of tabs, a column of specifications. A real deployment is a station holding modules, and modules holding sensors, each level with specifications of its own.',
+        ': a header, a row of tabs, one column of specifications. Then came a use case I had not designed for. Most air quality research is not run off a single sensor, it is run off a station: a housing that holds modules, and modules that hold the sensors doing the measuring. Each level has specifications of its own, and a researcher comparing stations needs all three.',
       ],
+      'The page had one column and nowhere to put the other two levels. This is how I redesigned its navigation to carry them.',
     ],
-    flowLabel: 'So the page had to carry three levels at once',
+    flowLabel: 'The three levels the page had to carry',
     flow: ['EnviroStation Pro 5000', 'AQ-Module 300', 'PMS7003'],
   },
 
@@ -252,7 +253,7 @@ export const smarterNav = {
     tocIcon: 'check',
     title: 'How it holds up on the real page',
     lede: [
-      'On a component sheet every string is the length you made it. Before handing over, I put the navigator into the real page and went looking for what would break.',
+      'On a component sheet every string is the length you made it. Before handing over, I put the navigator into the real page with real content, to see what would break.',
     ],
     shots: [
       {
@@ -268,7 +269,7 @@ export const smarterNav = {
       {
         img: 'nav-in-page',
         alt: 'The sensor detail page with the Station Navigator in the left column, the panel header beside it, and the tab bar above both.',
-        cap: 'The split the whole component rests on, in one screen.',
+        cap: 'The split, on the real page.',
         keys: [
           ['The tabs pick ', { em: 'the aspect' }, ': specifications, deployment, data, network.'],
           ['The navigator picks ', { em: 'the subject' }, ': the station, a module, or a sensor.'],
@@ -292,9 +293,9 @@ export const smarterNav = {
   why: {
     label: '07. Why These Choices',
     tocIcon: 'question',
-    title: 'The principle behind each decision',
+    title: 'The reason behind each decision',
     lede: [
-      'Each of these came up in review. Naming the principle is how I answered without arguing from taste.',
+      'Each of these came up in review. Having a reason to point at was easier than arguing from taste.',
     ],
     items: [
       { icon: 'eye', t: 'Visibility of status', note: 'Nielsen 1', d: 'The panel header repeats the exact name you clicked, where you were already looking.' },
