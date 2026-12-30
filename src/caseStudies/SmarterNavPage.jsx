@@ -26,12 +26,9 @@ export default function SmarterNav({ mark }) {
   const { hero, stats, metas, challenge, first, rule, click, states, rules, scope, situ, why, open } =
     smarterNav
 
-  // The rail down the left. Order is the page's own, so a section added
-
-  // here appears there; `secId` gives both this list and the <section>
-
-  // their anchor, so the two cannot drift apart.
-
+  // The rail down the left. Order is the page's own, so a section added here
+  // appears there; `secId` gives both this list and the <section> their
+  // anchor, so the two cannot drift apart.
   const chapters = [challenge, first, rule, click, states, rules, scope, situ, why, open].map(tocOf).filter(Boolean)
 
 

@@ -29,12 +29,9 @@ export default function SmarterLib({ mark }) {
   const { hero, stats, metas, challenge, requirements, ia, browse, compare,
     submit, system, testing, redesign, booth, open } = smarterLib
 
-  // The rail down the left. Order is the page's own, so a section added
-
-  // here appears there; `secId` gives both this list and the <section>
-
-  // their anchor, so the two cannot drift apart.
-
+  // The rail down the left. Order is the page's own, so a section added here
+  // appears there; `secId` gives both this list and the <section> their
+  // anchor, so the two cannot drift apart.
   const chapters = [challenge, requirements, ia, browse, compare, submit, system, testing, redesign, booth, open].map(tocOf).filter(Boolean)
 
 

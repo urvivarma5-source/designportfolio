@@ -29,12 +29,9 @@ export default function SmarterEhie({ mark }) {
   const { hero, stats, metas, challenge, method, guide, diagrams, calls, disagreement, open } =
     smarterEhie
 
-  // The rail down the left. Order is the page's own, so a section added
-
-  // here appears there; `secId` gives both this list and the <section>
-
-  // their anchor, so the two cannot drift apart.
-
+  // The rail down the left. Order is the page's own, so a section added here
+  // appears there; `secId` gives both this list and the <section> their
+  // anchor, so the two cannot drift apart.
   const chapters = [challenge, method, guide, diagrams, calls, disagreement, open].map(tocOf).filter(Boolean)
 
 
