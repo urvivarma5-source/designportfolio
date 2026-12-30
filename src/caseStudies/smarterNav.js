@@ -5,19 +5,33 @@
 //
 // VOICE: the Guide case studies' (§11c), not a spec sheet's. First person,
 // active, and it tells the reader where they are before it tells them what was
-// decided. An earlier version read as a rigid list of assertions with no
-// context, which is the note Urvi gave on 2026-09-25. Concretely:
+// decided. Concretely:
 //
 //   - Say what SMARTER is and who uses it before naming its parts.
 //   - "I" and "we", not the passive voice.
 //   - Emphasis lives in the data as { em } runs, exactly as guide1.js does it,
 //     and rich.jsx turns them into markup. Bold italic in running prose, bold
 //     inside a card.
-//   - A little warmth is allowed. The Guide's copy has jokes in it.
 //
-// SHAPE: a section is a label, a title, at most two short paragraphs, then the
-// content breaks into whatever form it actually is. TCTD sets the visual
-// language, not the structure.
+// EVERY NOUN IS INTRODUCED BEFORE IT IS USED. Urvi, 2026-12-30: the copy was
+// full of terms a reader had never been given. "Tree Key", "platform", "path
+// line" and "the objection the review raised" all appeared once, cold, with
+// nothing to attach them to. A term now either earns a sentence that defines
+// it or does not appear. Specifically:
+//
+//   - The Tree Key is named in §02 as part of the old card, which is the only
+//     place it has any context. It is not referred to again.
+//   - The levels are station, module and sensor throughout. "Platform" was the
+//     category word printed in one screenshot row and is gone from the prose.
+//   - "The path" is defined where §03 first shows one.
+//   - The dropdown's failure and the objection to the collapsed control are
+//     the same objection, and §05 now says so in both places.
+//
+// SHAPE: eight sections, not the eleven the library runs. Urvi, 2026-12-30:
+// "it doesnt have to follow the exact format that we have for everything
+// else." The split and what a click does were one idea in two sections, and
+// so were the row spec and the interaction table; each pair is now one
+// section. See DESIGN.md §11 for what came out.
 //
 // NOTHING IS INVENTED. No outcome figures, because none exist: this shipped as
 // a spec and a prototype and has not been tested with users. `stats` counts
@@ -65,12 +79,11 @@ export const smarterNav = {
       [
         'I inherited a page drawn around ',
         { em: 'one instrument' },
-        ': a header, a row of tabs, a column of specifications. A real deployment is a station holding modules, and modules holding sensors, with specifications at a different level each step.',
+        ': a header, a row of tabs, a column of specifications. A real deployment is a station holding modules, and modules holding sensors, each level with specifications of its own.',
       ],
     ],
     flowLabel: 'So the page had to carry three levels at once',
     flow: ['EnviroStation Pro 5000', 'AQ-Module 300', 'PMS7003'],
-    note: 'Every station, module and sensor named here is one the spec sheets use, so the screens and the words match.',
   },
 
   // -------------------------------------------------------------------------
@@ -85,17 +98,21 @@ export const smarterNav = {
         '. These are the notes I took.',
       ],
     ],
+    // Seven, matching the seven pins on the sheet below. The naming note used
+    // to live in the caption alone, which left the cards saying six and the
+    // figure saying seven.
     problems: [
-      { t: 'Three fills, no meanings', d: 'Grey, pale grey, navy, and nothing said what any meant. A selected row and a container looked alike.' },
-      { t: 'Two things claiming to be “you are here”', d: 'The selected row copied the tab pill above it. Both claimed to say where you were.' },
-      { t: 'Indented pills that read as buttons', d: 'Pills of different widths, stacked. Twelve pixels of indent from platform to module, too little to read as a level.' },
-      { t: 'One column doing three jobs', d: 'A level, a category and a manufacturer shared one column, with nothing to say which you were reading.' },
-      { t: 'No way to fold anything', d: 'Modules held sensors with no chevron to collapse them. On a big station that is a long list.' },
+      { t: 'Three fills, no meanings', d: 'Grey, pale grey and navy, and nothing said what any meant. It needed a legend, the Tree Key, to explain its own colours.' },
+      { t: 'Two things claiming “you are here”', d: 'The selected row copied the tab pill above it, so both claimed to say where you were.' },
+      { t: 'Indented pills that read as buttons', d: 'Pills of different widths, stacked. Twelve pixels of indent from station to module, too little to read as a level.' },
+      { t: 'One column doing three jobs', d: 'A level, a category and a manufacturer shared one column, with nothing to say which was which.' },
+      { t: 'No way to fold anything', d: 'Modules held sensors with no way to collapse them. On a big station that is a long list.' },
       { t: 'No idea what was clickable', d: 'Filled rows read as buttons, sensor rows as plain text. What you most wanted to click looked least clickable.' },
+      { t: 'A name borrowed from the database', d: '“Instrument tree” is what the database calls the table. It tells a researcher nothing, so the replacement is not called one.' },
     ],
     img: 'before',
     alt: 'The first Instrument Tree card with seven numbered notes beside it, one for each thing that made it hard to read.',
-    cap: 'The notes pinned to the card they describe. The seventh is the name: “instrument tree” is the database’s term, which is why the replacement is not called one.',
+    cap: 'The notes pinned to the card they describe.',
   },
 
   // -------------------------------------------------------------------------
@@ -105,48 +122,41 @@ export const smarterNav = {
     title: 'Giving the two controls different jobs',
     lede: [
       [
-        'All six were one problem: ',
+        'All seven came back to one thing: ',
         { em: 'the navigator and the tabs were both telling you where you were' },
-        ', and a reader had to pick which one to believe.',
+        ', and a reader had to pick which to believe.',
       ],
-      'So I gave them different jobs. The navigator picks the subject: the station, a module or a sensor. The tabs pick the aspect: specifications, deployment, data, network. Selection then had to stop imitating the tab pill, so it became a tint, a bar and a change of weight.',
+      'So I gave them different jobs. The Station Navigator picks the subject: the station, a module or a sensor. The tabs pick the aspect: specifications, deployment, data, network. Selection stopped imitating the tab pill and became a tint, a bar and a weight change.',
     ],
-    pullLabel: 'The floor I set for it',
-    pull: '“Selection is a bar and a weight change as well as a tint, and levels are carried by icon shape. Both of those survive greyscale, so neither depends on anyone seeing colour.”',
+    pullLabel: 'The rule I held it to',
+    pull: '“Selection is a bar and a weight change as well as a tint, and levels are carried by icon shape. Both survive greyscale, so neither depends on anyone seeing colour.”',
     img: 'after',
     alt: 'The Station Navigator with seven numbered answers beside it, one for each note on the card it replaces.',
     cap: 'The same seven numbers, answered. Each fix sits where its problem was on the sheet above it.',
-  },
-
-  // -------------------------------------------------------------------------
-  click: {
-    label: '04. What a Click Does',
-    tocIcon: 'keyboard',
-    title: 'The navigator and the panel say the same words',
-    lede: [
-      [
-        'The split only works if you can see it, so the two say the same words: whatever you click is named again at the top of what you get. Folding stays out of it. It tidies the tree and ',
-        { em: 'never moves your selection' },
-        '.',
-      ],
+    // The second half of the same idea. It was §04 until 2026-12-30; a split
+    // you cannot see is not a split, so the demonstration belongs with it.
+    stepsLede: [
+      'The split only works if you can see it, so the two say the same words: whatever you click is named again at the top of the panel. Above that name sits the path, the trail of parent names. Folding stays out of it and ',
+      { em: 'never moves your selection' },
+      '.',
     ],
     steps: [
-      { t: 'Pick the station', d: 'You get the specs shared by the whole station, and no path line, because this is the top of the tree.' },
-      { t: 'Pick a module', d: 'It unfolds, and the panel header takes its name so you can see the swap happen.' },
-      { t: 'Pick a sensor', d: 'The path grows a third level. Fold its parent and a dot marks where you left off.' },
+      { t: 'Pick the station', d: 'The specifications the whole station shares, and no path, because nothing sits above the station.' },
+      { t: 'Pick a module', d: 'It unfolds, and the panel header takes its name, so you see the swap happen.' },
+      { t: 'Pick a sensor', d: 'The path grows a third name. Fold its parent and that parent keeps a dot, so you can see where your selection went.' },
     ],
-    img: 'click-does',
-    alt: 'Three states side by side, station selected then module selected then sensor selected with MetStation folded, each with the panel header it produces underneath.',
-    cap: 'Three selections and the header each produces. The dashed line follows one name from the row you clicked to the top of the panel.',
+    img2: 'click-does',
+    alt2: 'Three states side by side, station selected then module selected then sensor selected with MetStation folded, each with the panel header it produces underneath.',
+    cap2: 'Three selections and the header each produces. The dashed line follows one name from the row you clicked to the top of the panel.',
   },
 
   // -------------------------------------------------------------------------
   states: {
-    label: '05. Row Anatomy',
-    tocIcon: 'layers',
-    title: 'One row, six states, no exceptions',
+    label: '04. The Component',
+    tocIcon: 'rule',
+    title: 'One row, six states, nine rules',
     lede: [
-      'The old card had rows of four different widths, which is how you end up guessing what is clickable. Every row is now identical: same height, same hover, same hit area at every depth.',
+      'The old card had rows of four different widths, so you had to guess what was clickable. Every row is now identical: same height, same hover, same hit area at every depth.',
       'Hierarchy comes from where a row sits. Fill does not carry it.',
     ],
     // A redline list, not a bar chart. These are specification values, not
@@ -155,25 +165,15 @@ export const smarterNav = {
       { k: 'Row height', v: '48 px', note: 'Identical at all three levels' },
       { k: 'Indent step', v: '20 px', note: 'Text starts at +42' },
       { k: 'Selection bar', v: '3 × 28', note: 'Carries selection without colour' },
-      { k: 'Icon', v: '16 px', note: 'Its shape is what tells you the level' },
       { k: 'Chevron slot', v: '16 px', note: 'Held even on rows that cannot fold' },
-      { k: 'Corner radius', v: '6 px', note: 'Borrowed from the panel card' },
     ],
-    note: 'Hover is #F3F4F6, a colour the system already had. Focus is a 2 px navy ring, so anyone driving this with arrow keys can see where they are.',
+    note: 'Hover is #F3F4F6, already in the system. Focus is a 2 px navy ring, so anyone using arrow keys can see where they are.',
     img: 'row-states',
     alt: 'The six row states: default, hover, selected, keyboard focus, folded, and folded while holding the selection.',
-    cap: 'Six states on one row. The measurements above are this sheet’s redlines, set as text so they stay legible at any width.',
-  },
-
-  // -------------------------------------------------------------------------
-  rules: {
-    label: '06. The Interaction Contract',
-    tocIcon: 'rule',
-    title: 'The interaction rules, written out in full',
-    lede: [
-      'A tree that behaves almost like every other tree is worse than one that behaves exactly like them. This follows the WAI-ARIA tree view pattern, so the keyboard map is the one people already have.',
-      'Everything above is a picture of the component. This is the table I handed the developer.',
-    ],
+    cap: 'Six states on one row. The measurements above are its redlines, set as text so they stay legible at any width.',
+    // Was §06. The states sheet and the rules table are the same handover.
+    keymapLede:
+      'Everything above is a picture of the component. This is the table I handed the developer. It follows the WAI-ARIA tree view pattern, so the keyboard does what people expect.',
     // Grouped by what you are touching, and the trigger is drawn as a key
     // rather than set as bold text. The same nine rules read as a wall in a
     // two-column table: an arrow key is a shape people recognise faster than
@@ -213,32 +213,27 @@ export const smarterNav = {
 
   // -------------------------------------------------------------------------
   scope: {
-    label: '07. Scope',
+    label: '05. Scope',
     tocIcon: 'priority',
     title: 'Scoping the navigator to the tab that needs it',
     lede: [
       'Technical Specifications change from one sensor to the next. Deployment, Data and Network describe the whole instrument and stay put whichever sensor you pick.',
-      'So on three of the four tabs it has nothing to control, and it stands down.',
+      'So on three of the four tabs the navigator has nothing to control, and it gets out of the way.',
     ],
     moves: [
       {
         t: 'Scope it to the tab that needs it',
         sub: 'It collapses at Deployment',
         label: 'What it does',
-        body: ['It appears on Technical Specifications and folds away as you scroll into Deployment, where it stops being able to change anything. The cards narrow ', { em: 'only inside that tab' }, ', so nothing below shifts.'],
+        body: ['It appears on Technical Specifications and folds away as you scroll into Deployment, where nothing is left for it to change. The cards narrow ', { em: 'only inside that tab' }, '.'],
       },
       {
-        t: 'Skip to a section, never filter one out',
-        sub: 'Everything stays on the page',
+        t: 'A dropdown, and why it lost',
+        sub: 'It hid the structure',
         label: 'What I tried first',
-        body: 'A dropdown came first and did not survive review: it hid the structure it existed to explain.',
+        body: 'My first answer was a dropdown that jumped you to a section. Review killed it on one objection: a control that explains the structure cannot also be the thing hiding it.',
       },
     ],
-    question: {
-      label: 'A question drawing could not settle',
-      body: 'Deployment & Operation holds Calibration Guideline, Maintenance Method and Maintenance Frequency. A particle sensor and a gas sensor are serviced differently, so those may belong in Technical Specifications, where the navigator can reach them.',
-      after: 'An information architecture question, so it went to the people who run the stations. Still open when I handed over.',
-    },
     img: 'scope-dropdown',
     alt: 'The navigator collapsed into a single “Showing specs for” control above the technical specifications panel, open to show the tree inside it.',
     cap: 'The navigator as one control.',
@@ -247,24 +242,23 @@ export const smarterNav = {
     keys: [
       'One control in place of the column, reading the full path: “AQ-Module 300 / PMS7003”.',
       'The tree is intact inside it: same rows, same order, same subtitles.',
-      ['Open, it covers the values it exists to scope, which is ', { em: 'the objection the review raised' }, '.'],
+      ['Open, it covers the values it exists to scope. That is the dropdown’s objection again, and here I accepted it: the cover lasts ', { em: 'only while you choose' }, '.'],
     ],
   },
 
   // -------------------------------------------------------------------------
   situ: {
-    label: '08. In Place',
+    label: '06. In Place',
     tocIcon: 'check',
     title: 'How it holds up on the real page',
     lede: [
       'On a component sheet every string is the length you made it. Before handing over, I put the navigator into the real page and went looking for what would break.',
-      'It has to carry a station overview with sub-cards of its own, and values long enough to wrap, stack or truncate, usually all three at once.',
     ],
     shots: [
       {
         img: 'station-overview',
         alt: 'The station overview state: a Station Components card listing both modules and their sensors, with the scope control reading “Station overview”.',
-        cap: 'Where you land. The only state with no path line above it, because there is nothing above the station.',
+        cap: 'Where you land, and the one state with no path above it.',
         keys: [
           'The scope control reads “Station overview”, so the top of the tree names itself like every other level.',
           'The panel answers with the station’s own parts. No empty state.',
@@ -288,7 +282,6 @@ export const smarterNav = {
         keys: [
           'A tree node truncates: one row is always one line, so a long name never reflows the tree.',
           'A long value wraps under itself and the row grows with it. Nothing is clipped.',
-          'A label wider than 120 px drops its value onto its own line, still right aligned.',
           'Card titles wrap too, and the card grows to take them. The type never shrinks.',
         ],
       },
@@ -297,34 +290,32 @@ export const smarterNav = {
 
   // -------------------------------------------------------------------------
   why: {
-    label: '09. Why These Choices',
+    label: '07. Why These Choices',
     tocIcon: 'question',
     title: 'The principle behind each decision',
     lede: [
-      'Every call above answers to something well established, which is what let me defend them in review without falling back on taste.',
+      'Each of these came up in review. Naming the principle is how I answered without arguing from taste.',
     ],
     items: [
       { icon: 'eye', t: 'Visibility of status', note: 'Nielsen 1', d: 'The panel header repeats the exact name you clicked, where you were already looking.' },
-      { icon: 'question', t: 'Recognition over recall', note: 'Nielsen 6', d: '“OX-B431” means nothing on its own. “O₃ · NO₂” underneath it means everything.' },
+      { icon: 'question', t: 'Recognition over recall', note: 'Nielsen 6', d: '“OX-B431” means nothing on its own. The “O₃ · NO₂” underneath it is what a researcher is scanning for.' },
       { icon: 'compare', t: 'Never colour alone', note: 'WCAG 1.4.1', d: 'Selection is a bar and a weight change as well as a tint. Levels are icon shapes.' },
-      { icon: 'states', t: 'Big, even targets', note: 'Fitts’s law', d: 'Full-width rows give every node the same generous hit area. Pills would shrink with depth.' },
       { icon: 'keyboard', t: 'Selecting is not folding', note: 'WAI-ARIA', d: 'Folding is housekeeping. It never changes what the panel is showing.' },
-      { icon: 'rule', t: 'If it needs a legend, fix the control', note: null, d: 'The old card shipped with a Tree Key to explain it. The new one needs no legend, so it has none.' },
     ],
   },
 
   // -------------------------------------------------------------------------
   open: {
-    label: '10. Still Open',
+    label: '08. Still Open',
     tocIcon: 'waiting',
     title: 'What I would want to know next',
     lede: [
       'This left my hands as a specification and two clickable prototypes. It has not met a real researcher yet, and none of the three below is mine to settle alone.',
     ],
     items: [
-      'Whether calibration and maintenance vary per sensor, which decides how far the navigator should reach.',
+      'Whether calibration and maintenance vary from sensor to sensor. If they do, those fields belong in Technical Specifications, where the navigator can reach them. I put it to the people who run the stations, and it was still open when I left.',
       'What happens below 1024 px in practice. The dropdown fallback is written down, never drawn or built.',
-      'Whether three levels holds up for an instrument that is one instrument with sensors inside, not a station of modules.',
+      'Whether three levels holds up for a single instrument with sensors built in, where there is no station and no separate modules.',
     ],
   },
 }
