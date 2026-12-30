@@ -4658,12 +4658,6 @@ body:has(.project) {
      sheets are drawn on, so a rendered sheet meets its frame without a
      seam. */
   --sm-band: #edf4f8;
-  /* The second ground: the same teal at about an eighth, for the one place
-     two tinted levels have to be told apart. The IA figure (§4.13) stacks
-     four levels, and its top-level areas and its sub-groups would otherwise
-     both be --sm-band and read as one rank. Not for cards or sections,
-     which have one ground and should keep it. */
-  --sm-band-2: #d4e3e6;
   --sm-sheet: #fcfcfc;
 
   --sm-display: var(--display-cs);
