@@ -1311,53 +1311,7 @@ orange highlights, blue tertiary** (Urvi, 2026-09-25):
 | `--sm-red` | `#be0000` | Utah Red: the open-question aside, nothing else |
 | `--sm-band` | `#edf4f8` | The teal at about a fifteenth strength: the tint band, and the track a result bar runs in. Was `#f4f5f6` until 2026-12-29 |
 
-**The station navigator has a palette of its own.** It is the one SMARTER page
-that does; the library and the EHIE guide keep the teal above. The override
-lives on the page's class `.sm--nav`. Urvi, 2026-12-30, gave the five:
-`#FAF3F2 #F3CFD3 #7A1836 #4730FF #210D15`, oxblood.
 
-| Token on `.sm--nav` | Value | Role |
-|---|---|---|
-| `--sm-teal` | `#7a1836` | The accent. 10.44:1 on white |
-| `--sm-rule` | `#7a1836` | Restated, not inherited. `--sm-rule: var(--sm-teal)` on `.sm` resolves at computed-value time, so overriding `--sm-teal` alone would leave every dashed frame teal |
-| `--sm-orange` | `#7a1836` | Eyebrow labels and stat figures. One hue now does both jobs the teal and the orange used to split |
-| `--sm-head` | `#210d15` | Headings. 18.53:1 |
-| `--sm-dark` | `#210d15` | Body ink, same value, so the page is warm all the way down rather than wine headings over a cool black paragraph |
-| `--sm-blue` | `#5c4a4f` | Notes, captions, spec keys, step bodies: the ink desaturated, not a neutral grey, so nothing reads cool. 8.24:1 |
-| `--sm-band` | `#f3cfd3` | The tint band and the track a result bar runs in |
-
-**`#4730FF` is deliberately rare, and is not written as a hex.** Urvi: "it
-should not be as prominent as it is now it's just to maintain consistency with
-the icon colour hover colour from the landing page." A first version of this
-block made it the accent and it ran the whole page. It now appears in exactly
-one state, the hover and focus on a rail mark, and it reads `--m-hot-violet`
-so the two can never drift. That token is `#4830ff`, one digit off the hex
-Urvi wrote, and reading it is the point: violet is also this study's card tint
-on the landing grid, so a mark answers here in the colour its card answered in.
-The current mark stays oxblood, so the rail says "where you are" in the page's
-colour and "what you are pointing at" in the landing page's.
-
-**The ground is pure white, and `#FAF3F2` is unused.** The warm paper was the
-page ground for about ten minutes before Urvi said "background of the page
-should be pure white". It has no role left. It cannot be `--sm-sheet` either:
-the eight figures are rendered on `#FDFDFD`, sampled off the artwork on
-2026-12-30, and a sheet token at `#FAF3F2` would ring every one of them with a
-faint warm seam. If it is ever wanted, the card ground is the only place it
-fits, and the seam is the thing to check.
-
-White has to be painted, not merely left alone, because the site's own ground
-is `#F5F5F5`. It is a fixed pseudo-element on `.sm--nav`: a plain background
-would lay a 1180px white column with hard edges down a grey page, and the two
-usual full-bleed tricks are both wrong here. `clip-path` on an ancestor of the
-rail would clip the rail, which is fixed, and `box-shadow: 0 0 0 100vmax`
-needs that same clip to stop it covering the viewport.
-
-`--sm-red`, `--sm-line` and `--sm-sheet` are left alone: nothing on the page
-uses the red since §05 lost its open-question block, and a rendered SMARTER
-spec sheet has to meet its frame without a seam whatever the accent is. One
-extra rule gives `.sm--nav .sm-pan:focus-visible` the oxblood, because
-`--sm-blue` carries the focus ring and `#5c4a4f` is too quiet for one on a page
-about keyboard use.
 | `--sm-sheet` | `#fcfcfc` | The ground the SMARTER spec sheets are drawn on |
 | `--sm-dark` | `#0f1419` | Primary Dark: **body copy**, and the pull quote. It carried the h1, the card titles and the stat figures until 2026-12-29; those are `--sm-head` now |
 
@@ -3101,6 +3055,7 @@ escapes.
 Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
+| _pending_ | **The navigator goes back to the shared teal palette.** Urvi, 2026-12-30: "revert t our previous colours its fine." Both of the day's palettes come out, the indigo-led one and the oxblood that replaced it, along with the `.sm--nav` class, the full-bleed white ground and the violet rail hover. All three SMARTER pages are one palette again, as §2.1 describes. The copy and structure changes of the same afternoon are untouched (`global.css`, `SmarterNavPage.jsx`) |
 | _pending_ | **The navigator's palette goes oxblood, and the violet shrinks to one state.** Urvi, 2026-12-30, supplying the scheme: `#FAF3F2 #F3CFD3 #7A1836 #4730FF #210D15`. Replaces the indigo-led palette of an hour earlier, where `#4730FF` was the accent and, in Urvi's words, "should not be as prominent as it is now it's just to maintain consistency with the icon colour hover colour from the landing page". `#7A1836` takes the accent, `#210D15` takes headings and body ink, `#F3CFD3` the band. The ground is pure white on Urvi's follow-up, which leaves `#FAF3F2` unused. The violet survives only as the rail mark's hover, read from `--m-hot-violet` rather than written as a hex. See §2.1 (`global.css`) |
 | _pending_ | **The station navigator gets its own palette, built on `#4730FF`.** Urvi, 2026-12-30: "use a different colour palette that incorporates 4730FF". Scoped to that one study on `.sm--nav`, chosen over re-toning all three SMARTER pages so the library and the EHIE guide keep the teal. Indigo takes both the teal's structure role and the orange's label role; orange stays in the palette but only appears inside figures, which all eight of this study's carry. See §2.1 for the six tokens and the contrast figures (`global.css`, `SmarterNavPage.jsx`) |
 | _pending_ | **Urvi built the navigator's page; it was not inherited.** The study opened "I inherited a page drawn around one instrument", which was wrong. Urvi, 2026-12-30: "I didnt inherit it, I built it but then was givven an additional use case." §01 now says Urvi designed the sensor detail page, then got the station use case, and explains why it matters: most air quality research runs off a station rather than one sensor, so a page that holds one instrument cannot describe what people actually deploy. Also names the SMARTER project website as what this is part of, and says in a line that the study is about the navigation for that use case. Four grander phrasings came down with it, on "it's not that complex, you're making it sound like more than it is" (`smarterNav.js`) |

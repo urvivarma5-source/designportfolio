@@ -47,7 +47,7 @@ export default function SmarterNav({ mark }) {
   const chapters = [challenge, first, rule, states, scope, situ, why, open].map(tocOf).filter(Boolean)
 
   return (
-    <article className="sm sm--nav">
+    <article className="sm">
       <SmarterToc items={chapters} />
       <Hero mark={mark} hero={hero} />
 
