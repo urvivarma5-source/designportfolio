@@ -42,6 +42,21 @@
 // is what §08 said until that correction. `stats` counts the work, not its
 // effect, and the work card carries no `metrics` key.
 //
+// "STATION" IS URVI'S OWN WORD. Urvi, 2026-12-30: "the station is called
+// that- only because i have called it that." The thing is an instrument that
+// holds other instruments, which hold the sensors. No term existed for it in
+// the project. §01 says so, and must keep saying so: presenting it as domain
+// vocabulary takes away a piece of the design work.
+//
+// WHY THE LEVELS MATTER: researchers need the metadata of any component so
+// they can harmonise their data with other people's and synthesise across
+// studies. That is the use case, not browsing convenience.
+//
+// PLAIN LANGUAGE. Urvi, 2026-12-30: "what is folding is housekeeping? why do
+// you write like this? just be clear nothing fancy." A sentence that needs a
+// metaphor to carry a mechanism is a sentence that has not said the
+// mechanism. Say what the thing does.
+//
 // `metas` is filled from Urvi's own account (2026-09-25): lead product
 // designer, plus some of the PM work on the SMARTER product side, and a team
 // of seven over four months. It is not guessable from the repo, so do not
@@ -84,9 +99,10 @@ export const smarterNav = {
       [
         'I drew it around ',
         { em: 'one instrument' },
-        ': a header, a row of tabs, one column of specifications. Then came a use case I had not designed for. Most air quality research is not run off a single sensor, it is run off a station: a housing that holds modules, and modules that hold the sensors doing the measuring. Each level has specifications of its own, and a researcher comparing stations needs all three.',
+        ': a header, a row of tabs, one column of specifications. Then came a use case I had not designed for.',
       ],
-      'The page had one column and nowhere to put the other two levels. This is how I redesigned its navigation to carry them.',
+      'Some entries in the catalogue are not one instrument. They are an instrument holding other instruments, and each of those holds its own sensors. Three levels, and every level has metadata of its own. Nothing in the project had a word for that, so I called it a station. That is the only reason it is called one.',
+      'The metadata is why the levels matter. To combine their readings with another team’s, a researcher has to know which component produced each number and how that component was set up. Without it the two sets of data cannot be harmonised, and the synthesis does not hold. So all three levels have to be reachable, and the page had one column and nowhere to put two of them.',
     ],
     flowLabel: 'The three levels the page had to carry',
     flow: ['EnviroStation Pro 5000', 'AQ-Module 300', 'PMS7003'],
@@ -132,7 +148,7 @@ export const smarterNav = {
         { em: 'the navigator and the tabs were both telling you where you were' },
         ', and a reader had to pick which to believe.',
       ],
-      'So I gave them different jobs. The Station Navigator picks the subject: the station, a module or a sensor. The tabs pick the aspect: specifications, deployment, data, network. Selection stopped imitating the tab pill and became a tint, a bar and a weight change.',
+      'So I gave them different jobs. The Station Navigator picks the subject: the station, a module or a sensor. The tabs pick the aspect: specifications, deployment, data, network. The selected row stopped looking like the tab above it and took a tint, a bar down its left edge and bolder text.',
     ],
     // The model the whole redesign rests on, drawn rather than argued. The
     // lede above states the split; this shows why it is a split and not a
@@ -153,7 +169,7 @@ export const smarterNav = {
       out: [
         'A view is one from each. ',
         { em: 'PMS7003, Technical Specifications' },
-        ' takes both, and neither control can name it alone. They stopped competing because they were never answering the same question.',
+        ' takes both, and neither control can name it alone. Once each one had its own question, there was nothing left for them to compete over.',
       ],
     },
     pullLabel: 'The rule I held it to',
@@ -164,8 +180,8 @@ export const smarterNav = {
     // The second half of the same idea. It was §04 until 2026-12-30; a split
     // you cannot see is not a split, so the demonstration belongs with it.
     stepsLede: [
-      'The split only works if you can see it, so the two say the same words: whatever you click is named again at the top of the panel. Above that name sits the path, the trail of parent names. Folding stays out of it and ',
-      { em: 'never moves your selection' },
+      'The split only works if you can see it, so the two say the same words: whatever you click is named again at the top of the panel. Above that name sits the path, the list of parents it sits under. Folding a row ',
+      { em: 'never changes your selection' },
       '.',
     ],
     steps: [
@@ -185,7 +201,7 @@ export const smarterNav = {
     title: 'One row, six states, nine rules',
     lede: [
       'The old card had rows of four different widths, so you had to guess what was clickable. Every row is now identical: same height, same hover, same hit area at every depth.',
-      'Hierarchy comes from where a row sits. Fill does not carry it.',
+      'A row’s level shows in where it sits, not in how it is filled.',
     ],
     // A redline list, not a bar chart. These are specification values, not
     // magnitudes worth comparing against each other.
@@ -261,9 +277,9 @@ export const smarterNav = {
       ],
       same: 'The same whichever subject you pick. All three describe the whole instrument.',
       note: [
-        'One column changes as you move down, and three do not. On those three the navigator has nothing left to control, so the scoping is a reading of the model and ',
-        { em: 'not a matter of taste' },
-        '.',
+        'One column changes as you move down, and three do not. Taking the navigator off those three tabs was ',
+        { em: 'not a preference' },
+        '. There is nothing on them for it to change.',
       ],
     },
     moves: [
@@ -277,7 +293,7 @@ export const smarterNav = {
         t: 'A dropdown, and why it lost',
         sub: 'It hid the structure',
         label: 'What I tried first',
-        body: 'My first answer was a dropdown that jumped you to a section. Review killed it on one objection: a control that explains the structure cannot also be the thing hiding it.',
+        body: 'My first answer was a dropdown that jumped you to a section. Review killed it on one objection: a control that is there to explain the structure should not be the thing hiding it.',
       },
     ],
     img: 'scope-dropdown',
@@ -288,7 +304,7 @@ export const smarterNav = {
     keys: [
       'One control in place of the column, reading the full path: “AQ-Module 300 / PMS7003”.',
       'The tree is intact inside it: same rows, same order, same subtitles.',
-      ['Open, it covers the values it exists to scope. That is the dropdown’s objection again, and here I accepted it: the cover lasts ', { em: 'only while you choose' }, '.'],
+      ['Open, it covers the specifications you opened it to change. That is the objection to the dropdown again, and here I accepted it: it only covers them while you choose.'],
     ],
   },
 
@@ -306,7 +322,7 @@ export const smarterNav = {
         alt: 'The station overview state: a Station Components card listing both modules and their sensors, with the scope control reading “Station overview”.',
         cap: 'Where you land, and the one state with no path above it.',
         keys: [
-          'The scope control reads “Station overview”, so the top of the tree names itself like every other level.',
+          'The scope control reads “Station overview”, so the top level has a name like every other level.',
           'The panel answers with the station’s own parts. No empty state.',
           '“View module specs” selects that module in the navigator, so the two stay in step whichever you use.',
         ],
@@ -346,7 +362,7 @@ export const smarterNav = {
       { icon: 'eye', t: 'Visibility of status', note: 'Nielsen 1', d: 'The panel header repeats the exact name you clicked, where you were already looking.' },
       { icon: 'question', t: 'Recognition over recall', note: 'Nielsen 6', d: '“OX-B431” means nothing on its own. The “O₃ · NO₂” underneath it is what a researcher is scanning for.' },
       { icon: 'compare', t: 'Never colour alone', note: 'WCAG 1.4.1', d: 'Selection is a bar and a weight change as well as a tint. Levels are icon shapes.' },
-      { icon: 'keyboard', t: 'Selecting is not folding', note: 'WAI-ARIA', d: 'Folding is housekeeping. It never changes what the panel is showing.' },
+      { icon: 'keyboard', t: 'Selecting is not folding', note: 'WAI-ARIA', d: 'Folding a row hides and shows the rows under it. It never changes what the panel is showing.' },
     ],
   },
 
