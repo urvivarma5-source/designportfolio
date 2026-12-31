@@ -404,7 +404,16 @@ export const Results = ({ items, of }) => (
         <p className="sm-result__d">
           <Rich value={r.d} />
         </p>
-        {r.quote && <p className="sm-result__quote">{r.quote}</p>}
+        {r.quote && (
+          <p className="sm-result__quote">
+            {r.quote}
+            {/* Only the quotes Urvi's source doc attributes carry a code.
+                The other two are unattributed in the record and stay that
+                way; inventing a participant number would be inventing a
+                participant. */}
+            {r.who && <cite className="sm-result__who">{r.who}</cite>}
+          </p>
+        )}
       </li>
     ))}
   </ol>

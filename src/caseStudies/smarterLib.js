@@ -111,6 +111,8 @@ export const smarterLib = {
       { icon: 'compare', t: 'Compare', note: 'Four at a time', d: 'Put the shortlist side by side on the specifications that decide.' },
       { icon: 'problem', t: 'Contribute', note: 'Corrections too', d: 'Add a sensor the catalogue is missing, or fix a field it has wrong.' },
     ],
+    pullLabel: 'The reframe that drove everything',
+    pull: 'They are not browsing instruments. They are building trust in data.',
   },
 
   // -------------------------------------------------------------------------
@@ -158,8 +160,18 @@ export const smarterLib = {
     tocIcon: 'hierarchy',
     title: 'Five domains, three surfaces, one vocabulary',
     lede: [
-      'Each sensor holds dozens of attributes. Left flat, that is a wall of text nobody reads to the end. I sorted every attribute into five domains, and made the same five run every surface that shows them.',
+      'The interviews showed researchers evaluate an instrument in a fixed order: trust it, then what it measures, then whether they can deploy it, then what other people found, then whether they could replicate the study. I ordered the page to that sequence and not to the order the data sits in the database.',
+      'Each sensor also holds dozens of attributes. Left flat, that is a wall of text nobody reads to the end. I sorted every attribute into five domains, and made the same five run every surface that shows them.',
     ],
+    steps: [
+      { t: 'Can I trust it?', d: 'Validation status, quality grade, manufacturer, links to the literature. First, because people decided go or no-go on validation before reading anything else. Where it was buried, they left.' },
+      { t: 'Does it measure what I need?', d: 'Measurands, units, detection limits, sampling rate against lag time, and whether a value is read or calculated. This is also where browse-by-measurement enters.' },
+      { t: 'Can I actually deploy it?', d: 'Power, battery duration, mounting method, indoor or outdoor, participant burden.' },
+      { t: 'What have others learned?', d: 'Deployment notes and calibration experience, contributed without leaving the record. This section had no precedent in the old interface and none in the data schema.' },
+      { t: 'Can I replicate this study?', d: 'Transport, protocol, encryption, output format, timestamp source, API access. Missing everywhere before. Replication attempts failed not because the data was wrong but because how it moved was never written down.' },
+    ],
+    pullLabel: 'The question that reordered the page',
+    pull: 'Why is quality grade buried four sections down when it is the first filter researchers apply?',
     // Checked cell by cell against the shipped screens on 2026-12-29, because
     // a matrix asserts fifteen facts and a tidy one is easy to draw and wrong:
     //   Detail page    02 Sensor Detail Page.png        six tabs, Community last
@@ -211,6 +223,8 @@ export const smarterLib = {
       { t: 'It remembers where you were', d: ['Sort, query and every filter live in the URL. Scroll position and loaded cards come back with you from a detail page, so opening one sensor does not cost you ', { em: 'the shortlist you just built' }, '.'] },
       { t: 'Nothing reloads', d: 'Clicking a filter used to blink, which read as a reload every time you changed your mind. It now morphs in place against a keyed diff.' },
     ],
+    pullLabel: 'Why browse is organised by what a sensor measures',
+    pull: '\u201CI\u2019d look for the parameters, relative humidity, PM, CO\u2082. What property I want to study is more important.\u201D P9, field specialist',
     shots: [
       { img: 'browse', alt: 'The sensor library: a left sidebar of collapsible browse-by categories, a search field, and a column of sensor cards, each with a photograph, its manufacturer, property tags, dimensions, weight, mobility and a Compare button.', cap: 'Properties, environment, transmission, storage and power sit on the card, so the list can be scanned without opening anything.' },
       { img: 'filter', alt: 'The filter drawer: grouped filter options, each with a count of matching sensors.', cap: 'Counts on every option. The ones with nothing behind them are not drawn.' },
@@ -312,11 +326,15 @@ export const smarterLib = {
         t: 'Vet it in detail',
         done: 6,
         d: 'Maintenance, quality grade, indoor suitability. People looked for \u201Cindoor\u201D in the tabs. It was in the header.',
+        quote: '\u201CI\u2019m not quite sure what reference range means. Is it for operation, or for what\u2019s healthy or not?\u201D',
+        who: 'P7, researcher',
       },
       {
         t: 'Compare three sensors',
         done: 6,
         d: 'Side by side. They asked for sensor images and clickable links in that view.',
+        quote: '\u201CA cart off to the side showing what I\u2019ve selected, that would be useful.\u201D',
+        who: 'P5',
       },
       {
         t: 'Contribute missing data',
@@ -330,6 +348,7 @@ export const smarterLib = {
       'Every participant praised the visual design without being asked about it.',
       'Filtering was intuitive enough that nobody needed it explained.',
       'Side-by-side comparison worked, which was the riskiest thing in the build.',
+      '\u201CIt looks really clear. It doesn\u2019t feel overwhelming, even though I\u2019m not super familiar with this space.\u201D P2, PhD student, on the mid-fi prototype.',
     ],
   },
 
@@ -345,6 +364,8 @@ export const smarterLib = {
         '.',
       ],
     ],
+    pullLabel: 'What the panel said about the old route',
+    pull: '\u201CI\u2019ve had 100% of people not see that button.\u201D P8, principal investigator',
     swap: [
       {
         label: 'Tested, Nov 2025',

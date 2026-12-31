@@ -14,7 +14,7 @@ import { smarterLib } from './smarterLib'
 import { shots } from './smarterLibArt'
 import {
   Ask, Bullets, Cards, Hero, Matrix, Metas, NCards, Probs, Pull, Results,
-  Roster, Section, Specs, Stats, Swap, Trace,
+  Roster, Section, Specs, Stats, Steps, Swap, Trace,
 } from './smarterParts'
 import SmarterToc, { secId, tocItem as tocOf } from './SmarterToc'
 
@@ -48,6 +48,7 @@ export default function SmarterLib({ mark }) {
       <section className="sm-sec" id={secId(challenge)}>
         <Section {...challenge} />
         <Probs items={challenge.jobs} />
+        <Pull label={challenge.pullLabel}>{challenge.pull}</Pull>
       </section>
 
       {/* The research was the team's; the requirements were mine. `Trace`
@@ -62,6 +63,8 @@ export default function SmarterLib({ mark }) {
 
       <section className="sm-sec" id={secId(ia)}>
         <Section {...ia} />
+        <Steps items={ia.steps} />
+        <Pull label={ia.pullLabel}>{ia.pull}</Pull>
         <Matrix
           cols={ia.matrixCols}
           sharedLabel={ia.matrixLabel}
@@ -84,6 +87,7 @@ export default function SmarterLib({ mark }) {
       <section className="sm-sec" id={secId(browse)}>
         <Section {...browse} />
         <NCards items={browse.decisions} />
+        <Pull label={browse.pullLabel}>{browse.pull}</Pull>
         <div className="sm-pair">
           {browse.shots.map((s) => (
             <Fig key={s.img} name={s.img} alt={s.alt} cap={s.cap} />
@@ -127,6 +131,7 @@ export default function SmarterLib({ mark }) {
           picture on the page that postdates the testing. */}
       <section className="sm-sec" id={secId(redesign)}>
         <Section {...redesign} />
+        <Pull label={redesign.pullLabel}>{redesign.pull}</Pull>
         <Swap items={redesign.swap} />
         <NCards items={redesign.changes} />
         <Fig name={redesign.img} alt={redesign.alt} cap={redesign.cap} />

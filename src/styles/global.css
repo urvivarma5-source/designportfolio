@@ -6528,6 +6528,18 @@ body:has(.project) {
   color: var(--sm-blue);
 }
 
+.sm-result__who {
+  display: block;
+  margin-top: calc(8px * var(--sm-k));
+  font-family: var(--sm-small);
+  font-size: max(12px, calc(13px * var(--sm-k)));
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sm-grey);
+}
+
 .sm-result__quote {
   margin: calc(10px * var(--sm-k)) 0 0;
   padding-left: calc(16px * var(--sm-k));
