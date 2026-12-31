@@ -33,9 +33,14 @@
 // so were the row spec and the interaction table; each pair is now one
 // section. See DESIGN.md §11 for what came out.
 //
-// NOTHING IS INVENTED. No outcome figures, because none exist: this shipped as
-// a spec and a prototype and has not been tested with users. `stats` counts
-// the work, not its effect, and the work card carries no `metrics` key.
+// NOTHING IS INVENTED. No outcome figures, because none exist YET. Urvi,
+// 2026-12-30, correcting this file: the navigator is built into the pilot of
+// the product, feedback sessions were run inside the team as the design came
+// together, and summative testing follows in February 2027. So the page may
+// say it was tested with the team and that it is in the pilot. It may NOT
+// claim a result, and it must NOT say it has never met a researcher, which
+// is what §08 said until that correction. `stats` counts the work, not its
+// effect, and the work card carries no `metrics` key.
 //
 // `metas` is filled from Urvi's own account (2026-09-25): lead product
 // designer, plus some of the PM work on the SMARTER product side, and a team
@@ -351,7 +356,7 @@ export const smarterNav = {
     tocIcon: 'waiting',
     title: 'What I would want to know next',
     lede: [
-      'This left my hands as a specification and two clickable prototypes. It has not met a real researcher yet, and none of the three below is mine to settle alone.',
+      'The navigator is built into the pilot of the product. I ran feedback sessions with the team as the design came together, and summative testing follows in February 2027. Three questions are still open, and none of them is mine to settle alone.',
     ],
     items: [
       'Whether calibration and maintenance vary from sensor to sensor. If they do, those fields belong in Technical Specifications, where the navigator can reach them. I put it to the people who run the stations, and it was still open when I left.',
