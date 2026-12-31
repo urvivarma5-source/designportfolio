@@ -1144,8 +1144,16 @@ without `1px solid rgba(9, 17, 51, 0.1)` they dissolve into the page.
 
 ### 4.13 SMARTER case studies: `.sm`
 
-**One block, three pages.** `SmarterNavPage.jsx`, `SmarterLibPage.jsx` and
-`SmarterEhiePage.jsx`.
+**One block, four pages.** `SmarterNavPage.jsx`, `SmarterLibPage.jsx`,
+`SmarterEhiePage.jsx` and `CampusPage.jsx`.
+
+The prefix is now **a page short of its name**. `.sm` and `smarterParts.jsx`
+are the shared case-study kit, not a SMARTER-only one: the campus study
+([§11g](#11g-the-campus-case-study)) is built from them and adds four pieces
+of its own in `campusParts.jsx`, prefixed `c-`. Renaming the prefix would
+touch roughly 400 CSS rules and four page components to buy nothing a comment
+cannot say, so it stays. **Before you change an `sm-` rule, check all four
+pages**, not three.
 
 **This block follows TCTD ([§4.9](#49-case-study--cs)), not the Guide.** Urvi
 asked (2026-09-20) for the SMARTER pages to match "Filling Cabinets to
@@ -3127,6 +3135,7 @@ escapes.
 Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
+| _pending_ | **The campus study is built, from Urvi's own Figma export.** Urvi, 2026-12-30: "this is the case study for Navigating Campus Spaces / make it exactly like this and push it to the website". `Space Exploration.pdf` is one frame **1805 x 25993pt**, and `pdftotext` returns "N avigating ca m pus" because Figma writes letter-spaced runs as separate glyph positions, so it was read visually in sixteen bands. Eleven sections in the document's own order, content and order reproduced, **look not**: the export has its own faces and colours and this site has four faces and one palette. Built on `.sm`, which makes the prefix a page short of its name, with four new `c-` pieces in `campusParts.jsx`. **`Bars` is the one place on the site that draws a bar**, because the survey's percentages really are magnitudes out of a stated denominator, and it scales against that denominator rather than against the set's largest value. **Three screenshots were captures of a live student record** carrying a name, a UID and a residency classification; `tools/redact_png.mjs` paints those fields out of the pixels before the webp is made, destructively, and the two captions say so. Figures are transcribed: 64.2% and 66% keep their decimals, and the snack pie's unlabelled fourth slice is given no number. The export lists "user testing" among its methods and holds no testing section, so the page lists the methods it can show and the word is left out until results exist. Four plain source typos corrected silently; persona bios changed only far enough to drop pronouns (new §11g, new §14c, §4.13, `src/caseStudies/campus.js`, `CampusPage.jsx`, `campusParts.jsx`, `campusArt.js`, `index.js`, `src/projects.js`, `tools/redact_png.mjs`, `src/assets/campus/`, global.css) |
 | _pending_ | **Three things from the source doc go into the library study.** Urvi, 2026-12-30: "add all three." (1) The reframe closes §01: "They are not browsing instruments. They are building trust in data." (2) §03 gains the decision sequence as `Steps`, the five questions researchers evaluate in order, placed BEFORE the matrix, because the sequence orders the page while the matrix sorts the attributes, and without it the matrix is a grid with no argument behind it. It closes on the design question that caused the reorder: "Why is quality grade buried four sections down when it is the first filter researchers apply?" (3) Five attributed participant quotes: P9 in §04, P7 and P5 on the §08 tasks they belong to, P2 in §08's strengths and labelled as the mid-fi round so it cannot be read as a panel score, P8 in §09. `Results` gains an optional `who`, rendered as a `<cite>`; the two quotes the record leaves unattributed stay that way |
 | _pending_ | **The library study is reconciled against Urvi's own source document.** Urvi supplied `smarter.pdf` on 2026-12-30: "if there is any issues, this doc is truth." Four corrections. The team is six (two experts, a PM, two developers, Urvi), not seven. Methods gain affinity mapping. The top `stats` row drops "6 experts on the test panel", "4 rounds of testing" and "90 sensors" for the three programme figures the page never carried, 95% task completion, 4.4 / 5 satisfaction and 15+ usability sessions, beside the 90.4 SUS. §02's trace gains the 24 functional requirements, which is the number the section is about and never gave. Urvi confirmed that the 15+ session programme and the six-expert SUS round are separate and their figures must not be merged, so §08 is untouched |
 | _pending_ | **The navigator's fourth stat reports status, and §08 drops the past tense.** Both followed from the pilot correction. "2 · Clickable prototypes" undersold a thing that is in the product's pilot, so it is now "Built · Into the product's pilot". A word where the other three studies carry a number is fine: the stat value is one line at `33px * var(--sm-k)` and the library's own "90.4" is the same four glyphs, so all four cards still sit at one height. No count of feedback sessions, because Urvi gave none and it is not ours to invent. §08's "it was still open when I left" is now "it is still open", since summative testing in February 2027 is Urvi's to run |
@@ -3891,6 +3900,96 @@ guide's side-by-side layout is described in the copy instead.
   filled export. Saying so is better than cropping around it.
 
 ---
+
+## 11g. The campus case study
+
+One page, `navigating-campus-spaces`. Built from `.sm`
+([§4.13](#413-smarter-case-studies-sm)) rather than from `.cs` or `.g`, plus
+four pieces of its own in `campusParts.jsx` under a `c-` prefix.
+
+### It is an extraction, like §11b's four and unlike §11e's three
+
+The whole of it comes out of one file: Urvi's Figma export
+`Space Exploration.pdf`, a single frame **1805 x 25993pt**. So §11b's fidelity
+rule applies to the content and the order, and **not** to the look. The export
+is set in its own faces at its own colours; this site has four faces
+([§2.2](#22-type)) and one palette ([§2.1](#21-colour)), and a fifth face is a
+hard rule, not a preference. The page reproduces what the document says, in
+this site's voice and type.
+
+`pdftotext` is useless on it. Figma writes letter-spaced runs as separate
+glyph positions, so the export comes out as "N avigating ca m pus". It was
+read visually instead, rendered at 72dpi and sliced into sixteen 1700px
+bands.
+
+### The eleven sections are the document's own order
+
+Problem, method, interviews, personas, survey, physical model, visioning, then
+the four concept sections. §08 to §11 only read as answers because §01 to §07
+put the questions. Reordering them breaks that, the same way §09 of the sensor
+library only reads as a redesign directly under §08.
+
+### Whose work it was
+
+Urvi was **Lead Researcher and Writer** on a team of six (two researchers, two
+designers, two generalists). The interviews, the survey and the synthesis are
+the first person. The wireframed concepts in §08 to §11 are the team's, so
+they are "we". `process.steps` in `campus.js` is where the page says which is
+which; do not collapse the two into one voice when editing.
+
+### The four pieces that are not in the kit
+
+Each exists because reusing something close would have misstated the data.
+The note at the top of `campusParts.jsx` repeats this per component.
+
+| Piece | Why not something existing |
+| --- | --- |
+| `Bars` | The survey's percentages are magnitudes out of a known denominator, so a bar is honest here. It is **not** honest in the sensor library, which is why that page uses `Specs` instead; see the note on `Specs` in `smarterParts.jsx` |
+| `Lists` | "What makes a good space" against "what makes a bad space" is two lists. `Cards` would have turned each into a paragraph |
+| `Insights` | A finding plus an attributed line from the transcript. `Probs` has no place for the quote; `Results` has one but drags a completion count in with it |
+| `Personas` | Two long profiles with two sub-lists each. Nothing in the kit holds that shape |
+
+`Bars` takes `of` to switch from a percentage to a count out of a stated
+denominator. **It scales against the denominator, never against the largest
+value in the set.** Scaling to the largest makes every chart's top bar full
+width, which reads as "the most" and says nothing about how much.
+
+`.c-insights` is subgrid, for the reason `.sm-probs` is (see the
+"SMARTER problem cards line up" row in [§11](#11-changelog)): `margin-top:
+auto` bottom-aligns the quote and leaves its TOP edge ragged across the row,
+which fixes the wrong half. Only shared row tracks align both edges.
+
+### Figures that are transcribed, not improved
+
+64.2% and 66% keep their decimals because the export has them. The snack pie
+labels three slices (41, 37, 11) beside a 4% unspecified and leaves a fourth
+unlabelled; **the fourth is given no number**, because reading one off a pie
+would be inventing it.
+
+Four plain slips in the source are corrected silently: "UNDEGRAD", "Nospace",
+"nagivage", "team team". Nothing else in the wording is changed. The persona
+bios are rewritten only far enough to drop pronouns, per the repo's pronoun
+rule; no fact in them moves.
+
+### What the page does not claim
+
+The export's overview lists "user testing" among the methods and the document
+holds no testing section, so the page's `metas` list the methods it can show:
+interviews, survey, affinity mapping, physical modelling, concept wireframes.
+**If testing results exist, §05 or a new section is where they go.** Do not
+add the word back without them.
+
+### The artwork
+
+Fourteen webp files in `src/assets/campus/`, each a region of the one PDF,
+rendered at 144dpi with `pdftoppm -x -y -W -H` and converted with `cwebp`.
+The crop coordinates are in page points at 72dpi and are doubled by the
+script, which is in the scratchpad rather than the repo; re-cutting one means
+re-running that crop at the same page coordinates. **Eyeballing a new region
+desynchronises the artwork from the captions**, which name what is in each
+panel left to right.
+
+Two of the fourteen are redacted. See [§14c](#14c-the-testudo-redaction).
 
 ## 12. The landing-page directions that were not used
 
@@ -4958,6 +5057,35 @@ thing on the screen, at the scale the panel would show it. The preview is in
 decision about which studies get it.
 
 ---
+
+## 14c. The Testudo redaction
+
+Three of the screenshots in `Space Exploration.pdf` are captures of a **live
+student record** in UMD's Testudo registration portal. They showed a student's
+name in two places, their UID, and their residency classification for tuition
+purposes. That is a third party's personal data and a student identification
+number, and a public portfolio is not a place for either.
+
+`tools/redact_png.mjs` paints opaque rectangles over those fields in the
+rendered PNG **before** the webp is made:
+
+```
+node tools/redact_png.mjs in.png out.png x,y,w,h,RRGGBB ...
+```
+
+Eight rectangles in all: four on `testudo-asis` and eight on `testudo-tobe`,
+which shows the record twice. Mid-grey `#9a9a9a`, so the redaction reads as
+deliberate rather than as a rendering fault.
+
+**The redaction is destructive on purpose.** It rewrites the pixels, so the
+published asset cannot be un-blurred, and a CSS overlay or a blur filter would
+not have that property. `campusArt.js` imports the redacted renders, and its
+header says so.
+
+**If either image is ever re-cut from the PDF, run the redactor again.** A
+fresh crop of the source is unredacted. The two captions in `campus.js` state
+that the fields are painted out, so a re-cut that skipped this step would also
+make the page's own captions false.
 
 ## 14. The debug panel (local only)
 

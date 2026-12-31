@@ -14,6 +14,8 @@ import SmarterLib from './SmarterLibPage'
 import { smarterLib } from './smarterLib'
 import SmarterEhie from './SmarterEhiePage'
 import { smarterEhie } from './smarterEhie'
+import Campus from './CampusPage'
+import { campus } from './campus'
 
 export const caseStudies = {
   [tctd.slug]: Tctd,
@@ -23,6 +25,7 @@ export const caseStudies = {
   [smarterNav.slug]: SmarterNav,
   [smarterLib.slug]: SmarterLib,
   [smarterEhie.slug]: SmarterEhie,
+  [campus.slug]: Campus,
 }
 
 export const getCaseStudy = (slug) => caseStudies[slug]

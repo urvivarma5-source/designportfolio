@@ -165,7 +165,7 @@ export const categories = [
         slug: 'navigating-campus-spaces',
         title: 'Navigating Campus Spaces',
         desc: 'Understanding the iSchool student experience.',
-        tags: ['Wayfinding', 'Field research'], // PLACEHOLDER
+        tags: ['Mixed methods', 'Wayfinding'],
       },
       {
         // title is a placeholder, rename freely

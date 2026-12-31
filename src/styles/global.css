@@ -6824,6 +6824,353 @@ body:has(.project) {
   }
 }
 
+/* ---------- the campus study's own four pieces ----------------------------
+   Everything else on that page is the `sm-` kit above. These four exist
+   because reusing something close would have misstated the data; the note at
+   the top of campusParts.jsx says which, and why, for each one.
+   See DESIGN.md §11g. */
+
+/* A row of labelled bars. The bar is a magnitude out of a stated
+   denominator, which is the only condition under which this page draws one:
+   see the note on `Specs` for the case where it is not. */
+.c-bars {
+  margin-top: var(--sm-block);
+}
+
+.c-bars__list {
+  list-style: none;
+  margin: calc(10px * var(--sm-k)) 0 0;
+  padding: 0;
+  display: grid;
+  gap: calc(9px * var(--sm-k));
+}
+
+.c-bars__row {
+  display: grid;
+  grid-template-columns: calc(190px * var(--sm-k)) 1fr calc(86px * var(--sm-k));
+  align-items: center;
+  gap: calc(14px * var(--sm-k));
+}
+
+.c-bars__k {
+  font-size: max(12px, calc(16px * var(--sm-k)));
+  line-height: 1.3;
+  color: var(--sm-dark);
+}
+
+.c-bars__track {
+  height: calc(14px * var(--sm-k));
+  min-height: 11px;
+  border-radius: 999px;
+  background: var(--sm-band);
+  overflow: hidden;
+}
+
+.c-bars__fill {
+  display: block;
+  width: var(--pct);
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sm-teal);
+}
+
+.c-bars__v {
+  font-family: var(--sm-display);
+  letter-spacing: normal;
+  font-size: max(12px, calc(17px * var(--sm-k)));
+  font-weight: var(--display-wght);
+  font-variant-numeric: tabular-nums;
+  color: var(--sm-head);
+  text-align: right;
+}
+
+.c-bars__note {
+  margin: calc(8px * var(--sm-k)) 0 0;
+  font-size: max(12px, calc(15px * var(--sm-k)));
+  color: var(--sm-grey);
+}
+
+/* Two or more titled lists side by side. */
+.c-lists {
+  margin-top: var(--sm-block);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(30px * var(--sm-k));
+  align-items: start;
+}
+
+.c-list .sm-bullets {
+  margin-top: calc(8px * var(--sm-k));
+}
+
+/* A finding, and the line from the transcript that carries it.
+   Subgrid, for the same reason `.sm-probs` is: `margin-top: auto` would
+   bottom-align the quote and leave its top edge ragged across the row, and
+   only shared row tracks align both edges. See DESIGN.md §11g. */
+.c-insights {
+  list-style: none;
+  margin: var(--sm-block) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(22px * var(--sm-k));
+  row-gap: calc(22px * var(--sm-k));
+}
+
+.c-insight {
+  position: relative;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  align-content: start;
+  gap: calc(10px * var(--sm-k));
+  padding: var(--sm-pad);
+}
+
+.c-insight__icon {
+  width: calc(34px * var(--sm-k));
+  height: calc(34px * var(--sm-k));
+  color: var(--sm-teal);
+}
+
+.c-insight__t {
+  margin: 0;
+  font-family: var(--sm-display);
+  letter-spacing: normal;
+  font-size: max(12px, calc(21px * var(--sm-k)));
+  font-weight: var(--display-wght);
+  font-style: italic;
+  line-height: 1.22;
+  color: var(--sm-head);
+}
+
+.c-insight__d {
+  margin: 0;
+  font-size: max(12px, calc(16px * var(--sm-k)));
+  line-height: 1.45;
+  color: var(--sm-dark);
+}
+
+.c-insight__q {
+  margin: 0;
+  padding: calc(14px * var(--sm-k)) calc(16px * var(--sm-k));
+  border-radius: var(--sm-radius);
+  background: var(--sm-band);
+  display: grid;
+  gap: calc(6px * var(--sm-k));
+  align-content: start;
+}
+
+.c-insight__q p {
+  margin: 0;
+  font-size: max(12px, calc(15px * var(--sm-k)));
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--sm-blue);
+}
+
+.c-insight__q cite {
+  font-family: var(--sm-small);
+  font-style: normal;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sm-orange);
+}
+
+/* The two personas. */
+.c-personas {
+  margin-top: var(--sm-block);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(22px * var(--sm-k));
+  align-items: start;
+}
+
+.c-persona {
+  padding: var(--sm-pad);
+  border: 1px solid var(--sm-line);
+  border-radius: var(--sm-radius);
+  background: var(--sm-sheet);
+}
+
+.c-persona__name {
+  margin: calc(4px * var(--sm-k)) 0 0;
+  font-family: var(--sm-display);
+  letter-spacing: normal;
+  font-size: max(12px, calc(34px * var(--sm-k)));
+  font-weight: var(--display-wght);
+  line-height: 1.05;
+  color: var(--sm-head);
+}
+
+.c-persona__role {
+  margin: calc(3px * var(--sm-k)) 0 0;
+  font-size: max(12px, calc(15px * var(--sm-k)));
+  color: var(--sm-blue);
+}
+
+.c-persona__facts {
+  margin: calc(12px * var(--sm-k)) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8px * var(--sm-k)) calc(10px * var(--sm-k));
+}
+
+.c-persona__facts div {
+  display: flex;
+  gap: calc(6px * var(--sm-k));
+  padding: calc(4px * var(--sm-k)) calc(11px * var(--sm-k));
+  border-radius: 999px;
+  background: var(--sm-band);
+}
+
+.c-persona__facts dt,
+.c-persona__facts dd {
+  margin: 0;
+  font-family: var(--sm-small);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.c-persona__facts dt {
+  color: var(--sm-grey);
+}
+
+.c-persona__facts dd {
+  color: var(--sm-dark);
+  font-weight: 600;
+}
+
+.c-persona__bio {
+  margin: calc(14px * var(--sm-k)) 0 0;
+  font-size: max(12px, calc(16px * var(--sm-k)));
+  line-height: 1.5;
+  color: var(--sm-dark);
+}
+
+/* Inside a persona the two lists are already in a half-width column, so they
+   stack rather than splitting it again. */
+.c-persona .c-lists {
+  margin-top: calc(18px * var(--sm-k));
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(16px * var(--sm-k));
+}
+
+.c-persona__q {
+  margin: calc(18px * var(--sm-k)) 0 0;
+  padding-left: calc(14px * var(--sm-k));
+  border-left: 2px solid var(--sm-orange);
+}
+
+.c-persona__q p {
+  margin: 0;
+  font-size: max(12px, calc(16px * var(--sm-k)));
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--sm-head);
+}
+
+/* §05 is the one section with more data than prose, so its two sub-blocks get
+   their own rhythm: the denominators across the top, then one panel per
+   activity. */
+.c-who {
+  margin-top: var(--sm-block);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(30px * var(--sm-k));
+  align-items: start;
+}
+
+.c-who .c-bars {
+  margin-top: 0;
+}
+
+.c-activities {
+  margin-top: var(--sm-block-lg);
+  display: grid;
+  gap: calc(34px * var(--sm-k));
+}
+
+.c-activity {
+  padding-top: calc(22px * var(--sm-k));
+  border-top: 1px solid var(--sm-band);
+}
+
+.c-activity__t {
+  margin: 0;
+  font-family: var(--sm-display);
+  letter-spacing: normal;
+  font-size: max(12px, calc(26px * var(--sm-k)));
+  font-weight: var(--display-wght);
+  font-style: italic;
+  color: var(--sm-head);
+}
+
+.c-activity .c-bars,
+.c-activity .c-lists {
+  margin-top: calc(18px * var(--sm-k));
+}
+
+.c-activity__pref {
+  margin: calc(16px * var(--sm-k)) 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(10px * var(--sm-k)) calc(30px * var(--sm-k));
+}
+
+.c-activity__pref div {
+  display: grid;
+  gap: calc(3px * var(--sm-k));
+}
+
+.c-activity__pref dt {
+  font-family: var(--sm-small);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sm-orange);
+}
+
+.c-activity__pref dd {
+  margin: 0;
+  font-size: max(12px, calc(16px * var(--sm-k)));
+  line-height: 1.4;
+  color: var(--sm-dark);
+}
+
+/* One column from 900px down. Two half-width columns of prose stop being
+   readable before the page stops being wide, and the persona cards are the
+   first to go: they carry two sub-lists each. */
+@media (max-width: 900px) {
+  .c-insights,
+  .c-personas,
+  .c-who,
+  .c-lists,
+  .c-activity__pref {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .c-insight {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .c-bars__row {
+    grid-template-columns: 1fr auto;
+    gap: calc(4px * var(--sm-k)) calc(10px * var(--sm-k));
+  }
+
+  /* The track goes full width under its own label rather than being squeezed
+     into a strip too short to read a proportion off. */
+  .c-bars__track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
 /* ===========================================================================
    THE MARKS
    The symbol-grid landing page, built to the Figma frame Urvi drew over the
