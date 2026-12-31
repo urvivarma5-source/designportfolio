@@ -81,16 +81,16 @@ export const smarterLib = {
 
   stats: [
     { icon: 'eye', v: '90.4', k: 'System Usability Scale, Grade A' },
-    { icon: 'users', v: '6', k: 'Experts on the test panel' },
-    { icon: 'states', v: '4', k: 'Rounds of testing' },
-    { icon: 'compare', v: '90', k: 'Sensors in the catalogue' },
+    { icon: 'check', v: '95%', k: 'Task completion across testing' },
+    { icon: 'users', v: '4.4', k: 'Satisfaction, out of 5' },
+    { icon: 'consult', v: '15+', k: 'Usability sessions' },
   ],
 
   metas: [
     { icon: 'role', title: 'My Role', v: ['Lead Product Designer,\n', { em: 'plus some of the PM work' }] },
-    { icon: 'context', title: 'Team', v: 'Seven of us: two PIs, a PM,\nthree engineers, and me' },
+    { icon: 'context', title: 'Team', v: 'Six of us: two experts, a PM,\ntwo developers, and me' },
     { icon: 'clock', title: 'Duration', v: '4 months' },
-    { icon: 'gears', title: 'Methods', v: 'Requirements, IA, prototyping, usability testing' },
+    { icon: 'gears', title: 'Methods', v: 'Affinity mapping, IA, prototyping, usability testing' },
   ],
 
   // -------------------------------------------------------------------------
@@ -121,13 +121,14 @@ export const smarterLib = {
     lede: [
       'The team had already interviewed six researchers, one for each role that touches a sensor, against the HITREF framework. That said what people care about. It did not say what to build.',
       [
-        'Making it buildable was my first job. Every requirement traces to something a participant said. A flow per role then showed the team ',
+        'Making it buildable was my first job. Twenty-four functional requirements came out of those six interviews, each tracing to something a participant said. A flow per role then showed the team ',
         { em: 'where the library sits in someone\u2019s week' },
         ', which is what they argued about for the next three weeks.',
       ],
     ],
     trace: [
       { n: '6', t: 'interviews', who: 'The team, Feb 2025' },
+      { n: '24', t: 'requirements', who: 'Mine' },
       { n: '8', t: 'role flows', who: 'Mine' },
       { n: '4', t: 'decision factors', who: 'Mine' },
     ],
