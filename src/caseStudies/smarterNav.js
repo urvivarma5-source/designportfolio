@@ -79,7 +79,7 @@ export const smarterNav = {
     { icon: 'states', v: '3', k: 'Levels of hierarchy' },
     { icon: 'problem', v: '7', k: 'Problems in the first pass' },
     { icon: 'keyboard', v: '9', k: 'Interaction rules specified' },
-    { icon: 'shipped', v: '2', k: 'Clickable prototypes' },
+    { icon: 'shipped', v: 'Built', k: 'Into the product’s pilot' },
   ],
 
   metas: [
@@ -375,7 +375,7 @@ export const smarterNav = {
       'The navigator is built into the pilot of the product. I ran feedback sessions with the team as the design came together, and summative testing follows in February 2027. Three questions are still open, and none of them is mine to settle alone.',
     ],
     items: [
-      'Whether calibration and maintenance vary from sensor to sensor. If they do, those fields belong in Technical Specifications, where the navigator can reach them. I put it to the people who run the stations, and it was still open when I left.',
+      'Whether calibration and maintenance vary from sensor to sensor. If they do, those fields belong in Technical Specifications, where the navigator can reach them. I put it to the people who run the stations and it is still open.',
       'What happens below 1024 px in practice. The dropdown fallback is written down, never drawn or built.',
       'Whether three levels holds up for a single instrument with sensors built in, where there is no station and no separate modules.',
     ],
