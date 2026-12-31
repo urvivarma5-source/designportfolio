@@ -129,6 +129,28 @@ export const smarterNav = {
       ],
       'So I gave them different jobs. The Station Navigator picks the subject: the station, a module or a sensor. The tabs pick the aspect: specifications, deployment, data, network. Selection stopped imitating the tab pill and became a tint, a bar and a weight change.',
     ],
+    // The model the whole redesign rests on, drawn rather than argued. The
+    // lede above states the split; this shows why it is a split and not a
+    // preference. Rendered by <Axes> in smarterDiagrams.jsx.
+    axes: {
+      label: 'The model underneath',
+      tabs: {
+        who: 'The tabs',
+        opts: ['Technical Specifications', 'Deployment', 'Data', 'Network'],
+        q: ['pick the ', { em: 'aspect' }, ', which facts you want'],
+      },
+      nav: {
+        who: 'The Station Navigator',
+        stepped: true,
+        opts: ['EnviroStation Pro 5000', 'AQ-Module 300', 'PMS7003'],
+        q: ['picks the ', { em: 'subject' }, ', whose facts they are'],
+      },
+      out: [
+        'A view is one from each. ',
+        { em: 'PMS7003, Technical Specifications' },
+        ' takes both, and neither control can name it alone. They stopped competing because they were never answering the same question.',
+      ],
+    },
     pullLabel: 'The rule I held it to',
     pull: '“Selection is a bar and a weight change as well as a tint, and levels are carried by icon shape. Both survive greyscale, so neither depends on anyone seeing colour.”',
     img: 'after',
@@ -221,6 +243,24 @@ export const smarterNav = {
       'Technical Specifications change from one sensor to the next. Deployment, Data and Network describe the whole instrument and stay put whichever sensor you pick.',
       'So on three of the four tabs the navigator has nothing to control, and it gets out of the way.',
     ],
+    // The same model filled in, and the scoping decision falls out of it: the
+    // three constant columns are one cell each, so the table says structurally
+    // what the lede says in words. Rendered by <Matrix>.
+    matrix: {
+      label: 'Which tab the subject actually changes',
+      cols: ['Technical Specifications', 'Deployment', 'Data', 'Network'],
+      rows: [
+        { r: 'EnviroStation Pro 5000', v: 'Housing, power draw, and the two modules it holds' },
+        { r: 'AQ-Module 300', v: 'Air quality, duty cycle, and the two sensors it holds' },
+        { r: 'PMS7003', v: 'PM2.5 and PM10, range, accuracy, maker' },
+      ],
+      same: 'The same whichever subject you pick. All three describe the whole instrument.',
+      note: [
+        'One column changes as you move down, and three do not. On those three the navigator has nothing left to control, so the scoping is a reading of the model and ',
+        { em: 'not a matter of taste' },
+        '.',
+      ],
+    },
     moves: [
       {
         t: 'Scope it to the tab that needs it',

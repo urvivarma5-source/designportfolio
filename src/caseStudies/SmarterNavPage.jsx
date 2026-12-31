@@ -29,6 +29,7 @@ import {
   Bullets, Chips, Cards, Fig, Hero, Keymap, Metas, NCards, Probs,
   Pull, Section, Specs, Stats, Steps,
 } from './smarterParts'
+import { Axes, Matrix } from './smarterDiagrams'
 import Rich from '../lib/rich'
 import SmarterToc, { secId, tocItem as tocOf } from './SmarterToc'
 
@@ -78,6 +79,7 @@ export default function SmarterNav({ mark }) {
       {/* The split, then the proof you can see it. Two figures. */}
       <section className="sm-sec" id={secId(rule)}>
         <Section {...rule} />
+        <Axes {...rule.axes} />
         <Pull label={rule.pullLabel}>{rule.pull}</Pull>
         <Fig src={shots[rule.img]} alt={rule.alt} cap={rule.cap} narrow />
         <Lede value={rule.stepsLede} />
@@ -97,6 +99,7 @@ export default function SmarterNav({ mark }) {
 
       <section className="sm-sec" id={secId(scope)}>
         <Section {...scope} />
+        <Matrix {...scope.matrix} />
         <Cards items={scope.moves} />
         <Fig src={shots[scope.img]} alt={scope.alt} cap={scope.cap} keys={scope.keys} />
       </section>

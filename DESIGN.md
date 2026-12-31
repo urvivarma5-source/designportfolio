@@ -1175,6 +1175,41 @@ content wearing one costume:
 | lib §08, four task results | `Results` | Three at 100% and one at 0% is the finding. A row of bars says it before the sentences do |
 | lib §05, four selection rules | `NCards` | Rules with reasons, which is what the numbered card already was |
 
+**The exception, and it is narrow: a table is right when the GRID is the
+finding.** The navigator page gained a two-dimensional one on 2026-12-30 and
+it does not break the rule above, because the rule is about two-column tables,
+which are a list of pairs drawn as a grid for no reason. `Matrix` is a grid
+because the argument is a grid: subject down the side, aspect across the top,
+and the claim is about which cells vary. Drawn any other way it stops being an
+argument. The test before you add one: if transposing the table or reading it
+as a list loses nothing, it is not this case.
+
+**Two conceptual diagrams, on the navigator page only.** Urvi, 2026-12-30:
+"make some conceptual diagrams that show how the actual navigation works, so
+it's value can be seen at one time, the point of the work is to show the
+thinking behind the work." Every other figure on that page is a photograph of
+the built thing, and the model underneath them was argued in prose and never
+drawn. `src/caseStudies/smarterDiagrams.jsx` holds both:
+
+| | where | what it shows |
+| --- | --- | --- |
+| `Axes` | §03, between the claim and the evidence | The two controls as orthogonal axes. Tabs pick the aspect, the navigator picks the subject, a view is the pair. It makes "they stopped competing" a fact about the model rather than a preference |
+| `Matrix` | §05, before the scope cards | The same model filled in. One column varies down the rows and three hold still, so the scoping decision is visibly a reading of the structure |
+
+Three things about them are load-bearing:
+
+- **They are live HTML, not rendered sheets.** Boxes and words cost nothing to
+  keep as text, and text holds the 12px floor at every width, reflows on a
+  phone, takes the page's own palette, and needs no Chrome (§9.26c). The
+  sheets in `art/` are screenshots of a real interface and cannot be.
+- **The constant columns are ONE cell**, `colSpan` by `rowSpan`, not three
+  cells saying the same thing. The merge is the finding, so it is the markup
+  and not a drawing of a merge, and a screen reader gets the same fact the eye
+  does.
+- **The varying column has to be seen varying.** The first build put one
+  sentence about variation in all three of its cells, which argued against the
+  diagram from inside it. Each row carries its own values now.
+
 `Keymap` groups by what you are touching, and the grouping carries a
 distinction the table could not: a key cap (`<kbd>`, tint face, heavier bottom
 edge) is something you **press**, and a condition ("Under 1024 px") is a flat
@@ -3092,6 +3127,7 @@ escapes.
 Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
+| _pending_ | **Two conceptual diagrams on the navigator page.** Urvi, 2026-12-30: "make some conceptual diagrams that show how the actual navigation works, so it's value can be seen at one time, the point of the work is to show the thinking behind the work." `Axes` in §03 draws the two controls as orthogonal axes; `Matrix` in §05 fills the same model in and the scoping decision falls out of it. Live HTML, not rendered sheets. New `src/caseStudies/smarterDiagrams.jsx`, styles in `global.css`, copy in `smarterNav.js`. The standing "a two-column table is where content goes to be ignored" rule is unchanged, and §11b now states the narrow case a grid is right for |
 | _pending_ | **The before and after cards are redrawn as pinned figures, and shrink by a third.** Urvi, 2026-12-30: "make ths graphic better, its too large and unreadable - draw pointer arrows with dotted lines to show", with a reference board of screens joined to their notes by leader lines. Both cropped 706 units of sheet, which the 1180px column blew up 1.67x, and two fifths of that was a baked column of notes repeating the seven cards sitting right above the figure. Each now crops its card alone at 392 units, `drop`s every baked marker and note, and carries seven pins whose dotted leaders land on the row each card is about. The seven cards are the key, and already carry the same seven numbers. New `.sm-fig--narrow` holds both to 560px, because a narrow crop comes out too BIG, not too small (§9.24). The page is 1,088px shorter (`tools/smarter-nav-regions.json`, `smarterParts.jsx`, `global.css`, `smarterNav.js`, `SmarterNavPage.jsx`) |
 | _pending_ | **A Chrome-free renderer for the design sheets.** `tools/render_svg_sheets_ql.mjs`, over `qlmanage`. Chrome is not installed here, which had made every sheet in `art/` impossible to re-render. Inter is fetched once and inlined as base64 so QuickLook's isolated context still gets the right faces, and the viewBox is padded square so QuickLook cannot clip the crop. Adds a `drop` key to the spec for removing baked artwork. See §9.26c |
 | _pending_ | **The navigator goes back to the shared teal palette.** Urvi, 2026-12-30: "revert t our previous colours its fine." Both of the day's palettes come out, the indigo-led one and the oxblood that replaced it, along with the `.sm--nav` class, the full-bleed white ground and the violet rail hover. All three SMARTER pages are one palette again, as §2.1 describes. The copy and structure changes of the same afternoon are untouched (`global.css`, `SmarterNavPage.jsx`) |

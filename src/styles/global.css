@@ -6162,6 +6162,225 @@ body:has(.project) {
   }
 }
 
+/* ---------- two conceptual diagrams: the axes, and the matrix ------------- */
+/* Urvi, 2026-12-30: "make some conceptual diagrams that show how the actual
+   navigation works, so it's value can be seen at one time, the point of the
+   work is to show the thinking behind the work."
+
+   Every other figure on the navigator page is a photograph of the built
+   thing. These two draw the MODEL: the tabs and the navigator are orthogonal
+   axes, and a view is the pair. Both are live HTML rather than rendered
+   sheets, because boxes and words cost nothing to keep as text and then hold
+   the 12px floor at any width. See the header of `smarterDiagrams.jsx`. */
+
+.sm-axes,
+.sm-matrix {
+  margin: var(--sm-block) 0 0;
+}
+
+.sm-axes__label,
+.sm-matrix__label {
+  font-family: var(--sm-small);
+  font-size: max(12px, calc(15px * var(--sm-k)));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sm-teal);
+  margin-bottom: calc(20px * var(--sm-k));
+}
+
+/* --- the axes ------------------------------------------------------------ */
+
+.sm-axes__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(28px * var(--sm-k));
+}
+
+.sm-axes__ctl {
+  border: 1px dashed var(--sm-rule);
+  border-radius: calc(4px * var(--sm-k));
+  padding: calc(26px * var(--sm-k));
+  background: var(--sm-sheet);
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px * var(--sm-k));
+}
+
+.sm-axes__who {
+  font-family: var(--sm-small);
+  font-size: max(12px, calc(14px * var(--sm-k)));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sm-teal);
+  margin: 0;
+}
+
+.sm-axes__opts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--sm-k));
+}
+
+.sm-axes__opts li {
+  font-family: var(--sm-body);
+  font-size: max(12px, calc(16px * var(--sm-k)));
+  color: var(--sm-dark);
+  background: var(--sm-white);
+  border: 1px solid var(--sm-line);
+  border-radius: calc(3px * var(--sm-k));
+  padding: calc(8px * var(--sm-k)) calc(12px * var(--sm-k));
+}
+
+.sm-axes__q {
+  /* The two columns hold different numbers of options, so the question is
+     pushed to the floor of its box and the pair reads on one baseline. */
+  margin-top: auto;
+  font-family: var(--sm-body);
+  font-size: max(12px, calc(17px * var(--sm-k)));
+  color: var(--sm-blue);
+  padding-top: calc(14px * var(--sm-k));
+  border-top: 1px solid var(--sm-line);
+}
+
+.sm-axes__q em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--sm-orange);
+}
+
+/* The two controls meet in one view, so the result hangs off a stem from the
+   pair above it rather than sitting as a third sibling block. */
+.sm-axes__out {
+  position: relative;
+  margin: calc(46px * var(--sm-k)) 0 0;
+  padding: calc(22px * var(--sm-k)) calc(26px * var(--sm-k));
+  background: var(--sm-band);
+  border-radius: calc(4px * var(--sm-k));
+  font-family: var(--sm-body);
+  font-size: max(12px, calc(17px * var(--sm-k)));
+  color: var(--sm-dark);
+}
+
+.sm-axes__out::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(-30px * var(--sm-k));
+  width: 0;
+  height: calc(30px * var(--sm-k));
+  border-left: 1px dashed var(--sm-rule);
+}
+
+.sm-axes__out em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--sm-orange);
+}
+
+/* --- the matrix ---------------------------------------------------------- */
+
+.sm-matrix__scroll {
+  overflow-x: auto;
+}
+
+.sm-matrix__t {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sm-body);
+}
+
+.sm-matrix__t th,
+.sm-matrix__t td {
+  vertical-align: top;
+  text-align: left;
+  padding: calc(16px * var(--sm-k)) calc(18px * var(--sm-k));
+  border: 1px solid var(--sm-line);
+}
+
+.sm-matrix__corner {
+  border: 0 !important;
+  background: none;
+}
+
+.sm-matrix__t thead th {
+  font-family: var(--sm-small);
+  font-size: max(12px, calc(13px * var(--sm-k)));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sm-grey);
+  border-bottom-width: 2px;
+}
+
+.sm-matrix__t tbody th {
+  font-size: max(12px, calc(16px * var(--sm-k)));
+  font-weight: 700;
+  color: var(--sm-head);
+  white-space: nowrap;
+}
+
+.sm-matrix__t td {
+  font-size: max(12px, calc(15px * var(--sm-k)));
+  color: var(--sm-blue);
+}
+
+/* The one column the navigator controls. Tinted and ruled in teal, so the
+   eye finds it before it reads a word. */
+.sm-matrix__t .is-live {
+  background: var(--sm-band);
+  color: var(--sm-dark);
+  border-inline: 2px solid var(--sm-rule);
+}
+
+.sm-matrix__t thead th.is-live {
+  color: var(--sm-teal);
+  border-top: 2px solid var(--sm-rule);
+}
+
+.sm-matrix__t tbody tr:last-child .is-live {
+  border-bottom: 2px solid var(--sm-rule);
+}
+
+/* The three columns that hold still. One cell each, spanning every row. */
+.sm-matrix__t .is-flat {
+  text-align: center;
+  vertical-align: middle;
+  color: var(--sm-grey);
+  font-size: max(12px, calc(14px * var(--sm-k)));
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 calc(6px * var(--sm-k)),
+    var(--sm-line) calc(6px * var(--sm-k)) calc(7px * var(--sm-k))
+  );
+}
+
+.sm-matrix__note {
+  margin: calc(20px * var(--sm-k)) 0 0;
+  font-family: var(--sm-body);
+  font-size: max(12px, calc(16px * var(--sm-k)));
+  color: var(--sm-blue);
+}
+
+.sm-matrix__note em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--sm-orange);
+}
+
+@media (max-width: 760px) {
+  .sm-axes__pair {
+    grid-template-columns: 1fr;
+  }
+  .sm-matrix__t tbody th {
+    white-space: normal;
+  }
+}
+
 /* ---------- task results -------------------------------------------------- */
 /* A completion rate per task, drawn as a bar. Three tasks at 100% and one at
    0% is the finding of the round; in a table it was four cells of text that
