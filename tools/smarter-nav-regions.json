@@ -14,71 +14,311 @@
     "The renderer prints the figure for every crop. See DESIGN.md §9.24.",
     "",
     "`pins` carries only numbers. The words belong to the figure's key, which is",
-    "live HTML in the page, so it holds the 12px floor and can be selected."
+    "live HTML in the page, so it holds the 12px floor and can be selected.",
+    "",
+    "`before` IS THE ODD ONE. Urvi, 2026-12-30: \"its too large and unreadable -",
+    "draw pointer arrows with dotted lines to show\". It used to crop 706 units of",
+    "sheet, which the 1180px column blew up 1.67x, and two fifths of that was a",
+    "baked column of notes repeating the seven cards that sit right above the",
+    "figure on the page. Now it crops the card alone at 416 units, `drop`s every",
+    "baked marker and note off the working copy, and takes seven pins of its own",
+    "whose dotted leaders land on the row each card is about. The figure is held",
+    "to 560px on the page by `.sm-fig--narrow`, so 416 units render at 1.35x and",
+    "the card reads at about 400px rather than 500."
   ],
-
-
   "before": {
     "src": "art/smarter-nav/05-navigation-redesign.svg",
-    "crop": [38, 250, 706, 530]
+    "crop": [
+      34,
+      248,
+      392,
+      428
+    ],
+    "drop": [
+      "<circle[^>]*id=\"Marker \\d+\"[^>]*/>",
+      "<text[^>]*id=\"Marker \\d+ number\"[^>]*>[^<]*</text>",
+      "<text[^>]*id=\"Point \\d+\"[^>]*>[^<]*</text>"
+    ],
+    "pins": [
+      {
+        "n": 1,
+        "x": 46,
+        "y": 368,
+        "to": [
+          76,
+          368
+        ]
+      },
+      {
+        "n": 2,
+        "x": 46,
+        "y": 412,
+        "to": [
+          76,
+          412
+        ]
+      },
+      {
+        "n": 3,
+        "x": 412,
+        "y": 450,
+        "to": [
+          384,
+          450
+        ]
+      },
+      {
+        "n": 4,
+        "x": 412,
+        "y": 372,
+        "to": [
+          384,
+          372
+        ]
+      },
+      {
+        "n": 5,
+        "x": 46,
+        "y": 526,
+        "to": [
+          76,
+          526
+        ]
+      },
+      {
+        "n": 6,
+        "x": 46,
+        "y": 628,
+        "to": [
+          76,
+          628
+        ]
+      },
+      {
+        "n": 7,
+        "x": 412,
+        "y": 320,
+        "to": [
+          384,
+          320
+        ]
+      }
+    ]
   },
-
   "after": {
     "src": "art/smarter-nav/05-navigation-redesign.svg",
-    "crop": [734, 250, 706, 530]
+    "crop": [
+      724,
+      248,
+      392,
+      530
+    ],
+    "drop": [
+      "<circle[^>]*id=\"Marker \\d+\"[^>]*/>",
+      "<text[^>]*id=\"Marker \\d+ number\"[^>]*>[^<]*</text>",
+      "<text[^>]*id=\"Point \\d+\"[^>]*>[^<]*</text>"
+    ],
+    "pins": [
+      {
+        "n": 1,
+        "x": 736,
+        "y": 434,
+        "to": [
+          766,
+          434
+        ]
+      },
+      {
+        "n": 2,
+        "x": 1104,
+        "y": 434,
+        "to": [
+          1074,
+          434
+        ]
+      },
+      {
+        "n": 3,
+        "x": 736,
+        "y": 484,
+        "to": [
+          766,
+          484
+        ]
+      },
+      {
+        "n": 4,
+        "x": 1104,
+        "y": 384,
+        "to": [
+          1074,
+          384
+        ]
+      },
+      {
+        "n": 5,
+        "x": 736,
+        "y": 584,
+        "to": [
+          766,
+          584
+        ]
+      },
+      {
+        "n": 6,
+        "x": 1104,
+        "y": 684,
+        "to": [
+          1074,
+          684
+        ]
+      },
+      {
+        "n": 7,
+        "x": 1104,
+        "y": 328,
+        "to": [
+          1074,
+          328
+        ]
+      }
+    ]
   },
-
   "click-does": {
     "src": "art/smarter-nav/05-navigation-redesign.svg",
-    "crop": [48, 915, 1390, 765]
+    "crop": [
+      48,
+      915,
+      1390,
+      765
+    ]
   },
-
   "row-states": {
     "src": "art/smarter-nav/05-navigation-redesign.svg",
-    "crop": [48, 1752, 1035, 270]
+    "crop": [
+      48,
+      1752,
+      1035,
+      270
+    ]
   },
-
   "scope-dropdown": {
     "src": "art/smarter-nav/scope-dropdown.svg",
-    "crop": [100, 110, 1260, 425],
+    "crop": [
+      100,
+      110,
+      1260,
+      425
+    ],
     "pins": [
-      { "n": 1, "x": 955, "y": 160 },
-      { "n": 2, "x": 952, "y": 316, "to": [992, 316] },
-      { "n": 3, "x": 952, "y": 403, "to": [1000, 403] }
+      {
+        "n": 1,
+        "x": 955,
+        "y": 160
+      },
+      {
+        "n": 2,
+        "x": 952,
+        "y": 316,
+        "to": [
+          992,
+          316
+        ]
+      },
+      {
+        "n": 3,
+        "x": 952,
+        "y": 403,
+        "to": [
+          1000,
+          403
+        ]
+      }
     ]
   },
-
   "station-overview": {
     "src": "art/smarter-nav/station-overview.svg",
-    "crop": [100, 100, 1260, 455],
+    "crop": [
+      100,
+      100,
+      1260,
+      455
+    ],
     "pins": [
-      { "n": 1, "x": 1020, "y": 160 },
-      { "n": 2, "x": 380, "y": 270 },
-      { "n": 3, "x": 558, "y": 368 }
+      {
+        "n": 1,
+        "x": 1020,
+        "y": 160
+      },
+      {
+        "n": 2,
+        "x": 380,
+        "y": 270
+      },
+      {
+        "n": 3,
+        "x": 558,
+        "y": 368
+      }
     ]
   },
-
   "nav-in-page": {
     "src": "art/smarter-nav/01-detail-page.svg",
-    "crop": [100, 480, 1260, 825],
+    "crop": [
+      100,
+      480,
+      1260,
+      825
+    ],
     "pins": [
-      { "n": 1, "x": 1040, "y": 538 },
-      { "n": 2, "x": 436, "y": 858 },
-      { "n": 3, "x": 775, "y": 766 }
+      {
+        "n": 1,
+        "x": 1040,
+        "y": 538
+      },
+      {
+        "n": 2,
+        "x": 436,
+        "y": 858
+      },
+      {
+        "n": 3,
+        "x": 775,
+        "y": 766
+      }
     ]
   },
-
   "long-content": {
     "src": "art/smarter-nav/03-long-content.svg",
-    "crop": [100, 690, 1260, 700],
+    "crop": [
+      100,
+      690,
+      1260,
+      700
+    ],
     "pins": [
-      { "n": 1, "x": 437, "y": 1101 },
-      { "n": 2, "x": 896, "y": 1036 },
-      { "n": 3, "x": 896, "y": 1190 },
-      { "n": 4, "x": 896, "y": 1274 }
+      {
+        "n": 1,
+        "x": 437,
+        "y": 1101
+      },
+      {
+        "n": 2,
+        "x": 896,
+        "y": 1036
+      },
+      {
+        "n": 3,
+        "x": 896,
+        "y": 1190
+      },
+      {
+        "n": 4,
+        "x": 896,
+        "y": 1274
+      }
     ]
   },
-
   "_thumb": [
     "The work card's media block is 4:3 and `object-fit: cover`, so the crop",
     "is cut to 4:3 here rather than left to the browser to centre-crop. It was",
@@ -88,9 +328,13 @@
     "the panel header each produces, which is the case study in one picture.",
     "At 340px wide no text in it is readable, and none of it needs to be."
   ],
-
   "thumb": {
     "src": "art/smarter-nav/05-navigation-redesign.svg",
-    "crop": [30, 980, 933, 700]
+    "crop": [
+      30,
+      980,
+      933,
+      700
+    ]
   }
 }

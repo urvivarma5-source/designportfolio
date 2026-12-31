@@ -5,10 +5,15 @@
 // Two kinds of figure, and the difference is where the words live:
 //
 //   - A DRAWN SHEET writes its own annotations, so it takes a caption and no
-//     key. §02, §03 (both of its figures) and §04 are these.
+//     key. §03's second figure and §04 are these.
 //   - A PRODUCT SCREEN has no margin to write in, so it takes numbered pins
 //     from tools/smarter-nav-regions.json and a `keys` list that renders as
 //     live text under it. §05 and §06 are these.
+//   - THE BEFORE AND AFTER CARDS are a third case, since 2026-12-30: pins,
+//     but no `keys`, because the seven cards in §02 already ARE the key and
+//     carry the same seven numbers. They are also the only figures held off
+//     the full column, by `narrow`; see `.sm-fig--narrow` in global.css for
+//     why a narrow crop comes out too big rather than too small.
 //
 // The second kind exists because four of these figures used to be unannotated
 // full-page screenshots at 0.82 scale: 3800px of grey that said nothing and
@@ -67,14 +72,14 @@ export default function SmarterNav({ mark }) {
       <section className="sm-sec" id={secId(first)}>
         <Section {...first} />
         <NCards items={first.problems} />
-        <Fig src={shots[first.img]} alt={first.alt} cap={first.cap} />
+        <Fig src={shots[first.img]} alt={first.alt} cap={first.cap} narrow />
       </section>
 
       {/* The split, then the proof you can see it. Two figures. */}
       <section className="sm-sec" id={secId(rule)}>
         <Section {...rule} />
         <Pull label={rule.pullLabel}>{rule.pull}</Pull>
-        <Fig src={shots[rule.img]} alt={rule.alt} cap={rule.cap} />
+        <Fig src={shots[rule.img]} alt={rule.alt} cap={rule.cap} narrow />
         <Lede value={rule.stepsLede} />
         <Steps items={rule.steps} />
         <Fig src={shots[rule.img2]} alt={rule.alt2} cap={rule.cap2} />

@@ -112,8 +112,8 @@ export const smarterNav = {
       { t: 'A name borrowed from the database', d: '“Instrument tree” is what the database calls the table. It tells a researcher nothing, so the replacement is not called one.' },
     ],
     img: 'before',
-    alt: 'The first Instrument Tree card with seven numbered notes beside it, one for each thing that made it hard to read.',
-    cap: 'The notes pinned to the card they describe.',
+    alt: 'The Instrument Tree card, with seven numbered pins on dotted leaders, each pointing at the row the matching note above is about.',
+    cap: 'Every number points at the row its card above describes.',
   },
 
   // -------------------------------------------------------------------------
@@ -132,8 +132,8 @@ export const smarterNav = {
     pullLabel: 'The rule I held it to',
     pull: '“Selection is a bar and a weight change as well as a tint, and levels are carried by icon shape. Both survive greyscale, so neither depends on anyone seeing colour.”',
     img: 'after',
-    alt: 'The Station Navigator with seven numbered answers beside it, one for each note on the card it replaces.',
-    cap: 'The same seven numbers, answered. Each fix sits where its problem was on the sheet above it.',
+    alt: 'The Station Navigator card, with the same seven numbers on dotted leaders, each pointing at the row where that problem is answered.',
+    cap: 'The same seven numbers, answered. Each points at the row that answers it.',
     // The second half of the same idea. It was §04 until 2026-12-30; a split
     // you cannot see is not a split, so the demonstration belongs with it.
     stepsLede: [

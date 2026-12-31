@@ -2901,6 +2901,43 @@ know before using it as the replacement:
 Both were proved on the IA figure on 2026-12-30, in a recolour Urvi then
 asked to revert, so no tool in the repo demonstrates it today.
 
+### 9.26c Chrome is gone, so the sheets get a QuickLook renderer
+
+`tools/render_svg_sheets.mjs` shells out to Google Chrome, which is **not
+installed on this machine** (§9.26). That made every sheet in `art/`
+unfixable, and a figure you cannot re-render is a figure you cannot correct:
+the only way to change `before.webp` on 2026-12-30 would have been to redraw
+it in Figma.
+
+`tools/render_svg_sheets_ql.mjs` is the same renderer over `qlmanage`, which
+is WebKit and ships with macOS. Same spec file, same pin drawing, same output
+shape. Two things Chrome did for free had to be solved:
+
+**Fonts.** The sheets are live text in Inter, which is not installed here and
+is not in the repo. QuickLook renders an SVG in an isolated context, so a
+`<link>` to Google Fonts is ignored and every label falls back to `system-ui`
+and drifts off its absolute position. The renderer fetches the Inter latin
+variable subset once into `tools/.fontcache/` and inlines it as a base64
+`@font-face`, which makes the working SVG self-contained. Any rasteriser then
+gets the right faces, QuickLook included.
+
+**Aspect.** `qlmanage -t -s N` always writes an N x N thumbnail and fills it
+by the SMALLER dimension, clipping the larger: a 4:3 crop came back with a
+quarter of its width missing. So the viewBox is padded out to a square before
+rendering and the padding is cut off after. `sips -c` crops from the CENTRE
+(§9.25), so padding symmetrically means one centred crop restores the artwork
+exactly.
+
+The spec also grew a `drop` key, a list of patterns removed from the working
+copy before rendering, so a sheet can lose baked annotations without being
+redrawn.
+
+**When you verify one of these, bypass the dev server's cache.** Vite held a
+stale `after.webp` through a re-render, a hard reload and a cache-busting
+query, and the browser kept reporting pin positions from two renders earlier.
+Measuring the file on disk settled it in one step; restarting Vite with
+`node_modules/.vite` removed was what actually cleared it.
+
 ### 9.26b An `<svg>` has no pseudo-elements, and the rule just vanishes
 
 The rail's current-section marker was a `::before` on `.sm-toc__n`, which is
@@ -3055,6 +3092,8 @@ escapes.
 Newest first. One line per meaningful change, with the commit.
 
 | Commit | Change |
+| _pending_ | **The before and after cards are redrawn as pinned figures, and shrink by a third.** Urvi, 2026-12-30: "make ths graphic better, its too large and unreadable - draw pointer arrows with dotted lines to show", with a reference board of screens joined to their notes by leader lines. Both cropped 706 units of sheet, which the 1180px column blew up 1.67x, and two fifths of that was a baked column of notes repeating the seven cards sitting right above the figure. Each now crops its card alone at 392 units, `drop`s every baked marker and note, and carries seven pins whose dotted leaders land on the row each card is about. The seven cards are the key, and already carry the same seven numbers. New `.sm-fig--narrow` holds both to 560px, because a narrow crop comes out too BIG, not too small (§9.24). The page is 1,088px shorter (`tools/smarter-nav-regions.json`, `smarterParts.jsx`, `global.css`, `smarterNav.js`, `SmarterNavPage.jsx`) |
+| _pending_ | **A Chrome-free renderer for the design sheets.** `tools/render_svg_sheets_ql.mjs`, over `qlmanage`. Chrome is not installed here, which had made every sheet in `art/` impossible to re-render. Inter is fetched once and inlined as base64 so QuickLook's isolated context still gets the right faces, and the viewBox is padded square so QuickLook cannot clip the crop. Adds a `drop` key to the spec for removing baked artwork. See §9.26c |
 | _pending_ | **The navigator goes back to the shared teal palette.** Urvi, 2026-12-30: "revert t our previous colours its fine." Both of the day's palettes come out, the indigo-led one and the oxblood that replaced it, along with the `.sm--nav` class, the full-bleed white ground and the violet rail hover. All three SMARTER pages are one palette again, as §2.1 describes. The copy and structure changes of the same afternoon are untouched (`global.css`, `SmarterNavPage.jsx`) |
 | _pending_ | **The navigator's palette goes oxblood, and the violet shrinks to one state.** Urvi, 2026-12-30, supplying the scheme: `#FAF3F2 #F3CFD3 #7A1836 #4730FF #210D15`. Replaces the indigo-led palette of an hour earlier, where `#4730FF` was the accent and, in Urvi's words, "should not be as prominent as it is now it's just to maintain consistency with the icon colour hover colour from the landing page". `#7A1836` takes the accent, `#210D15` takes headings and body ink, `#F3CFD3` the band. The ground is pure white on Urvi's follow-up, which leaves `#FAF3F2` unused. The violet survives only as the rail mark's hover, read from `--m-hot-violet` rather than written as a hex. See §2.1 (`global.css`) |
 | _pending_ | **The station navigator gets its own palette, built on `#4730FF`.** Urvi, 2026-12-30: "use a different colour palette that incorporates 4730FF". Scoped to that one study on `.sm--nav`, chosen over re-toning all three SMARTER pages so the library and the EHIE guide keep the teal. Indigo takes both the teal's structure role and the orange's label role; orange stays in the palette but only appears inside figures, which all eight of this study's carry. See §2.1 for the six tokens and the contrast figures (`global.css`, `SmarterNavPage.jsx`) |

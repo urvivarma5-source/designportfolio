@@ -5706,6 +5706,27 @@ body:has(.project) {
   background: var(--sm-sheet);
 }
 
+/* A FIGURE OF ONE SMALL COMPONENT, HELD BACK FROM THE FULL COLUMN.
+   Urvi, 2026-12-30, on the before/after pair: "its too large and unreadable".
+   The sheets crop 392 user units and `render_svg_sheets` always fits a raster
+   to the 1180px column, so a narrow crop is BLOWN UP: a 300-unit card landed
+   at 501px, half again its drawn size, and every label with it. There is no
+   wider crop to take, because the panel is 392 units wide on the sheet.
+
+   So the cap is on the page instead. 560px puts 392 units at 1.43x and the
+   card at 428px, and holds the sheet's smallest type at 14.3px, over the 12px
+   floor §9.17 sets. Centred, because a 560px figure flush left under a 1180px
+   column reads as a mistake. */
+.sm-fig--narrow img {
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.sm-fig--narrow figcaption {
+  max-width: 560px;
+  margin-inline: auto;
+}
+
 /* Images take a quiet solid edge, never the dash. The dashed frame marks an
    infographic this page drew; putting it round a screenshot claims the
    screenshot is one. Urvi's note, 2026-09-25. */

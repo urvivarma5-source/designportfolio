@@ -344,8 +344,8 @@ export const Keymap = ({ groups }) => (
  *
  * `keys[i]` is the note for badge i + 1, so the order is the numbering.
  */
-export const Fig = ({ src, alt, cap, keys }) => (
-  <figure className="sm-fig sm-fig--framed">
+export const Fig = ({ src, alt, cap, keys, narrow }) => (
+  <figure className={'sm-fig sm-fig--framed' + (narrow ? ' sm-fig--narrow' : '')}>
     <img src={src} alt={alt} loading="lazy" />
     {cap && <figcaption>{cap}</figcaption>}
     {keys && (
